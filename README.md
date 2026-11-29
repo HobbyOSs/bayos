@@ -4,15 +4,13 @@
 
 ## ビルド
 
-rakusk（ELF 出力対応版）、Meson、Ninja、32ビット対応の g++、binutils が必要です。
+rakusk（ELF 出力対応版）、Meson、Ninja、32ビット対応の g++、binutils が必要です。mtools があるとフロッピーイメージも作ります。
 
 ```
 meson setup build
 ninja -C build
 ```
 
-`ipl.bin`、`asmhead.bin`、`haribote.sys`（asmhead.bin とカーネル本体をつないだもの）ができます。
+`ipl.bin`、`asmhead.bin`、`haribote.sys`（asmhead.bin とカーネル本体をつないだもの）、アプリ5本（hello、cat、bball、guitest、noiz2bg の .hrb）、`haribote.img` ができます。
 
-## 未対応
-
-- アプリ側（apilib、baygui、apps）とフロッピーイメージの組み立て
+OS が読み込むフォントファイル（BAYOS.BM5、SHGOTH12.UF5）はこのリポジトリに無いため、イメージには入りません。

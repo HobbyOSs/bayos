@@ -71,6 +71,7 @@ kernel_lib = static_library('bayos_kernel', kernel_srcs)
 
 kernel_elf = custom_target('bayos.elf',
     input: kernel_lib,
+    depend_files: 'bayos.ld',
     output: 'bayos.elf',
     depends: naskfunc_o,
     command: [ld, '-m', 'elf_i386', '-nostdlib',
@@ -87,9 +88,149 @@ kernel_bin = custom_target('bayos.bin',
     build_by_default: true)
 
 # haribote.sys is asmhead.bin followed by the kernel binary.
-custom_target('haribote.sys',
+haribote_sys = custom_target('haribote.sys',
     input: [asmhead_bin, kernel_bin],
     output: 'haribote.sys',
     command: [cat, '@INPUT@'],
     capture: true,
     build_by_default: true)
+
+# Applications: apilib and baygui are linked per app with app.ld, which
+# emits the hrb header the kernel's app loader reads. Stack and malloc
+# sizes are the values the old Makefile passed to obj2bim / bim2hrb.
+rakusk_gen = generator(rakusk,
+    output: '@BASENAME@.o',
+    arguments: ['--format=elf', '@INPUT@', '@OUTPUT@'])
+
+apilib = static_library('apilib',
+    rakusk_gen.process(files(
+        'apilib/alloca.nas',
+        'apilib/api_alloctimer.nas',
+        'apilib/api_beep.nas',
+        'apilib/api_boxfilwin.nas',
+        'apilib/api_closewin.nas',
+        'apilib/api_cmdline.nas',
+        'apilib/api_end.nas',
+        'apilib/api_fclose.nas',
+        'apilib/api_fopen.nas',
+        'apilib/api_fread.nas',
+        'apilib/api_free.nas',
+        'apilib/api_freetimer.nas',
+        'apilib/api_fseek.nas',
+        'apilib/api_fsize.nas',
+        'apilib/api_getkey.nas',
+        'apilib/api_getlang.nas',
+        'apilib/api_initmalloc.nas',
+        'apilib/api_inittimer.nas',
+        'apilib/api_linewin.nas',
+        'apilib/api_malloc.nas',
+        'apilib/api_openwin.nas',
+        'apilib/api_point.nas',
+        'apilib/api_putchar.nas',
+        'apilib/api_putstr0.nas',
+        'apilib/api_putstr1.nas',
+        'apilib/api_putstrwin.nas',
+        'apilib/api_refreshwin.nas',
+        'apilib/api_settimer.nas',
+        'apilib/bayos_get_wstr_info.nas',
+        'apilib/bayos_msg_receive.nas',
+        'apilib/bayos_msg_send.nas',
+        'apilib/bayos_thread_id.nas',
+        'apilib/bayos_thread_join.nas',
+        'apilib/bayos_thread_kill.nas',
+        'apilib/bayos_thread_yield.nas',
+        'apilib/tomo_cpuid.nas',
+        'apilib/tomo_getmouse.nas',
+        'apilib/tomo_gettick.nas',
+        'apilib/tomo_rdmsr.nas',
+        'apilib/tomo_rdtsc.nas',
+        'apilib/tomo_setlang.nas',
+        'apilib/tomo_sysinfo.nas',
+        'apilib/tomo_systime.nas',
+        'apilib/tomo_wrmsr.nas',
+    )),
+    'apilib/memcpy.cpp',
+    'apilib/printf.cpp',
+    'apilib/new.cpp',
+    'apilib/delete.cpp',
+    # baygui and apilib's new.cpp use memset / strlen, which live in the
+    # shared freestanding helpers (the kernel links the same file).
+    'support.cpp')
+
+# baygui.h includes <stdlib.h>; with -m32 the libstdc++ headers are not
+# usable here, and baygui needs only the C declarations, so drop the
+# C++ header paths for the targets that include baygui.h.
+baygui = static_library('baygui', files(
+    'baygui/lang/Integer.cpp',
+    'baygui/lang/Math.cpp',
+    'baygui/lang/Object.cpp',
+    'baygui/lang/String.cpp',
+    'baygui/util/ArrayList.cpp',
+    'baygui/awt/Application.cpp',
+    'baygui/awt/AWTEvent.cpp',
+    'baygui/awt/Button.cpp',
+    'baygui/awt/Checkbox.cpp',
+    'baygui/awt/CheckboxGroup.cpp',
+    'baygui/awt/Component.cpp',
+    'baygui/awt/Container.cpp',
+    'baygui/awt/Frame.cpp',
+    'baygui/awt/FontMetrics.cpp',
+    'baygui/awt/Graphics.cpp',
+    'baygui/awt/Label.cpp',
+    'baygui/awt/Listbox.cpp',
+    'baygui/awt/Rectangle.cpp',
+    'baygui/awt/Scrollbar.cpp',
+    'baygui/awt/TextComponent.cpp',
+    'baygui/awt/TextField.cpp',
+    'baygui/awt/event/KeyEvent.cpp',
+    'baygui/awt/event/MouseEvent.cpp'),
+    cpp_args: ['-nostdinc++'])
+
+apps = {
+    'hello':   {'stack': 1024,  'malloc': 0,      'gui': false},
+    'cat':     {'stack': 1024,  'malloc': 0,      'gui': false},
+    'bball':   {'stack': 10240, 'malloc': 524288, 'gui': true},
+    'guitest': {'stack': 10240, 'malloc': 524288, 'gui': true},
+    'noiz2bg': {'stack': 10240, 'malloc': 524288, 'gui': true},
+}
+
+app_hrbs = []
+foreach name, cfg : apps
+    app_obj = static_library(name + '_obj', 'apps/' + name + '.cpp',
+        cpp_args: ['-nostdinc++'])
+    app_libs = cfg['gui'] ? [app_obj, baygui, apilib] : [app_obj, apilib]
+    app_elf = custom_target(name + '.elf',
+        input: app_libs,
+        depend_files: 'app.ld',
+        output: name + '.elf',
+        # --no-check-sections: the loader allocates the code segment
+        # (the file image) and the data segment separately, so the
+        # offsets of .text and .data live in different segments and
+        # may overlap (guitest's code is larger than its stack area).
+        command: [ld, '-m', 'elf_i386', '-nostdlib', '--no-check-sections',
+                  '-T', meson.current_source_dir() / 'app.ld',
+                  '--defsym=__stack_size=' + cfg['stack'].to_string(),
+                  '--defsym=__malloc_size=' + cfg['malloc'].to_string(),
+                  '-o', '@OUTPUT@',
+                  '--start-group', '@INPUT@', '--end-group'],
+        build_by_default: true)
+    app_hrbs += custom_target(name + '.hrb',
+        input: app_elf,
+        output: name + '.hrb',
+        command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'],
+        build_by_default: true)
+endforeach
+
+# Floppy image, when mtools is available. The font files the OS loads
+# (BAYOS.BM5, SHGOTH12.UF5) are not in this repository, so they are not
+# included.
+mformat = find_program('mformat', required: false)
+mcopy = find_program('mcopy', required: false)
+if mformat.found() and mcopy.found()
+    custom_target('haribote.img',
+        input: [ipl_bin, haribote_sys, app_hrbs],
+        output: 'haribote.img',
+        command: ['sh', meson.current_source_dir() / 'mkimg.sh',
+                  '@OUTPUT@', '@INPUT@'],
+        build_by_default: true)
+endif
