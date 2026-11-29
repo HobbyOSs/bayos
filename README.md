@@ -15,5 +15,4 @@ ninja -C build
 
 ## 未対応
 
-- カーネル本体に bim / hrb 形式のヘッダが無いため、まだ起動しません
 - アプリ側（apilib、baygui、apps）とフロッピーイメージの組み立て
