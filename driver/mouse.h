@@ -8,7 +8,7 @@
 #define MOUSE_H 17
 
 namespace driver {
-    /* PS/2マウスドライバー */
+    /* PS/2繝槭え繧ｹ繝峨Λ繧､繝舌�ｼ */
     class Mouse {
     public:
         static int    x;

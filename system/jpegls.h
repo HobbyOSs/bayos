@@ -7,9 +7,9 @@
 #ifndef __JPEGLS_H_
 #define __JPEGLS_H_
 
-// ƒnƒtƒ}ƒ“ƒe[ƒuƒ‹
+// ãƒãƒ•ãƒãƒ³ãƒ†ãƒ¼ãƒ–ãƒ«
 typedef struct {
-    int elem; //—v‘f”
+    int elem; //è¦ç´ æ•°
     unsigned short code[256];
     unsigned char  size[256];
     unsigned char  value[256];
@@ -41,14 +41,14 @@ protected:
     int scan_id[3];
     int scan_ac[3];
     int scan_dc[3];
-    int scan_h[3];  // ƒTƒ“ƒvƒŠƒ“ƒO—v‘f”
-    int scan_v[3];  // ƒTƒ“ƒvƒŠƒ“ƒO—v‘f”
-    int scan_qt[3]; // —Êq‰»ƒe[ƒuƒ‹ƒCƒ“ƒfƒNƒX
+    int scan_h[3];  // ã‚µãƒ³ãƒ—ãƒªãƒ³ã‚°è¦ç´ æ•°
+    int scan_v[3];  // ã‚µãƒ³ãƒ—ãƒªãƒ³ã‚°è¦ç´ æ•°
+    int scan_qt[3]; // é‡å­åŒ–ãƒ†ãƒ¼ãƒ–ãƒ«ã‚¤ãƒ³ãƒ‡ã‚¯ã‚¹
 
     // DRI
     int interval;
 
-    int mcu_buf[32*32*4]; //ƒoƒbƒtƒ@
+    int mcu_buf[32*32*4]; //ãƒãƒƒãƒ•ã‚¡
     int*mcu_yuv[4];
     int mcu_preDC[3];
 
@@ -56,7 +56,7 @@ protected:
     int qt[3][64];
     int n_qt;
 
-    // Šî’ê‰æ‘œ ( [‰¡ü”g”uƒÎ][cü”g”vƒÎ][‰¡ˆÊ‘Š(M/8)][cˆÊ‘Š(N/8)]
+    // åŸºåº•ç”»åƒ ( [æ¨ªå‘¨æ³¢æ•°uÏ€][ç¸¦å‘¨æ³¢æ•°vÏ€][æ¨ªä½ç›¸(M/8)][ç¸¦ä½ç›¸(N/8)]
     int base_img[64][64];
 
     // DHT
@@ -76,8 +76,8 @@ protected:
 
     void init(void);
 
-    // ƒwƒbƒ_ŠÖŒW
-    void skip(void); // –¢À‘•ƒZƒOƒƒ“ƒg
+    // ãƒ˜ãƒƒãƒ€é–¢ä¿‚
+    void skip(void); // æœªå®Ÿè£…ã‚»ã‚°ãƒ¡ãƒ³ãƒˆ
     void sof(void);  // Start of Frame
     void sos(void);  // Start Of Scan
     void dri(void);  // Define Restart Interval
@@ -85,7 +85,7 @@ protected:
     void dht(void);  // Define Huffman Table
     int header(void);
 
-    // ƒfƒR[ƒhŠÖŒW
+    // ãƒ‡ã‚³ãƒ¼ãƒ‰é–¢ä¿‚
     int decode_init(void);
     int get_huff(int tc,int th);
     int get_value(int size);
@@ -102,7 +102,7 @@ protected:
 
 public:
 
-    //ƒCƒ“ƒ^[ƒtƒFƒCƒX
+    //ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹
     CJPEGLS();
     ~CJPEGLS();
     int  Open(unsigned char *data,int size);

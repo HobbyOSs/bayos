@@ -3,35 +3,35 @@
 List<FileEntry*>* ISO9660::files = NULL;
 IDEDriver* ISO9660::ide = NULL;
 
-/* IDEƒ^ƒXƒN */
+/* IDEã‚¿ã‚¹ã‚¯ */
 void ISO9660::init() {
     ISO9660::files = new List<FileEntry*>();
 
-    /* ‰Šú‰» */
+    /* åˆæœŸåŒ– */
     ISO9660::ide = new IDEDriver(IDE_IRQ_PRIMARY, IDE_IRQ_SECONDARY);
 
-    /* ATAPI ƒfƒoƒCƒX‚ÌŒŸõ */
+    /* ATAPI ãƒ‡ãƒã‚¤ã‚¹ã®æ¤œç´¢ */
     int controller, deviceNo;
     if ( !ISO9660::ide->findDevice(DEVICE_ATAPI, 0x05, &controller, &deviceNo) ) {
         return;
     }
 
-    /* IRQ ‚Ìæ“¾ */
+    /* IRQ ã®å–å¾— */
     //byte irq = (controller == PRIMARY) ? IDE_IRQ_PRIMARY : IDE_IRQ_SECONDARY;
 
-    /* ATAPI ƒfƒoƒCƒX‚Ìg—pŠJn */
+    /* ATAPI ãƒ‡ãƒã‚¤ã‚¹ã®ä½¿ç”¨é–‹å§‹ */
     if ( !ISO9660::ide->selectDevice(controller, deviceNo) ) {
         return;
     }
 
-    /* Šî–{ƒ{ƒŠƒ…[ƒ€‹Lqq‚Ì“Ç‚İ‚İ */
+    /* åŸºæœ¬ãƒœãƒªãƒ¥ãƒ¼ãƒ è¨˜è¿°å­ã®èª­ã¿è¾¼ã¿ */
     PrimaryVolumeDescriptor* pvd = new PrimaryVolumeDescriptor;
-    ISO9660::ide->read(16, pvd, ATAPI_SECTOR_SIZE); /* 16ƒZƒNƒ^[‚Ü‚Å‚Íƒu[ƒg—Ìˆæ‚È‚Ì‚Å */
+    ISO9660::ide->read(16, pvd, ATAPI_SECTOR_SIZE); /* 16ã‚»ã‚¯ã‚¿ãƒ¼ã¾ã§ã¯ãƒ–ãƒ¼ãƒˆé ˜åŸŸãªã®ã§ */
     if (pvd->type[0] != ISO_PRIMARY_VOLUME_DESCRIPTOR || strncmp("CD001", pvd->id, 5) != 0) {
         return;
     }
 
-    /* ƒ‹[ƒgƒfƒBƒŒƒNƒgƒŠ‚ğ“Ç‚İ‚Ş */
+    /* ãƒ«ãƒ¼ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’èª­ã¿è¾¼ã‚€ */
     DirectoryEntry* root = (DirectoryEntry *)( pvd->root_directory_record );
     dword size = ((dword)((root->size_l + ATAPI_SECTOR_SIZE - 1) / ATAPI_SECTOR_SIZE)) * ATAPI_SECTOR_SIZE;
     byte* buffer = new byte[size];
@@ -45,7 +45,7 @@ void ISO9660::init() {
             entry->size = dir->size_l;
             entry->addr = dir->extent_l;
             entry->data = NULL;
-            /* ƒtƒ@ƒCƒ‹–¼‚ÌŒã‚É‚Â‚­";1"iƒo[ƒWƒ‡ƒ“”Ô†j‚ğíœ */
+            /* ãƒ•ã‚¡ã‚¤ãƒ«åã®å¾Œã«ã¤ã";1"ï¼ˆãƒãƒ¼ã‚¸ãƒ§ãƒ³ç•ªå·ï¼‰ã‚’å‰Šé™¤ */
             memcpy(entry->name, dir->name, dir->name_len - 2);
             ISO9660::files->add(entry);
         }
@@ -54,52 +54,52 @@ void ISO9660::init() {
     delete [] buffer;
 }
 
-/* ƒtƒ@ƒCƒ‹‚ğŠJ‚­ */
+/* ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã */
 FileEntry* ISO9660::load(const char* name)
 {
     char s[13];
     memcpy(s, name, strlen(name) + 1);
     for (int i = 0; i < 12; i++) {
         if ('a' <= s[i] && s[i] <= 'z') {
-            /* ¬•¶š‚Í‘å•¶š‚É’¼‚· */
+            /* å°æ–‡å­—ã¯å¤§æ–‡å­—ã«ç›´ã™ */
             s[i] -= 0x20;
         }
     }
 
-    /* ƒtƒ@ƒCƒ‹‚ğŒŸõ */
+    /* ãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ¤œç´¢ */
     int I = ISO9660::files->size();
     for (int i = 0; i < I; i++) {
         FileEntry* entry = ISO9660::files->get(i);
         if (strncmp(entry->name, s, 12) == 0) {
-            /* ‚·‚Å‚É“Ç‚İ‚İÏ‚İ */
+            /* ã™ã§ã«èª­ã¿è¾¼ã¿æ¸ˆã¿ */
             if (entry->data != NULL) {
                 return entry;
             }
 
-            /* ƒtƒ@ƒCƒ‹ƒtƒH[ƒ}ƒbƒgƒ`ƒFƒbƒN */
+            /* ãƒ•ã‚¡ã‚¤ãƒ«ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆãƒã‚§ãƒƒã‚¯ */
             byte* data = new byte[entry->size];
             ISO9660::ide->read(entry->addr, data, entry->size);
             int tek5s_size = tek_checkformat(entry->size, data);
 
             if (tek5s_size <= 0) {
-                /* ’Êí‚Ìƒtƒ@ƒCƒ‹ */
+                /* é€šå¸¸ã®ãƒ•ã‚¡ã‚¤ãƒ« */
                 entry->data = data;
                 return entry;
             } else {
-                /* tek5sŒ`® */
+                /* tek5så½¢å¼ */
                 entry->data = new byte[tek5s_size];
                 tek_decode(tek5s_size, data, entry->data);
-                entry->size = tek5s_size; /* ¦ Œ³‚ÌƒTƒCƒY‚É‚·‚é‚ÆƒoƒO‚é */
+                entry->size = tek5s_size; /* â€» å…ƒã®ã‚µã‚¤ã‚ºã«ã™ã‚‹ã¨ãƒã‚°ã‚‹ */
                 delete [] data;
                 return entry;
             }
         }
     }
 
-    return NULL; /* Œ©‚Â‚©‚ç‚È‚©‚Á‚½ */
+    return NULL; /* è¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ */
 }
 
-/* ƒtƒ@ƒCƒ‹‚Ìˆê——‚ğ•Ô‚· */
+/* ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸€è¦§ã‚’è¿”ã™ */
 List<FileEntry*>* ISO9660::list() {
     return ISO9660::files;
 }

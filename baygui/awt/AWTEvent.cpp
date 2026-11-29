@@ -2,29 +2,29 @@
 
 namespace baygui {
     namespace awt {
-        /** �f�t�H���g�R���X�g���N�^�ł��B*/
+        /** デフォルトコンストラクタです。*/
         AWTEvent::AWTEvent() {
             this->consumed = false;
             this->id = 0;
             this->source = NULL;
         }
 
-        /** �C�x���g������܂��B*/
+        /** イベントを消費します。*/
         void AWTEvent::consume() {
             this->consumed = true;
         }
 
-        /* �C�x���g�̌^��Ԃ��܂��B*/
+        /* イベントの型を返します。*/
         int AWTEvent::getID() {
             return this->id;
         }
 
-        /** Event ���ŏ��ɔ��������I�u�W�F�N�g�ł��B*/
+        /** Event が最初に発生したオブジェクトです。*/
         Object* AWTEvent::getSource() {
             return this->source;
         }
 
-        /** �C�x���g������ꂽ���ǂ�����Ԃ��܂��B*/
+        /** イベントが消費されたかどうかを返します。*/
         bool AWTEvent::isConsumed() {
             return this->consumed;
         }

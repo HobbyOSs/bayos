@@ -7,38 +7,38 @@ using namespace baygui::awt;
 namespace baygui {
     namespace awt {
         namespace event {
-            /** ���̃C�x���g�́A�R���|�[�l���g�ɂ����ăL�[�X�g���[�N�������������Ƃ������܂��B*/
+            /** このイベントは、コンポーネントにおいてキーストロークが発生したことを示します。*/
             class KeyEvent : public AWTEvent {
             public:
                 enum {
-                    /** �u�L�[�v���X�v�C�x���g�ł��B*/
+                    /** 「キープレス」イベントです。*/
                     KEY_PRESSED  = 100,
-                    /** �u�L�[�����[�X�v�C�x���g�ł��B*/
+                    /** 「キーリリース」イベントです。*/
                     KEY_RELEASED = 101
                 };
 
             private:
-                /** �����ł��B*/
+                /** 文字です。*/
                 int keyChar;
-                /** �L�[�R�[�h�ł��B*/
+                /** キーコードです。*/
                 int keyCode;
-                /** �C���q�ł��B*/
+                /** 修飾子です。*/
                 int modifiers;
 
             public:
-                /** �f�t�H���g�R���X�g���N�^�ł��B*/
+                /** デフォルトコンストラクタです。*/
                 KeyEvent();
 
-                /** �w�肳�ꂽ�\�[�X�I�u�W�F�N�g�ƌ^���g�p���āAKeyEvent �I�u�W�F�N�g���\�z���܂��B*/
+                /** 指定されたソースオブジェクトと型を使用して、KeyEvent オブジェクトを構築します。*/
                 KeyEvent(Object* source, int id, int modifiers, int keyCode, char keyChar);
 
-                /** ���̃C�x���g�̃L�[�Ɋ֘A����������Ԃ��܂��B*/
+                /** このイベントのキーに関連した文字を返します。*/
                 char getKeyChar();
 
-                /** ���̃C�x���g�̃L�[�Ɋ֘A���������^�̃L�[�R�[�h��Ԃ��܂��B*/
+                /** このイベントのキーに関連した整数型のキーコードを返します。*/
                 int getKeyCode();
 
-                /** ���̃C�x���g�̃L�[�Ɋ֘A���������^�̏C���q��Ԃ��܂��B*/
+                /** このイベントのキーに関連した整数型の修飾子を返します。*/
                 int getModifiers();
             };
         }

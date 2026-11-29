@@ -5,7 +5,7 @@
 #define PIT_CNT0 0x0040
 
 namespace driver {
-    /* タイマードライバー */
+    /* 繧ｿ繧､繝槭�ｼ繝峨Λ繧､繝舌�ｼ */
     class Timer {
     public:
         static dword count;

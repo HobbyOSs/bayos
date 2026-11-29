@@ -3,7 +3,7 @@
 namespace baygui {
     namespace awt {
         namespace event {
-            /** �f�t�H���g�R���X�g���N�^�ł��B*/
+            /** デフォルトコンストラクタです。*/
             MouseEvent::MouseEvent() {
                 addClassName(baygui_awt_event_MouseEvent);
                 this->consumed = false;
@@ -14,7 +14,7 @@ namespace baygui {
                 this->y = 0;
             }
 
-            /** �w�肳�ꂽ�\�[�X�I�u�W�F�N�g�ƌ^���g�p���āAMouseEvent �I�u�W�F�N�g���\�z���܂��B*/
+            /** 指定されたソースオブジェクトと型を使用して、MouseEvent オブジェクトを構築します。*/
             MouseEvent::MouseEvent(Object* source, int id, int modifiers, int x, int y) {
                 addClassName(baygui_awt_event_MouseEvent);
                 this->consumed = false;
@@ -25,17 +25,17 @@ namespace baygui {
                 this->y = y;
             }
 
-            /** ���̃C�x���g�Ɋ֘A�����{�^���̎�ނ�Ԃ��܂��B*/
+            /** このイベントに関連したボタンの種類を返します。*/
             int MouseEvent::getModifiers() {
                 return this->modifiers;
             }
 
-            /** �C�x���g�����������ʒu�� X ���W�𔭐����̃R���|�[�l���g�ɑ΂��鑊�Έʒu�ŕԂ��܂��B*/
+            /** イベントが発生した位置の X 座標を発生元のコンポーネントに対する相対位置で返します。*/
             int MouseEvent::getX() {
                 return this->x;
             }
 
-            /** �C�x���g�����������ʒu�� Y ���W�𔭐����̃R���|�[�l���g�ɑ΂��鑊�Έʒu�ŕԂ��܂��B*/
+            /** イベントが発生した位置の Y 座標を発生元のコンポーネントに対する相対位置で返します。*/
             int MouseEvent::getY() {
                 return this->y;
             }

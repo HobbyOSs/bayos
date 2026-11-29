@@ -3,9 +3,9 @@
 List<FileEntry*>* FAT12::files = NULL;
 int* FAT12::fat = NULL;
 
-/* ƒNƒ‰ƒXƒ^[‚ğw’è‚µ‚Äƒtƒ@ƒCƒ‹‚Ì“à—e‚ğ“Ç‚İ‚Ş */
+/* ã‚¯ãƒ©ã‚¹ã‚¿ãƒ¼ã‚’æŒ‡å®šã—ã¦ãƒ•ã‚¡ã‚¤ãƒ«ã®å†…å®¹ã‚’èª­ã¿è¾¼ã‚€ */
 void FAT12::read(FileEntry* entry, byte* buf) {
-    byte* img = (byte *) (ADR_DISKIMG + 0x003e00 /* ƒf[ƒ^ŠJnˆÊ’u */);
+    byte* img = (byte *) (ADR_DISKIMG + 0x003e00 /* ãƒ‡ãƒ¼ã‚¿é–‹å§‹ä½ç½® */);
 
     int size    = entry->size;
     int clustno = entry->addr;
@@ -27,15 +27,15 @@ void FAT12::read(FileEntry* entry, byte* buf) {
     }
 }
 
-/* ƒtƒ@ƒCƒ‹ƒ}ƒl[ƒWƒƒ‚Ì‰Šú‰» */
+/* ãƒ•ã‚¡ã‚¤ãƒ«ãƒãƒãƒ¼ã‚¸ãƒ£ã®åˆæœŸåŒ– */
 void FAT12::init() {
-    byte* img = (byte *) (ADR_DISKIMG + 0x000200 /* ƒu[ƒgƒZƒNƒ^ */);
-    FileInfo* finfo = (FileInfo *) (ADR_DISKIMG + 0x002600 /* FAT12î•ñŠJnˆÊ’u */);
+    byte* img = (byte *) (ADR_DISKIMG + 0x000200 /* ãƒ–ãƒ¼ãƒˆã‚»ã‚¯ã‚¿ */);
+    FileInfo* finfo = (FileInfo *) (ADR_DISKIMG + 0x002600 /* FAT12æƒ…å ±é–‹å§‹ä½ç½® */);
 
     FAT12::files = new List<FileEntry*>();
     FAT12::fat   = new int[2880];
 
-    /* FAT‚Ìˆ³k‚ğ“WŠJ */
+    /* FATã®åœ§ç¸®ã‚’å±•é–‹ */
     int j = 0;
     for (int i = 0; i < 2880; i += 2) {
         FAT12::fat[i + 0] = (img[j + 0]      | img[j + 1] << 8) & 0xfff;
@@ -43,12 +43,12 @@ void FAT12::init() {
         j += 3;
     }
 
-    /* ‘Sƒtƒ@ƒCƒ‹‚Ìî•ñ‚ğˆê‹C‚É“Ç‚İ‚ñ‚Å‚¨‚­ */
-    for (int i = 0; i < 224 /* Å‘åƒtƒ@ƒCƒ‹” */; i++) {
+    /* å…¨ãƒ•ã‚¡ã‚¤ãƒ«ã®æƒ…å ±ã‚’ä¸€æ°—ã«èª­ã¿è¾¼ã‚“ã§ãŠã */
+    for (int i = 0; i < 224 /* æœ€å¤§ãƒ•ã‚¡ã‚¤ãƒ«æ•° */; i++) {
         FileInfo info = finfo[i];
         if (info.name[0] == 0x00) {
             break;
-        } else if ((info.type & 0x18 /* ƒtƒ@ƒCƒ‹ */) == 0) {
+        } else if ((info.type & 0x18 /* ãƒ•ã‚¡ã‚¤ãƒ« */) == 0) {
             FileEntry* entry = new FileEntry();
             entry->size = info.size;
             entry->addr = info.clustno;
@@ -59,13 +59,13 @@ void FAT12::init() {
     }
 }
 
-/* ƒtƒ@ƒCƒ‹‚ğŠJ‚­ */
+/* ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã */
 FileEntry* FAT12::load(const char* name)
 {
     char s[12];
     memset(s, ' ',  11);
 
-    /* HOGE____TXT ‚Ì‚æ‚¤‚ÈŒ`‚É•ÏŠ·‚·‚é */
+    /* HOGE____TXT ã®ã‚ˆã†ãªå½¢ã«å¤‰æ›ã™ã‚‹ */
     int j = 0;
     for (int i = 0; j < 11 && name[i] != 0; i++) {
         if (name[i] == '.') {
@@ -73,47 +73,47 @@ FileEntry* FAT12::load(const char* name)
         } else {
             s[j] = name[i];
             if ('a' <= s[j] && s[j] <= 'z') {
-                /* ¬•¶š‚Í‘å•¶š‚É’¼‚· */
+                /* å°æ–‡å­—ã¯å¤§æ–‡å­—ã«ç›´ã™ */
                 s[j] -= 0x20;
             }
             j++;
         }
     }
 
-    /* ƒtƒ@ƒCƒ‹‚ğŒŸõ */
+    /* ãƒ•ã‚¡ã‚¤ãƒ«ã‚’æ¤œç´¢ */
     int I = FAT12::files->size();
     for (int i = 0; i < I; i++) {
         FileEntry* entry = FAT12::files->get(i);
         if (strncmp(entry->name, s, 11) == 0) {
-            /* ‚·‚Å‚É“Ç‚İ‚İÏ‚İ */
+            /* ã™ã§ã«èª­ã¿è¾¼ã¿æ¸ˆã¿ */
             if (entry->data != NULL) {
                 return entry;
             }
 
-            /* ƒtƒ@ƒCƒ‹ƒtƒH[ƒ}ƒbƒgƒ`ƒFƒbƒN */
+            /* ãƒ•ã‚¡ã‚¤ãƒ«ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆãƒã‚§ãƒƒã‚¯ */
             byte* data = new byte[entry->size];
             read(entry, data);
             int tek5s_size = tek_checkformat(entry->size, data);
 
             if (tek5s_size <= 0) {
-                /* ’Êí‚Ìƒtƒ@ƒCƒ‹ */
+                /* é€šå¸¸ã®ãƒ•ã‚¡ã‚¤ãƒ« */
                 entry->data = data;
                 return entry;
             } else {
-                /* tek5sŒ`® */
+                /* tek5så½¢å¼ */
                 entry->data = new byte[tek5s_size];
                 tek_decode(tek5s_size, data, entry->data);
-                entry->size = tek5s_size; /* ¦ Œ³‚ÌƒTƒCƒY‚É‚·‚é‚ÆƒoƒO‚é */
+                entry->size = tek5s_size; /* â€» å…ƒã®ã‚µã‚¤ã‚ºã«ã™ã‚‹ã¨ãƒã‚°ã‚‹ */
                 delete [] data;
                 return entry;
             }
         }
     }
 
-    return NULL; /* Œ©‚Â‚©‚ç‚È‚©‚Á‚½ */
+    return NULL; /* è¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ */
 }
 
-/* ƒtƒ@ƒCƒ‹‚Ìˆê——‚ğ•Ô‚· */
+/* ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸€è¦§ã‚’è¿”ã™ */
 List<FileEntry*>* FAT12::list() {
     return FAT12::files;
 }

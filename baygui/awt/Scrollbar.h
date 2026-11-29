@@ -4,77 +4,77 @@
 namespace baygui {
     namespace awt {
         /**
-         �����E�����X�N���[���o�[�N���X
+         水平・垂直スクロールバークラス
         */
         class Scrollbar : public Component {
         public:
-            /** �����X�N���[���o�[ */
+            /** 水平スクロールバー */
             static const int HORIZONTAL = 0;
-            /** �����X�N���[���o�[ */
+            /** 垂直スクロールバー */
             static const int VERTICAL   = 1;
 
         protected:
-            /** �X�N���[���o�[�̎�ނł��B*/
+            /** スクロールバーの種類です。*/
             int orientation;
-            /** �ŏ��l�ł��B*/
+            /** 最小値です。*/
             int minimum;
-            /** �ő�l�ł��B*/
+            /** 最大値です。*/
             int maximum;
-            /** �u�u���b�N�v�����l�ł��B*/
+            /** 「ブロック」増分値です。*/
             int blocksize;
-            /** ��O�̒l�ł��B*/
+            /** 一つ前の値です。*/
             int preValue;
-            /** ���݂̒l�ł��B*/
+            /** 現在の値です。*/
             int value;
 
         public:
-            /** �V���������X�N���[���o�[���\�z���܂��B*/
+            /** 新しい垂直スクロールバーを構築します。*/
             Scrollbar();
 
-            /** �w�肳�ꂽ�����̐V�����X�N���[���o�[���\�z���܂��B*/
+            /** 指定された方向の新しいスクロールバーを構築します。*/
             Scrollbar(int orientation);
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Scrollbar();
 
-            /** ���̃X�N���[���o�[�́u�u���b�N�v�����l��Ԃ��܂��B*/
+            /** このスクロールバーの「ブロック」増分値を返します。*/
             int getBlocksize();
 
-            /** ���̃X�N���[���o�[�̍ő�l��Ԃ��܂��B*/
+            /** このスクロールバーの最大値を返します。*/
             int getMaximum();
 
-            /** ���̃X�N���[���o�[�̍ŏ��l��Ԃ��܂��B*/
+            /** このスクロールバーの最小値を返します。*/
             int getMinimum();
 
-            /** ���̃X�N���[���o�[�̌��ݒl��Ԃ��܂��B*/
+            /** このスクロールバーの現在値を返します。*/
             int getValue();
 
-            /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+            /** このコンポーネントをペイントします。*/
             virtual void paint(Graphics* g);
 
-            /** ���̃R���|�[�l���g�Ŕ�������}�E�X�C�x���g���������܂��B*/
+            /** このコンポーネントで発生するマウスイベントを処理します。*/
             virtual void processMouseEvent(MouseEvent* e);
 
-            /** ���̃R���|�[�l���g�Ŕ�������}�E�X���[�V�����C�x���g���������܂��B*/
+            /** このコンポーネントで発生するマウスモーションイベントを処理します。*/
             virtual void processMouseMotionEvent(MouseEvent* e);
 
-            /** ���̃X�N���[���o�[�́u�u���b�N�v�����l��ݒ肵�܂��B*/
+            /** このスクロールバーの「ブロック」増分値を設定します。*/
             void setBlocksize(int n);
 
-            /** ���̃X�N���[���o�[�̍ő�l��ݒ肵�܂��B*/
+            /** このスクロールバーの最大値を設定します。*/
             void setMaximum(int n);
 
-            /** ���̃X�N���[���o�[�̍ŏ��l��ݒ肵�܂��B*/
+            /** このスクロールバーの最小値を設定します。*/
             void setMinimum(int n);
 
             /**
-             * ���̃R���|�[�l���g���ړ����A�T�C�Y�ύX���܂��B
-             * �����X�N���[���o�[�̎��͕���16�A�����X�N���[���o�[�̂Ƃ��͍�����16�ɂȂ�܂��B
-             * ����ȊO�̒l��ݒ肵�Ă�16�ɂȂ�܂��B
+             * このコンポーネントを移動し、サイズ変更します。
+             * 垂直スクロールバーの時は幅が16、水平スクロールバーのときは高さが16になります。
+             * それ以外の値を設定しても16になります。
             */
             virtual void setBounds(int x, int y, int w, int h);
 
-            /** ���̃X�N���[���o�[�̒l���A�w�肳�ꂽ�l�ɐݒ肵�܂��B*/
+            /** このスクロールバーの値を、指定された値に設定します。*/
             void setValue(int value);
         };
     }

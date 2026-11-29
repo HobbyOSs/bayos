@@ -2,40 +2,40 @@
 
 namespace baygui {
     namespace awt {
-        /** ƒ‰ƒxƒ‹‚È‚µ‚Ìƒ{ƒ^ƒ“‚ð\’z‚µ‚Ü‚·B*/
+        /** ãƒ©ãƒ™ãƒ«ãªã—ã®ãƒœã‚¿ãƒ³ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Button::Button() {
             addClassName(baygui_awt_Button);
             this->pushed = false;
             this->label  = NULL;
         }
 
-        /** Žw’è‚³‚ê‚½ƒ‰ƒxƒ‹‚ª•t‚¢‚½ƒ{ƒ^ƒ“‚ð\’z‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸãƒ©ãƒ™ãƒ«ãŒä»˜ã„ãŸãƒœã‚¿ãƒ³ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Button::Button(const char* label) {
             addClassName(baygui_awt_Button);
             this->pushed = false;
             setLabel(label);
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Button::~Button() {
             delete this->label;
         }
 
-        /** ƒ{ƒ^ƒ“‚Ìƒ‰ƒxƒ‹‚ð•Ô‚µ‚Ü‚·B*/
+        /** ãƒœã‚¿ãƒ³ã®ãƒ©ãƒ™ãƒ«ã‚’è¿”ã—ã¾ã™ã€‚*/
         char* Button::getLabel() {
             return this->label;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ðƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void Button::paint(Graphics* g) {
             int w = getWidth();
             int h = getHeight();
             
-            /* ˆê“x”wŒiF‚ÅƒNƒŠƒA */
+            /* ä¸€åº¦èƒŒæ™¯è‰²ã§ã‚¯ãƒªã‚¢ */
             g->setColor(getBackground());
             g->fillRect(0, 0, w, h);
             
-            /* ˜g‚ð•`‰æ */
+            /* æž ã‚’æç”» */
             g->setColor(Color::black);
             g->drawLine(2, 0, w - 3, 0);
             g->drawLine(2, h - 1, w - 3, h - 1);
@@ -64,7 +64,7 @@ namespace baygui {
                 g->drawLine(2, 1, w - 3, 1);
             }
             
-            /* •¶Žš—ñ‚ð•`‰æ */
+            /* æ–‡å­—åˆ—ã‚’æç”» */
             int fw = FontMetrice::stringWidth(this->label);
             int fh = FontMetrice::getHeight();
             int x = (w - fw) / 2;
@@ -81,7 +81,7 @@ namespace baygui {
             g->drawString(this->label, x, y);
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒCƒxƒ“ƒg‚ðˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒžã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Button::processMouseEvent(MouseEvent* e) {
             Component::processMouseEvent(e);
 
@@ -97,7 +97,7 @@ namespace baygui {
             }
         }
 
-        /** ƒ{ƒ^ƒ“‚Ìƒ‰ƒxƒ‹‚ðAŽw’è‚³‚ê‚½•¶Žš—ñ‚ÉÝ’è‚µ‚Ü‚·B*/
+        /** ãƒœã‚¿ãƒ³ã®ãƒ©ãƒ™ãƒ«ã‚’ã€æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Button::setLabel(const char* label) {
             if (this->label != NULL) delete this->label;
             int I = strlen(label) + 1;

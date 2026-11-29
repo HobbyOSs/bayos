@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** ¶ã‹÷‚ªÀ•W‹óŠÔ‚Ì (0, 0) ‚É‚ ‚èA•‚Æ‚‚³‚ª—¼•û‚Æ‚à 0 ‚ÌV‚µ‚¢ Rectangle ‚ğ\’z‚µ‚Ü‚·B*/
+        /** å·¦ä¸Šéš…ãŒåº§æ¨™ç©ºé–“ã® (0, 0) ã«ã‚ã‚Šã€å¹…ã¨é«˜ã•ãŒä¸¡æ–¹ã¨ã‚‚ 0 ã®æ–°ã—ã„ Rectangle ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Rectangle::Rectangle() {
             addClassName(baygui_awt_Rectangle);
             x = y = width = height = 0;

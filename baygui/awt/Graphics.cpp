@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** V‚µ‚¢ Graphics ƒIƒuƒWƒFƒNƒg‚ðì¬‚µ‚Ü‚·B*/
+        /** æ–°ã—ã„ Graphics ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã—ã¾ã™ã€‚*/
         Graphics::Graphics() {
             addClassName(baygui_awt_Graphics);
             this->frame  = NULL;
@@ -13,8 +13,8 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ÌÀ•W‘ÌŒn‚ÌÀ•W (x1, y1) ‚Æ
-         * À•W (x2, y2) ‚Æ‚ÌŠÔ‚ÉŒ»Ý‚ÌF‚ðŽg‚Á‚Äü‚ð•`‚«‚Ü‚·B
+         * ã“ã®ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®åº§æ¨™ä½“ç³»ã®åº§æ¨™ (x1, y1) ã¨
+         * åº§æ¨™ (x2, y2) ã¨ã®é–“ã«ç¾åœ¨ã®è‰²ã‚’ä½¿ã£ã¦ç·šã‚’æãã¾ã™ã€‚
         */
         void Graphics::drawLine(int x1, int y1, int x2, int y2) {
 #ifdef HARIBOTE
@@ -65,7 +65,7 @@ namespace baygui {
 #endif
         }
 
-        /** Žw’è‚³‚ê‚½“_‚ð•`‚«‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸç‚¹ã‚’æãã¾ã™ã€‚*/
         void Graphics::drawPixel(int x, int y) {
 #ifdef HARIBOTE
             api_point(
@@ -92,7 +92,7 @@ namespace baygui {
 #endif
         }
 
-        /** Žw’è‚³‚ê‚½‹éŒ`‚Ì—ÖŠs‚ð•`‚«‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸçŸ©å½¢ã®è¼ªéƒ­ã‚’æãã¾ã™ã€‚*/
         void Graphics::drawRect(int x, int y, int width, int height) {
             drawLine(x, y, x + width - 1, y);
             drawLine(x, y, x, y + height - 1);
@@ -101,8 +101,8 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ÌŒ»Ý‚ÌƒtƒHƒ“ƒg‚ÆF‚ðŽg‚¢A
-         * Žw’è‚³‚ê‚½•¶Žš—ñ‚É‚æ‚Á‚ÄŽw’è‚³‚ê‚½ƒeƒLƒXƒg‚ð•`‚«‚Ü‚·B
+         * ã“ã®ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ç¾åœ¨ã®ãƒ•ã‚©ãƒ³ãƒˆã¨è‰²ã‚’ä½¿ã„ã€
+         * æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ã«ã‚ˆã£ã¦æŒ‡å®šã•ã‚ŒãŸãƒ†ã‚­ã‚¹ãƒˆã‚’æãã¾ã™ã€‚
         */
         void Graphics::drawString(const char* str, int x, int y) {
 #ifdef HARIBOTE
@@ -117,7 +117,7 @@ namespace baygui {
 #endif
         }
 
-        /** Žw’è‚³‚ê‚½‹éŒ`‚ð“h‚è‚Â‚Ô‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸçŸ©å½¢ã‚’å¡—ã‚Šã¤ã¶ã—ã¾ã™ã€‚*/
         void Graphics::fillRect(int x, int y, int w, int h) {
 #ifdef HARIBOTE
             api_boxfilwin(
@@ -150,17 +150,17 @@ namespace baygui {
 #endif
         }
 
-        /** ‚±‚ÌƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ÌŒ»Ý‚ÌF‚ðAŽw’è‚³‚ê‚½F‚ÉÝ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ç¾åœ¨ã®è‰²ã‚’ã€æŒ‡å®šã•ã‚ŒãŸè‰²ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Graphics::setColor(unsigned int color) {
             this->color = color;
         }
 
-        /** ‚±‚ÌƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ÌŒ»Ý‚ÌF‚ðAŽw’è‚³‚ê‚½F‚ÉÝ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ç¾åœ¨ã®è‰²ã‚’ã€æŒ‡å®šã•ã‚ŒãŸè‰²ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Graphics::setColor(unsigned char r, unsigned char g, unsigned char b) {
             this->color = (r << 16 | g << 8 | b);
         }
 
-        /** ƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ÌŒ´“_‚ðŒ»Ý‚ÌÀ•WŒn‚Ì (x, y) ‚É•ÏŠ·‚µ‚Ü‚·B*/
+        /** ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®åŽŸç‚¹ã‚’ç¾åœ¨ã®åº§æ¨™ç³»ã® (x, y) ã«å¤‰æ›ã—ã¾ã™ã€‚*/
         void Graphics::translate(int x, int y) {
             this->tx = x;
             this->ty = y;

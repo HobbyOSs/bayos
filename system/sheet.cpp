@@ -14,24 +14,24 @@ WSTR_INFO* SheetCtl::wstrinfo = NULL;
 
 #define inGetUInt16(b) (word)((word)((b)[1]) << 8 | (word)((b)[0]))
 
-/* ‰Šú‰» */
+/* åˆæœŸåŒ– */
 void SheetCtl::init() {
-    /* ‰æ–Ê‚Ìƒpƒ‰ƒ[ƒ^ */
+    /* ç”»é¢ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ */
     BOOT_PARAM* boot_param = (BOOT_PARAM *) ADR_BOOTINFO;
 
-    /* ‰º•~‚«ˆê——‚Ì‰Šú‰» */
+    /* ä¸‹æ•·ãä¸€è¦§ã®åˆæœŸåŒ– */
     SheetCtl::xsize = boot_param->screen_x;
     SheetCtl::ysize = boot_param->screen_y;
-    SheetCtl::top   = -1; /* ƒV[ƒg‚Íˆê–‡‚à‚È‚¢ */
+    SheetCtl::top   = -1; /* ã‚·ãƒ¼ãƒˆã¯ä¸€æšã‚‚ãªã„ */
     SheetCtl::map   = (byte *) malloc(SheetCtl::xsize * SheetCtl::ysize);
     SheetCtl::vram  = (word *) boot_param->vram;
     SheetCtl::sheets  = new Sheet*[MAX_SHEETS];
     SheetCtl::sheets0 = new Sheet[MAX_SHEETS];
     for (int i = 0; i < MAX_SHEETS; i++) {
-        SheetCtl::sheets0[i].flags = 0; /* –¢g—pƒ}[ƒN */
+        SheetCtl::sheets0[i].flags = 0; /* æœªä½¿ç”¨ãƒãƒ¼ã‚¯ */
     }
 
-    /* •Ç† */
+    /* å£ç´™ */
     back = SheetCtl::allocate();
     word* buffer = (word *) malloc(SheetCtl::xsize * SheetCtl::ysize * sizeof(short));
     SheetCtl::setbuf(back, buffer, SheetCtl::xsize, SheetCtl::ysize, -1);
@@ -46,7 +46,7 @@ void SheetCtl::init() {
     FileEntry* entry = File::load("BAYOS.BM5");
     if (entry != NULL) {
         byte* aData = entry->data;
-        /* •Ç†‚ğ‚Q–‡¶‰E‘ÎÌ‚É“\‚é */
+        /* å£ç´™ã‚’ï¼’æšå·¦å³å¯¾ç§°ã«è²¼ã‚‹ */
         for (int i = 0; i < WALLPAPER_HEIGHT; i++) {
             for (int j = 0; j < WALLPAPER_WIDTH; j++) {
                 int offset = 0x36 + i * WALLPAPER_WIDTH * 3 + j * 3;
@@ -85,7 +85,7 @@ void SheetCtl::init() {
     #endif
     SheetCtl::updown(back, 0);
 
-    /* ‘SŠpƒtƒHƒ“ƒg‚Ì“Ç‚İ‚İ */
+    /* å…¨è§’ãƒ•ã‚©ãƒ³ãƒˆã®èª­ã¿è¾¼ã¿ */
     FileEntry* font = File::load("SHGOTH12.UF5");
     if (font->size > 0) {
         SheetCtl::zenkaku = font->data;
@@ -104,22 +104,22 @@ void SheetCtl::init() {
     SheetCtl::wstrinfo = new WSTR_INFO();
 }
 
-/* ‰º•~‚«‚ğæ“¾‚·‚é */
+/* ä¸‹æ•·ãã‚’å–å¾—ã™ã‚‹ */
 Sheet *SheetCtl::allocate() {
     Sheet *sht;
     for (int i = 0; i < MAX_SHEETS; i++) {
         if (SheetCtl::sheets0[i].flags == 0) {
             sht = &SheetCtl::sheets0[i];
-            sht->flags =  1; /* g—p’†ƒ}[ƒN */
-            sht->depth = -1; /* ”ñ•\¦’† */
+            sht->flags =  1; /* ä½¿ç”¨ä¸­ãƒãƒ¼ã‚¯ */
+            sht->depth = -1; /* éè¡¨ç¤ºä¸­ */
             sht->task  = Scheduler::current;
             return sht;
         }
     }
-    return 0; /* ‘S‚Ä‚ÌƒV[ƒg‚ªg—p’†‚¾‚Á‚½ */
+    return 0; /* å…¨ã¦ã®ã‚·ãƒ¼ãƒˆãŒä½¿ç”¨ä¸­ã ã£ãŸ */
 }
 
-/* ‰º•~‚«‚ÌƒTƒCƒY‚Æƒoƒbƒtƒ@‚ğİ’è‚·‚é */
+/* ä¸‹æ•·ãã®ã‚µã‚¤ã‚ºã¨ãƒãƒƒãƒ•ã‚¡ã‚’è¨­å®šã™ã‚‹ */
 void SheetCtl::setbuf(Sheet* sht, word* buf, int xsize, int ysize, int transparent) {
     sht->buffer      = buf;
     sht->width       = xsize;
@@ -127,7 +127,7 @@ void SheetCtl::setbuf(Sheet* sht, word* buf, int xsize, int ysize, int transpare
     sht->transparent = transparent;
 }
 
-/* ƒ}ƒbƒvXVi“à•”ŠÖ”j*/
+/* ãƒãƒƒãƒ—æ›´æ–°ï¼ˆå†…éƒ¨é–¢æ•°ï¼‰*/
 void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
     int h, bx, by, vx, vy, bx0, by0, bx1, by1, sid4, *p;
     byte sid, *map = SheetCtl::map;
@@ -147,7 +147,7 @@ void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
     }
     for (h = h0; h <= SheetCtl::top; h++) {
         sht = SheetCtl::sheets[h];
-        sid = sht - SheetCtl::sheets0; /* ”Ô’n‚ğˆø‚«Z‚µ‚Ä‚»‚ê‚ğ‰º‚¶‚«”Ô†‚Æ‚µ‚Ä—˜—p */
+        sid = sht - SheetCtl::sheets0; /* ç•ªåœ°ã‚’å¼•ãç®—ã—ã¦ãã‚Œã‚’ä¸‹ã˜ãç•ªå·ã¨ã—ã¦åˆ©ç”¨ */
         buf = sht->buffer;
         bx0 = vx0 - sht->vx0;
         by0 = vy0 - sht->vy0;
@@ -167,8 +167,8 @@ void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
         }
         if (sht->transparent == -1) {
             if ((sht->vx0 & 3) == 0 && (bx0 & 3) == 0 && (bx1 & 3) == 0) {
-                /* “§–¾F‚È‚µê—p‚Ì‚‘¬”Åi4ƒoƒCƒgŒ^j */
-                bx1 = (bx1 - bx0) / 4; /* MOV‰ñ” */
+                /* é€æ˜è‰²ãªã—å°‚ç”¨ã®é«˜é€Ÿç‰ˆï¼ˆ4ãƒã‚¤ãƒˆå‹ï¼‰ */
+                bx1 = (bx1 - bx0) / 4; /* MOVå›æ•° */
                 sid4 = sid | sid << 8 | sid << 16 | sid << 24;
                 for (by = by0; by < by1; by++) {
                     vy = sht->vy0 + by;
@@ -179,7 +179,7 @@ void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
                     }
                 }
             } else {
-                /* “§–¾F‚È‚µê—p‚Ì’á‘¬”Åi1ƒoƒCƒgŒ^j */
+                /* é€æ˜è‰²ãªã—å°‚ç”¨ã®ä½é€Ÿç‰ˆï¼ˆ1ãƒã‚¤ãƒˆå‹ï¼‰ */
                 for (by = by0; by < by1; by++) {
                     vy = sht->vy0 + by;
                     for (bx = bx0; bx < bx1; bx++) {
@@ -189,7 +189,7 @@ void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
                 }
             }
         } else {
-            /* “§–¾F‚ ‚è‚Ìˆê”Ê”Å */
+            /* é€æ˜è‰²ã‚ã‚Šã®ä¸€èˆ¬ç‰ˆ */
             for (by = by0; by < by1; by++) {
                 vy = sht->vy0 + by;
                 for (bx = bx0; bx < bx1; bx++) {
@@ -203,13 +203,13 @@ void SheetCtl::refreshmap(int vx0, int vy0, int vx1, int vy1, int h0) {
     }
 }
 
-/* ‰æ–ÊXVi“à•”ŠÖ”j*/
+/* ç”»é¢æ›´æ–°ï¼ˆå†…éƒ¨é–¢æ•°ï¼‰*/
 void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
     int h, bx, by, vx, vy, bx0, by0, bx1, by1, bx2, i, i1, *q, *r;
     byte *map = SheetCtl::map, sid;
     word *vram = SheetCtl::vram, *buf, sid2, *p;
     Sheet *sht;
-    /* refresh”ÍˆÍ‚ª‰æ–ÊŠO‚É‚Í‚İo‚µ‚Ä‚¢‚½‚ç•â³ */
+    /* refreshç¯„å›²ãŒç”»é¢å¤–ã«ã¯ã¿å‡ºã—ã¦ã„ãŸã‚‰è£œæ­£ */
     if (vx0 < 0) {
         vx0 = 0;
     }
@@ -226,7 +226,7 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
         sht = SheetCtl::sheets[h];
         buf = sht->buffer;
         sid = sht - SheetCtl::sheets0;
-        /* vx0`vy1‚ğg‚Á‚ÄAbx0`by1‚ğ‹tZ‚·‚é */
+        /* vx0ï½vy1ã‚’ä½¿ã£ã¦ã€bx0ï½by1ã‚’é€†ç®—ã™ã‚‹ */
         bx0 = vx0 - sht->vx0;
         by0 = vy0 - sht->vy0;
         bx1 = vx1 - sht->vx0;
@@ -244,15 +244,15 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
             by1 = sht->height;
         }
         if ((sht->vx0 & 2) == 0) {
-            /* 4ƒoƒCƒgŒ^ */
-            i  = (bx0 + 1) / 2; /* bx0‚ğ2‚ÅŠ„‚Á‚½‚à‚Ìi’[”Ø‚èã‚°j */
-            i1 =  bx1      / 2; /* bx1‚ğ2‚ÅŠ„‚Á‚½‚à‚Ìi’[”Ø‚èÌ‚Äj */
+            /* 4ãƒã‚¤ãƒˆå‹ */
+            i  = (bx0 + 1) / 2; /* bx0ã‚’2ã§å‰²ã£ãŸã‚‚ã®ï¼ˆç«¯æ•°åˆ‡ã‚Šä¸Šã’ï¼‰ */
+            i1 =  bx1      / 2; /* bx1ã‚’2ã§å‰²ã£ãŸã‚‚ã®ï¼ˆç«¯æ•°åˆ‡ã‚Šæ¨ã¦ï¼‰ */
             i1 = i1 - i;
             sid2 = sid | sid << 8;
             for (by = by0; by < by1; by++) {
                 vy = sht->vy0 + by;
                 for (bx = bx0; bx < bx1 && (bx & 1) != 0; bx++) {
-                    /* ‘O‚Ì’[”‚ğ1ƒoƒCƒg‚¸‚Â */
+                    /* å‰ã®ç«¯æ•°ã‚’1ãƒã‚¤ãƒˆãšã¤ */
                     vx = sht->vx0 + bx;
                     if (map[vy * SheetCtl::xsize + vx] == sid) {
                         vram[vy * SheetCtl::xsize + vx] = buf[by * sht->width + bx];
@@ -263,7 +263,7 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
                 q = (int  *) &vram[vy * SheetCtl::xsize + vx];
                 r = (int  *) &buf[by * sht->width + bx];
                 for (i = 0; i < i1; i++) {
-                    /* 2‚Ì”{”•”•ª */
+                    /* 2ã®å€æ•°éƒ¨åˆ† */
                     if (p[i] == sid2) {
                         q[i] = r[i];
                     } else {
@@ -278,7 +278,7 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
                     }
                 }
                 for (bx += i1 * 2; bx < bx1; bx++) {
-                    /* Œã‚ë‚Ì’[”‚ğ1ƒoƒCƒg‚¸‚Â */
+                    /* å¾Œã‚ã®ç«¯æ•°ã‚’1ãƒã‚¤ãƒˆãšã¤ */
                     vx = sht->vx0 + bx;
                     if (map[vy * SheetCtl::xsize + vx] == sid) {
                         vram[vy * SheetCtl::xsize + vx] = buf[by * sht->width + bx];
@@ -286,7 +286,7 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
                 }
             }
         } else {
-            /* 2ƒoƒCƒgŒ^ */
+            /* 2ãƒã‚¤ãƒˆå‹ */
             for (by = by0; by < by1; by++) {
                 vy = sht->vy0 + by;
                 for (bx = bx0; bx < bx1; bx++) {
@@ -300,24 +300,24 @@ void SheetCtl::refreshsub(int vx0, int vy0, int vx1, int vy1, int h0, int h1) {
     }
 }
 
-/* ‰º•~‚«‚Ì[‚³XV */
+/* ä¸‹æ•·ãã®æ·±ã•æ›´æ–° */
 void SheetCtl::updown(Sheet* sht, int depth) {
-    int h, old = sht->depth; /* İ’è‘O‚Ì‚‚³‚ğ‹L‰¯‚·‚é */
+    int h, old = sht->depth; /* è¨­å®šå‰ã®é«˜ã•ã‚’è¨˜æ†¶ã™ã‚‹ */
 
-    /* w’è‚ª’á‚·‚¬‚â‚‚·‚¬‚¾‚Á‚½‚çAC³‚·‚é */
+    /* æŒ‡å®šãŒä½ã™ãã‚„é«˜ã™ãã ã£ãŸã‚‰ã€ä¿®æ­£ã™ã‚‹ */
     if (depth > SheetCtl::top + 1) {
         depth = SheetCtl::top + 1;
     }
     if (depth < -1) {
         depth = -1;
     }
-    sht->depth = depth; /* ‚‚³‚ğİ’è */
+    sht->depth = depth; /* é«˜ã•ã‚’è¨­å®š */
 
-    /* ˆÈ‰º‚Íå‚Ésheets[]‚Ì•À‚×‘Ö‚¦ */
+    /* ä»¥ä¸‹ã¯ä¸»ã«sheets[]ã®ä¸¦ã¹æ›¿ãˆ */
     if (old > depth) {
-        /* ˆÈ‘O‚æ‚è‚à’á‚­‚È‚é */
+        /* ä»¥å‰ã‚ˆã‚Šã‚‚ä½ããªã‚‹ */
         if (depth >= 0) {
-            /* ŠÔ‚Ì‚à‚Ì‚ğˆø‚«ã‚°‚é */
+            /* é–“ã®ã‚‚ã®ã‚’å¼•ãä¸Šã’ã‚‹ */
             for (h = old; h > depth; h--) {
                 SheetCtl::sheets[h] = SheetCtl::sheets[h - 1];
                 SheetCtl::sheets[h]->depth = h;
@@ -326,59 +326,59 @@ void SheetCtl::updown(Sheet* sht, int depth) {
             SheetCtl::refreshmap(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, depth + 1);
             SheetCtl::refreshsub(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, depth + 1, old);
         } else {
-            /* ”ñ•\¦‰» */
+            /* éè¡¨ç¤ºåŒ– */
             if (SheetCtl::top > old) {
-                /* ã‚É‚È‚Á‚Ä‚¢‚é‚à‚Ì‚ğ‚¨‚ë‚· */
+                /* ä¸Šã«ãªã£ã¦ã„ã‚‹ã‚‚ã®ã‚’ãŠã‚ã™ */
                 for (h = old; h < SheetCtl::top; h++) {
                     SheetCtl::sheets[h] = SheetCtl::sheets[h + 1];
                     SheetCtl::sheets[h]->depth = h;
                 }
             }
-            SheetCtl::top--; /* •\¦’†‚Ì‰º‚¶‚«‚ªˆê‚ÂŒ¸‚é‚Ì‚ÅAˆê”Ôã‚Ì‚‚³‚ªŒ¸‚é */
+            SheetCtl::top--; /* è¡¨ç¤ºä¸­ã®ä¸‹ã˜ããŒä¸€ã¤æ¸›ã‚‹ã®ã§ã€ä¸€ç•ªä¸Šã®é«˜ã•ãŒæ¸›ã‚‹ */
             SheetCtl::refreshmap(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, 0);
             SheetCtl::refreshsub(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, 0, old - 1);
         }
     } else if (old < depth) {
-        /* ˆÈ‘O‚æ‚è‚à‚‚­‚È‚é */
+        /* ä»¥å‰ã‚ˆã‚Šã‚‚é«˜ããªã‚‹ */
         if (old >= 0) {
-            /* ŠÔ‚Ì‚à‚Ì‚ğ‰Ÿ‚µ‰º‚°‚é */
+            /* é–“ã®ã‚‚ã®ã‚’æŠ¼ã—ä¸‹ã’ã‚‹ */
             for (h = old; h < depth; h++) {
                 SheetCtl::sheets[h] = SheetCtl::sheets[h + 1];
                 SheetCtl::sheets[h]->depth = h;
             }
             SheetCtl::sheets[depth] = sht;
         } else {
-            /* ”ñ•\¦ó‘Ô‚©‚ç•\¦ó‘Ô‚Ö */
-            /* ã‚É‚È‚é‚à‚Ì‚ğ‚¿ã‚°‚é */
+            /* éè¡¨ç¤ºçŠ¶æ…‹ã‹ã‚‰è¡¨ç¤ºçŠ¶æ…‹ã¸ */
+            /* ä¸Šã«ãªã‚‹ã‚‚ã®ã‚’æŒã¡ä¸Šã’ã‚‹ */
             for (h = SheetCtl::top; h >= depth; h--) {
                 SheetCtl::sheets[h + 1] = SheetCtl::sheets[h];
                 SheetCtl::sheets[h + 1]->depth = h + 1;
             }
             SheetCtl::sheets[depth] = sht;
-            SheetCtl::top++; /* •\¦’†‚Ì‰º‚¶‚«‚ªˆê‚Â‘‚¦‚é‚Ì‚ÅAˆê”Ôã‚Ì‚‚³‚ª‘‚¦‚é */
+            SheetCtl::top++; /* è¡¨ç¤ºä¸­ã®ä¸‹ã˜ããŒä¸€ã¤å¢—ãˆã‚‹ã®ã§ã€ä¸€ç•ªä¸Šã®é«˜ã•ãŒå¢—ãˆã‚‹ */
         }
         SheetCtl::refreshmap(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, depth);
         SheetCtl::refreshsub(sht->vx0, sht->vy0, sht->vx0 + sht->width, sht->vy0 + sht->height, depth, depth);
     }
 }
 
-/* ‰º•~‚«‚Ì•”•ªÄ•`‰æ */
+/* ä¸‹æ•·ãã®éƒ¨åˆ†å†æç”» */
 void SheetCtl::refresh(Sheet* sht, int bx0, int by0, int bx1, int by1) {
     if (sht->depth >= 0) {
-        /* ‚à‚µ‚à•\¦’†‚È‚çAV‚µ‚¢‰º‚¶‚«‚Ìî•ñ‚É‰ˆ‚Á‚Ä‰æ–Ê‚ğ•`‚«’¼‚· */
+        /* ã‚‚ã—ã‚‚è¡¨ç¤ºä¸­ãªã‚‰ã€æ–°ã—ã„ä¸‹ã˜ãã®æƒ…å ±ã«æ²¿ã£ã¦ç”»é¢ã‚’æãç›´ã™ */
         SheetCtl::refreshsub(sht->vx0 + bx0, sht->vy0 + by0, sht->vx0 + bx1, sht->vy0 + by1, sht->depth, sht->depth);
     }
 }
 
-/* ‰º•~‚«‚ÌˆÚ“® */
+/* ä¸‹æ•·ãã®ç§»å‹• */
 void SheetCtl::slide(Sheet* sht, int vx0, int vy0) {
     int old_vx0 = sht->vx0, old_vy0 = sht->vy0;
-    vx0 = (vx0 + 2) & ~3; /* 4ƒhƒbƒg‚¸‚Â‚µ‚©“®‚©‚¹‚È‚¢ */
-    vy0 = (vy0 + 2) & ~3; /* 4ƒhƒbƒg‚¸‚Â‚µ‚©“®‚©‚¹‚È‚¢ */
+    vx0 = (vx0 + 2) & ~3; /* 4ãƒ‰ãƒƒãƒˆãšã¤ã—ã‹å‹•ã‹ã›ãªã„ */
+    vy0 = (vy0 + 2) & ~3; /* 4ãƒ‰ãƒƒãƒˆãšã¤ã—ã‹å‹•ã‹ã›ãªã„ */
     sht->vx0 = vx0;
     sht->vy0 = vy0;
     if (sht->depth >= 0) {
-        /* ‚à‚µ‚à•\¦’†‚È‚çAV‚µ‚¢‰º‚¶‚«‚Ìî•ñ‚É‰ˆ‚Á‚Ä‰æ–Ê‚ğ•`‚«’¼‚· */
+        /* ã‚‚ã—ã‚‚è¡¨ç¤ºä¸­ãªã‚‰ã€æ–°ã—ã„ä¸‹ã˜ãã®æƒ…å ±ã«æ²¿ã£ã¦ç”»é¢ã‚’æãç›´ã™ */
         SheetCtl::refreshmap(old_vx0, old_vy0, old_vx0 + sht->width, old_vy0 + sht->height, 0);
         SheetCtl::refreshmap(vx0, vy0, vx0 + sht->width, vy0 + sht->height, sht->depth);
         SheetCtl::refreshsub(old_vx0, old_vy0, old_vx0 + sht->width, old_vy0 + sht->height, 0, sht->depth - 1);
@@ -386,15 +386,15 @@ void SheetCtl::slide(Sheet* sht, int vx0, int vy0) {
     }
 }
 
-/* ‰º•~‚«‚Ì”jŠü */
+/* ä¸‹æ•·ãã®ç ´æ£„ */
 void SheetCtl::dispose(Sheet* sht) {
     if (sht->depth >= 0) {
-        SheetCtl::updown(sht, -1); /* •\¦’†‚È‚ç‚Ü‚¸”ñ•\¦‚É‚·‚é */
+        SheetCtl::updown(sht, -1); /* è¡¨ç¤ºä¸­ãªã‚‰ã¾ãšéè¡¨ç¤ºã«ã™ã‚‹ */
     }
-    sht->flags = 0; /* –¢g—pƒ}[ƒN */
+    sht->flags = 0; /* æœªä½¿ç”¨ãƒãƒ¼ã‚¯ */
 }
 
-/* “_‚ğ‘Å‚Â */
+/* ç‚¹ã‚’æ‰“ã¤ */
 void SheetCtl::drawPixel(Sheet* sht, int x, int y, word col) {
     int tx = 0;
     int ty = 0;
@@ -403,7 +403,7 @@ void SheetCtl::drawPixel(Sheet* sht, int x, int y, word col) {
     sht->buffer[(tx + x) + cw * (ty + y)] = col;
 }
 
-/* ü‚ğˆø‚­ */
+/* ç·šã‚’å¼•ã */
 void SheetCtl::drawLine(Sheet* sht, int x0, int y0, int x1, int y1, word col) {
     int tx = 0;
     int ty = 0;
@@ -440,7 +440,7 @@ void SheetCtl::drawLine(Sheet* sht, int x0, int y0, int x1, int y1, word col) {
     }
 }
 
-/* ‹éŒ`‚ğ•`‚­ */
+/* çŸ©å½¢ã‚’æã */
 void SheetCtl::drawRect(Sheet* sht, int x, int y, int width, int height, word col) {
     int tx = 0;
     int ty = 0;
@@ -458,7 +458,7 @@ void SheetCtl::drawRect(Sheet* sht, int x, int y, int width, int height, word co
     }
 }
 
-/* ‹éŒ`‚ğ“h‚è‚Â‚Ô‚· */
+/* çŸ©å½¢ã‚’å¡—ã‚Šã¤ã¶ã™ */
 void SheetCtl::fillRect(Sheet* sht, int x0, int y0, int x1, int y1, word col) {
     int tx = 0;
     int ty = 0;
@@ -471,7 +471,7 @@ void SheetCtl::fillRect(Sheet* sht, int x0, int y0, int x1, int y1, word col) {
     }
 }
 
-/* •¶š—ñ‚ğ•`‰æ‚·‚é */
+/* æ–‡å­—åˆ—ã‚’æç”»ã™ã‚‹ */
 void SheetCtl::drawString(Sheet* sht, char* title, int x0, int y0, word col) {
     int bw = 0, bh = FONT_H, length = 0;
     int sw = sht != NULL ? sht->width : 0;
@@ -528,15 +528,15 @@ void SheetCtl::drawString(Sheet* sht, char* title, int x0, int y0, word col) {
     SheetCtl::wstrinfo->length = length;
 }
 
-/* ˜g‚ğ•`‚­ */
+/* æ ã‚’æã */
 void SheetCtl::drawFrame(Sheet* sht, char* title) {
     int w = sht->width;
     int h = sht->height;
 
-    /* ”wŒi“h‚è‚Â‚Ô‚µ */
+    /* èƒŒæ™¯å¡—ã‚Šã¤ã¶ã— */
     fillRect(sht, 0, 0, w, h, LIGHT_GRAY);
 
-    /* •Â‚¶‚éƒ{ƒ^ƒ“ */
+    /* é–‰ã˜ã‚‹ãƒœã‚¿ãƒ³ */
     static byte icon_close_data [] = {
                                          0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x2,
                                          0x1,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x8,
@@ -571,13 +571,13 @@ void SheetCtl::drawFrame(Sheet* sht, char* title) {
         }
     }
 
-    /* ŠO˜g */
+    /* å¤–æ  */
     drawRect(sht, 0, 0, w, h, BLACK);
 
-    /* “à˜g */
+    /* å†…æ  */
     drawRect(sht, 5, 21, w - 10, h - 26, BLACK);
 
-    /* ‰ü */
+    /* ç¸ç·š */
     drawLine(sht, 4, 20, 4, h - 6,  DARK_GRAY);
     drawLine(sht, 4, 20, w - 6, 20, DARK_GRAY);
     drawLine(sht, w - 5, 21, w - 5, h - 6, WHITE);
@@ -587,12 +587,12 @@ void SheetCtl::drawFrame(Sheet* sht, char* title) {
     drawLine(sht, w - 2, 2, w - 2, h - 2, DARK_GRAY);
     drawLine(sht, 2, h - 2, w - 3, h - 2, DARK_GRAY);
 
-    /* ƒ^ƒCƒgƒ‹• */
+    /* ã‚¿ã‚¤ãƒˆãƒ«å¹… */
     drawString(NULL, title, 0, 0, 0);
     int L = SheetCtl::wstrinfo->width + FONT_W;
     int W = (w - L) / 2;
 
-    /* ƒ^ƒCƒgƒ‹ü */
+    /* ã‚¿ã‚¤ãƒˆãƒ«ç·š */
     for (int y = 4; y <= 14; y += 2) {
         drawLine(sht, 21, y, W - 1, y, WHITE);
         drawLine(sht, 22, y + 1, W, y + 1, DARK_GRAY);
@@ -600,7 +600,7 @@ void SheetCtl::drawFrame(Sheet* sht, char* title) {
         drawLine(sht, W + L + 1, y + 1, w - 5, y + 1, DARK_GRAY);
     }
 
-    /* ƒ^ƒCƒgƒ‹ */
+    /* ã‚¿ã‚¤ãƒˆãƒ« */
     drawString(sht, title, W + FONT_W / 2, ((22 - FONT_H) / 2), BLACK);
     drawString(sht, title, W + FONT_W / 2 + 1, ((22 - FONT_H) / 2), BLACK);
 }

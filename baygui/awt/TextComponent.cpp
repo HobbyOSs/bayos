@@ -2,37 +2,37 @@
 
 namespace baygui {
     namespace awt {
-        /** �f�X�g���N�^�ł��B*/
+        /** デストラクタです。*/
         TextComponent::~TextComponent() {
             delete this->text;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g�}���L�����b�g�̈ʒu��Ԃ��܂��B*/
+        /** このテキストコンポーネントのテキスト挿入キャレットの位置を返します。*/
         int TextComponent::getCaretPosition() {
             return this->position;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g��Ԃ��܂��B*/
+        /** このテキストコンポーネントのテキストを返します。*/
         char* TextComponent::getText() {
             return this->text;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g���ҏW�\�ł��邩�ǂ����������܂��B*/
+        /** このテキストコンポーネントが編集可能であるかどうかを示します。*/
         bool TextComponent::isEditable() {
             return this->editable;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g�Ƀe�L�X�g�}���L�����b�g�̈ʒu��ݒ肵�܂��B */
+        /** このテキストコンポーネントにテキスト挿入キャレットの位置を設定します。 */
         void TextComponent::setCaretPosition(int position) {
             this->position = position;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g���ҏW�\�ł��邩�ǂ�����ݒ肵�܂��B*/
+        /** このテキストコンポーネントが編集可能であるかどうかを設定します。*/
         void TextComponent::setEditable(bool b) {
             this->editable = b;
         }
 
-        /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g���A�w�肳�ꂽ�e�L�X�g�ɐݒ肵�܂��B*/
+        /** このテキストコンポーネントのテキストを、指定されたテキストに設定します。*/
         void TextComponent::setText(const char* text) {
             if (this->text != NULL) delete this->text;
             int I = strlen(text) + 1;

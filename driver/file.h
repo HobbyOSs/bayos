@@ -5,7 +5,7 @@
 #define FS_TYPE_ISO9660 2
 
 namespace driver {
-    /* ファイルエントリ */
+    /* 繝輔ぃ繧､繝ｫ繧ｨ繝ｳ繝医Μ */
     class FileEntry {
     public:
         int   size;
@@ -14,7 +14,7 @@ namespace driver {
         byte* data;
     };
 
-    /* 仮想ファイルマネージャ */
+    /* 莉ｮ諠ｳ繝輔ぃ繧､繝ｫ繝槭ロ繝ｼ繧ｸ繝｣ */
     class File {
     public:
         static int type;

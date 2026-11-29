@@ -4,7 +4,7 @@
 #define bcd_to_num(c) ((c >> 4) * 10 + (c & 0x0f))
 
 namespace driver {
-    /* リアルタイムクロックドライバー */
+    /* 繝ｪ繧｢繝ｫ繧ｿ繧､繝繧ｯ繝ｭ繝�繧ｯ繝峨Λ繧､繝舌�ｼ */
     class RTC {
     public:
         static int year, month, day, hour, minutes, second;

@@ -1,17 +1,17 @@
 #include "../bayos.h"
 
-/* ƒRƒ“ƒXƒgƒ‰ƒNƒ^ */
+/* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ */
 Message::Message() {
     type = from = arg1 = arg2 = arg3 = len = 0;
     data = NULL;
 }
 
-/* ƒfƒXƒgƒ‰ƒNƒ^ */
+/* ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ */
 Message::~Message() {
     delete [] data;
 }
 
-/* ƒƒbƒZ[ƒW‚Ì¶¬ */
+/* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®ç”Ÿæˆ */
 Message* Message::create(int type, int arg1, int arg2, int arg3, int arg4, int len, byte* data) {
     Message* e = new Message();
     e->type = type;
@@ -30,7 +30,7 @@ Message* Message::create(int type, int arg1, int arg2, int arg3, int arg4, int l
     return e;
 }
 
-/* ƒƒbƒZ[ƒW‚Ì‘—M */
+/* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®é€ä¿¡ */
 void Message::send(int to, Message* msg) {
     Scheduler::task_list[to]->fifo->add(msg);
 }

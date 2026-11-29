@@ -9,7 +9,7 @@
 #define KBC_MODE             0x0047
 
 namespace driver {
-    /* PS/2キーボードドライバー */
+    /* PS/2繧ｭ繝ｼ繝懊�ｼ繝峨ラ繝ｩ繧､繝舌�ｼ */
     class Keyboard {
     private:
         static char ascii_table[];

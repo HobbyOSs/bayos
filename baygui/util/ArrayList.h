@@ -5,54 +5,54 @@ using namespace baygui::lang;
 
 namespace baygui {
     namespace util {
-        /** List �C���^�t�F�[�X�̃T�C�Y�ύX�\�Ȕz��̎����ł��B*/
+        /** List インタフェースのサイズ変更可能な配列の実装です。*/
         class ArrayList : public Object {
         private:
-            /** ���X�g�̃f�t�H���g�e�ʂł��B*/
+            /** リストのデフォルト容量です。*/
             static const int defaultCapacity = 5;
-            /** ���X�g���̗v�f�ꗗ�ł��B*/
+            /** リスト内の要素一覧です。*/
             Object** _elements;
-            /** ���X�g���̗v�f���ł��B*/
+            /** リスト内の要素数です。*/
             int _size;
-            /** ���X�g�̌��݂̗e�ʂł��B*/
+            /** リストの現在の容量です。*/
             int _capacity;
 
         private:
-            /** �v���C�x�[�g�ϐ��̏��������s���܂��B*/
+            /** プライベート変数の初期化を行います。*/
             void initialize();
 
         public:
-            /** ��̃��X�g���쐬���܂��B*/
+            /** 空のリストを作成します。*/
             ArrayList();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~ArrayList();
 
-            /** ���X�g�̎w�肳�ꂽ�ʒu�ɁA�w�肳�ꂽ�v�f��}�����܂��B*/
+            /** リストの指定された位置に、指定された要素を挿入します。*/
             bool add(Object* o);
 
-            /** ���X�g���炷�ׂĂ̗v�f���폜���܂��B*/
+            /** リストからすべての要素を削除します。*/
             void clear();
 
-            /** ���X�g�Ɏw��̗v�f������ꍇ�� true ��Ԃ��܂��B*/
+            /** リストに指定の要素がある場合に true を返します。*/
             bool contains(Object* elem);
 
-            /** ���X�g���̎w�肳�ꂽ�ʒu�ɂ���v�f��Ԃ��܂��B*/
+            /** リスト内の指定された位置にある要素を返します。*/
             Object* get(int index);
 
-            /** �w�肳�ꂽ�����Ɠ������e�̗v�f��擪���猟�����܂��B*/
+            /** 指定された引数と同じ内容の要素を先頭から検索します。*/
             int indexOf(Object* elem);
 
-            /** ���X�g�ɗv�f���Ȃ����ǂ����𔻒肵�܂��B*/
+            /** リストに要素がないかどうかを判定します。*/
             bool isEmpty();
 
-            /** ���X�g���̎w�肳�ꂽ�ʒu����v�f���폜���܂��B*/
+            /** リスト内の指定された位置から要素を削除します。*/
             Object* remove(int index);
 
-            /** ���X�g���ɂ���v�f�̐���Ԃ��܂��B*/
+            /** リスト内にある要素の数を返します。*/
             int size();
 
-            /** ���X�g���̂��ׂĂ̗v�f�������������Ŋi�[����Ă���z���Ԃ��܂��B*/
+            /** リスト内のすべての要素が正しい順序で格納されている配列を返します。*/
             Object** toArray();
         };
     }

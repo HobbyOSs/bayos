@@ -1,7 +1,7 @@
 #ifndef __SYSCALL_H__
 #define __SYSCALL_H__
 
-/* ’è”éŒ¾ */
+/* å®šæ•°å®£è¨€ */
 
 #ifndef NULL
 #define NULL        0
@@ -16,29 +16,29 @@ typedef unsigned char  byte;
 typedef unsigned short word;
 typedef unsigned int   dword;
 
-/* ƒ}ƒEƒXî•ñ */
+/* ãƒã‚¦ã‚¹æƒ…å ± */
 typedef struct MOUSE_INFO {
     int x, y, button, state;
 };
 
-/* ƒVƒXƒeƒ€î•ñ */
+/* ã‚·ã‚¹ãƒ†ãƒ æƒ…å ± */
 typedef struct SYS_INFO {
-    byte cyls;     /* ƒu[ƒgƒZƒNƒ^‚Í‚Ç‚±‚Ü‚ÅƒfƒBƒXƒN‚ğ“Ç‚ñ‚¾‚Ì‚© */
-    byte leds;     /* ƒu[ƒg‚ÌƒL[ƒ{[ƒh‚ÌLED‚Ìó‘Ô */
-    byte bpps;     /* ƒrƒfƒIƒ‚[ƒh  ‰½ƒrƒbƒgƒJƒ‰[‚© */
-    byte reserve;  /* —\–ñ */
-    word screen_x; /* ‰æ–Ê‰ğ‘œ“x */
-    word screen_y; /* ‰æ–Ê‰ğ‘œ“x */
-    byte *vram;    /* VRAM‚ÌƒAƒhƒŒƒX */
-    word os_type;  /* OS‚Ìí•Ê */
+    byte cyls;     /* ãƒ–ãƒ¼ãƒˆã‚»ã‚¯ã‚¿ã¯ã©ã“ã¾ã§ãƒ‡ã‚£ã‚¹ã‚¯ã‚’èª­ã‚“ã ã®ã‹ */
+    byte leds;     /* ãƒ–ãƒ¼ãƒˆæ™‚ã®ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®LEDã®çŠ¶æ…‹ */
+    byte bpps;     /* ãƒ“ãƒ‡ã‚ªãƒ¢ãƒ¼ãƒ‰  ä½•ãƒ“ãƒƒãƒˆã‚«ãƒ©ãƒ¼ã‹ */
+    byte reserve;  /* äºˆç´„ */
+    word screen_x; /* ç”»é¢è§£åƒåº¦ */
+    word screen_y; /* ç”»é¢è§£åƒåº¦ */
+    byte *vram;    /* VRAMã®ã‚¢ãƒ‰ãƒ¬ã‚¹ */
+    word os_type;  /* OSã®ç¨®åˆ¥ */
 };
 
-/* “ú•tî•ñ */
+/* æ—¥ä»˜æƒ…å ± */
 typedef struct TIME_INFO {
     int year, month, day, hour, minutes, second;
 };
 
-/* ƒƒbƒZ[ƒWí•Ê */
+/* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç¨®åˆ¥ */
 
 #define MSG_MOUSE_PRESSED      1
 #define MSG_MOUSE_RELEASED     2
@@ -52,18 +52,18 @@ typedef struct TIME_INFO {
 #define MSG_WINDOW_CLOSE       10
 #define MSG_WINDOW_OPEN        11
 
-/* ƒƒbƒZ[ƒWî•ñ */
+/* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸æƒ…å ± */
 typedef struct MSG_INFO {
     int type, from, arg1, arg2, arg3, arg4, len;
     byte* data;
 };
 
-/* ƒƒCƒh•¶š—ñî•ñ */
+/* ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—æƒ…å ± */
 typedef struct WSTR_INFO {
     int width, height, length;
 };
 
-/* “ÁêƒL[ƒR[ƒh */
+/* ç‰¹æ®Šã‚­ãƒ¼ã‚³ãƒ¼ãƒ‰ */
 
 #define L_CTRL_PRESSED     29
 #define L_SHIFT_PRESSED    42
@@ -91,7 +91,7 @@ typedef struct WSTR_INFO {
 #define DOWN_RELEASED      208
 #define PAGE_DOWN_RELEASED 209
 
-/* ‚Í‚è‚Ú‚ÄOSŒİŠ·ƒVƒXƒeƒ€ƒR[ƒ‹ */
+/* ã¯ã‚Šã¼ã¦OSäº’æ›ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ« */
 extern "C" {
     void  api_putchar(char c);
     void  api_putstr0(char* s);
@@ -122,7 +122,7 @@ extern "C" {
     int   api_getlang(void);
 }
 
-/* ‚Í‚è‚Ú‚Ä—F‚Ì‰ï‹¤’ÊƒVƒXƒeƒ€ƒR[ƒ‹ */
+/* ã¯ã‚Šã¼ã¦å‹ã®ä¼šå…±é€šã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ« */
 extern "C" {
     void tomo_getmouse(int win, MOUSE_INFO *info);
     int  tomo_gettick(void);
@@ -135,7 +135,7 @@ extern "C" {
     void tomo_rdtsc(int *high, int *low);
 }
 
-/* BayOSƒVƒXƒeƒ€ƒR[ƒ‹ */
+/* BayOSã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ« */
 extern "C" {
     int  bayos_thread_id();
     int  bayos_thread_join(dword function);
@@ -146,7 +146,7 @@ extern "C" {
     int  bayos_get_wstr_info(char *str, WSTR_INFO *info);
 }
 
-/* CŒ¾Œê—pŠÖ” */
+/* Cè¨€èªç”¨é–¢æ•° */
 extern "C" {
     void  HariMain(void);
     void* memcpy(void* s1, const void* s2, size_t size);
@@ -154,7 +154,7 @@ extern "C" {
     int   printf(const char* format, ...);
 }
 
-/* C++—p‰‰Zq */
+/* C++ç”¨æ¼”ç®—å­ */
 void* operator new(size_t size);
 void* operator new[](size_t size);
 void  operator delete(void* address);

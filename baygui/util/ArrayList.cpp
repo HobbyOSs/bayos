@@ -2,28 +2,28 @@
 
 namespace baygui {
     namespace util {
-        /** ƒvƒ‰ƒCƒx[ƒg•Ï”‚Ì‰Šú‰»‚ğs‚¢‚Ü‚·B*/
+        /** ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆå¤‰æ•°ã®åˆæœŸåŒ–ã‚’è¡Œã„ã¾ã™ã€‚*/
         void ArrayList::initialize() {
             this->_elements = new Object*[defaultCapacity];
             this->_size = 0;
             this->_capacity = defaultCapacity;
         }
 
-        /** ‹ó‚ÌƒŠƒXƒg‚ğì¬‚µ‚Ü‚·B*/
+        /** ç©ºã®ãƒªã‚¹ãƒˆã‚’ä½œæˆã—ã¾ã™ã€‚*/
         ArrayList::ArrayList() {
             addClassName(baygui_util_ArrayList);
             initialize();
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         ArrayList::~ArrayList() {
             delete [] this->_elements;
         }
 
-        /** ƒŠƒXƒg‚Ìw’è‚³‚ê‚½ˆÊ’u‚ÉAw’è‚³‚ê‚½—v‘f‚ğ‘}“ü‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆã®æŒ‡å®šã•ã‚ŒãŸä½ç½®ã«ã€æŒ‡å®šã•ã‚ŒãŸè¦ç´ ã‚’æŒ¿å…¥ã—ã¾ã™ã€‚*/
         bool ArrayList::add(Object* o) {
             if (this->_size == this->_capacity) {
-                /* ‘«‚è‚È‚­‚È‚Á‚½‚ç—e—Ê‚ğ”{‚É‘‚â‚· */
+                /* è¶³ã‚Šãªããªã£ãŸã‚‰å®¹é‡ã‚’å€ã«å¢—ã‚„ã™ */
                 this->_capacity <<= 1;
                 Object** ptr = new Object*[this->_capacity];
                 for (int i = 0; i < this->_size; i++) {
@@ -37,23 +37,23 @@ namespace baygui {
             return true;
         }
 
-        /** ƒŠƒXƒg‚©‚ç‚·‚×‚Ä‚Ì—v‘f‚ğíœ‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆã‹ã‚‰ã™ã¹ã¦ã®è¦ç´ ã‚’å‰Šé™¤ã—ã¾ã™ã€‚*/
         void ArrayList::clear() {
             delete [] this->_elements;
             initialize();
         }
 
-        /** ƒŠƒXƒg‚Éw’è‚Ì—v‘f‚ª‚ ‚éê‡‚É true ‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆã«æŒ‡å®šã®è¦ç´ ãŒã‚ã‚‹å ´åˆã« true ã‚’è¿”ã—ã¾ã™ã€‚*/
         bool ArrayList::contains(Object* elem) {
             return indexOf(elem) != -1;
         }
 
-        /** ƒŠƒXƒg“à‚Ìw’è‚³‚ê‚½ˆÊ’u‚É‚ ‚é—v‘f‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆå†…ã®æŒ‡å®šã•ã‚ŒãŸä½ç½®ã«ã‚ã‚‹è¦ç´ ã‚’è¿”ã—ã¾ã™ã€‚*/
         Object* ArrayList::get(int index) {
             return (index < 0) ? NULL : this->_elements[index];
         }
 
-        /** w’è‚³‚ê‚½ˆø”‚Æ“¯‚¶“à—e‚Ì—v‘f‚ğæ“ª‚©‚çŒŸõ‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸå¼•æ•°ã¨åŒã˜å†…å®¹ã®è¦ç´ ã‚’å…ˆé ­ã‹ã‚‰æ¤œç´¢ã—ã¾ã™ã€‚*/
         int ArrayList::indexOf(Object* elem) {
             for (int i = 0; i < this->_size; i++) {
                 if (elem == this->_elements[i]) return i;
@@ -61,12 +61,12 @@ namespace baygui {
             return -1;
         }
 
-        /** ƒŠƒXƒg‚É—v‘f‚ª‚È‚¢‚©‚Ç‚¤‚©‚ğ”»’è‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆã«è¦ç´ ãŒãªã„ã‹ã©ã†ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚*/
         bool ArrayList::isEmpty() {
             return this->_size == 0;
         }
 
-        /** ƒŠƒXƒg“à‚Ìw’è‚³‚ê‚½ˆÊ’u‚©‚ç—v‘f‚ğíœ‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆå†…ã®æŒ‡å®šã•ã‚ŒãŸä½ç½®ã‹ã‚‰è¦ç´ ã‚’å‰Šé™¤ã—ã¾ã™ã€‚*/
         Object* ArrayList::remove(int index) {
             if (index < 0) return NULL;
             this->_size--;
@@ -77,12 +77,12 @@ namespace baygui {
             return obj;
         }
 
-        /** ƒŠƒXƒg“à‚É‚ ‚é—v‘f‚Ì”‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆå†…ã«ã‚ã‚‹è¦ç´ ã®æ•°ã‚’è¿”ã—ã¾ã™ã€‚*/
         int ArrayList::size() {
             return this->_size;
         }
 
-        /** ƒŠƒXƒg“à‚Ì‚·‚×‚Ä‚Ì—v‘f‚ª³‚µ‚¢‡˜‚ÅŠi”[‚³‚ê‚Ä‚¢‚é”z—ñ‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆå†…ã®ã™ã¹ã¦ã®è¦ç´ ãŒæ­£ã—ã„é †åºã§æ ¼ç´ã•ã‚Œã¦ã„ã‚‹é…åˆ—ã‚’è¿”ã—ã¾ã™ã€‚*/
         Object** ArrayList::toArray() {
             return this->_elements;
         }

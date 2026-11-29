@@ -6,13 +6,13 @@ Task* Scheduler::current     = NULL;
 Task* Scheduler::fpu         = NULL;
 bool Scheduler::ready        = false;
 
-/* ƒXƒPƒWƒ…[ƒ‰‚Ì‰Šú‰» */
+/* ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ©ã®åˆæœŸåŒ– */
 void Scheduler::init() {
-    /* •Ï”‚Ì‰Šú‰» */
+    /* å¤‰æ•°ã®åˆæœŸåŒ– */
     Scheduler::task_list = new Task*[MAX_TASKS];
     Scheduler::runq      = new List<Task*>();
 
-    /* ƒ^ƒXƒNˆê——‚Ì‰Šú‰» */
+    /* ã‚¿ã‚¹ã‚¯ä¸€è¦§ã®åˆæœŸåŒ– */
     SegmentDescriptor* gdt = (SegmentDescriptor *) ADDRESS_GDT;
     for (int i = 0; i < MAX_TASKS; i++) {
         Scheduler::task_list[i] = new Task();
@@ -21,41 +21,41 @@ void Scheduler::init() {
         Scheduler::task_list[i]->enable   = false;
         Scheduler::task_list[i]->fifo     = new List<Message*>();
         Scheduler::task_list[i]->tss.ldtr = (TASK_GDT_0 + MAX_TASKS + i) * 8;
-        /* ƒJ[ƒlƒ‹ƒ^ƒXƒN—p‹Lqq‚Ìİ’è */
+        /* ã‚«ãƒ¼ãƒãƒ«ã‚¿ã‚¹ã‚¯ç”¨è¨˜è¿°å­ã®è¨­å®š */
         Descriptor::setSegmentDescriptor
             (gdt + TASK_GDT_0 + i, 103, (int) &Scheduler::task_list[i]->tss, AR_TSS32);
-        /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“—p‹Lqq‚Ìİ’è */
+        /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ç”¨è¨˜è¿°å­ã®è¨­å®š */
         Descriptor::setSegmentDescriptor
             (gdt + TASK_GDT_0 + MAX_TASKS + i, 15, (int) Scheduler::task_list[i]->ldt, AR_LDT);
     }
 
-    /* [0]ƒJ[ƒlƒ‹ƒ^ƒXƒN‚Ìİ’è */
+    /* [0]ã‚«ãƒ¼ãƒãƒ«ã‚¿ã‚¹ã‚¯ã®è¨­å®š */
     Scheduler::current = allocateTask(0, "KERNEL");
 
-    /* [1]ƒAƒCƒhƒ‹ƒ^ƒXƒN‚Ìİ’è */
+    /* [1]ã‚¢ã‚¤ãƒ‰ãƒ«ã‚¿ã‚¹ã‚¯ã®è¨­å®š */
     Task* idle = allocateTask((int) &task_idle, "IDLE");
 
-    /* [2]ƒL[ƒ{[ƒhƒ^ƒXƒN‚Ìİ’è */
+    /* [2]ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚¿ã‚¹ã‚¯ã®è¨­å®š */
     Task* keyboard = allocateTask((int) &task_keyboard, "KEYBOARD");
 
-    /* [3]ƒ}ƒEƒXƒ^ƒXƒN‚Ìİ’è */
+    /* [3]ãƒã‚¦ã‚¹ã‚¿ã‚¹ã‚¯ã®è¨­å®š */
     Task* mouse = allocateTask((int) &task_mouse, "MOUSE");
 
-    /* [4]ƒRƒ“ƒ\[ƒ‹ƒ^ƒXƒN‚Ìİ’è */
+    /* [4]ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¿ã‚¹ã‚¯ã®è¨­å®š */
     Task* console = allocateTask((int) &task_console, "CONSOLE");
 
-    /* ÀsƒLƒ…[‚Éƒ^ƒXƒN‚ğ‹l‚ß‚Ş */
+    /* å®Ÿè¡Œã‚­ãƒ¥ãƒ¼ã«ã‚¿ã‚¹ã‚¯ã‚’è©°ã‚è¾¼ã‚€ */
     Scheduler::runq->add(idle);
     Scheduler::runq->add(keyboard);
     Scheduler::runq->add(mouse);
     Scheduler::runq->add(console);
     Scheduler::runq->add(Scheduler::current);
 
-    /* ƒXƒPƒWƒ…[ƒŠƒ“ƒO‰Â”\ */
+    /* ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒªãƒ³ã‚°å¯èƒ½ */
     Scheduler::ready = true;
 }
 
-/* ‹ó‚¢‚Ä‚¢‚éƒ^ƒXƒN‚Ìæ“¾ */
+/* ç©ºã„ã¦ã„ã‚‹ã‚¿ã‚¹ã‚¯ã®å–å¾— */
 Task* Scheduler::allocateTask(int eip, const char* name) {
     for (int i = 0; i < MAX_TASKS; i++) {
         if (Scheduler::task_list[i]->enable == false) {
@@ -67,7 +67,7 @@ Task* Scheduler::allocateTask(int eip, const char* name) {
                 Scheduler::task_list[i]->tss.esp     = (int) (new byte[64 * 1024] + (64 * 1024));
                 Scheduler::task_list[i]->tss.eip     = eip;
                 Scheduler::task_list[i]->tss.eflags  = 0x00000202; /* IF = 1; */
-                Scheduler::task_list[i]->tss.eax     = 0; /* ‚Æ‚è‚ ‚¦‚¸0‚É‚µ‚Ä‚¨‚­‚±‚Æ‚É‚·‚é */
+                Scheduler::task_list[i]->tss.eax     = 0; /* ã¨ã‚Šã‚ãˆãš0ã«ã—ã¦ãŠãã“ã¨ã«ã™ã‚‹ */
                 Scheduler::task_list[i]->tss.ecx     = 0;
                 Scheduler::task_list[i]->tss.edx     = 0;
                 Scheduler::task_list[i]->tss.ebx     = 0;
@@ -92,9 +92,9 @@ Task* Scheduler::allocateTask(int eip, const char* name) {
     return NULL;
 }
 
-/* ƒ^ƒXƒN‚ğE‚· */
+/* ã‚¿ã‚¹ã‚¯ã‚’æ®ºã™ */
 void Scheduler::killTask(int id) {
-    /* ƒJ[ƒlƒ‹ƒ^ƒXƒN‚©‚çƒRƒ“ƒ\[ƒ‹ƒ^ƒXƒN‚Ü‚Å‚ÍE‚¹‚È‚¢ */
+    /* ã‚«ãƒ¼ãƒãƒ«ã‚¿ã‚¹ã‚¯ã‹ã‚‰ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¿ã‚¹ã‚¯ã¾ã§ã¯æ®ºã›ãªã„ */
     if (TASK_CONSOLE < id && id < MAX_TASKS) {
         Task* task = Scheduler::task_list[id];
         task->enable = false;
@@ -105,7 +105,7 @@ void Scheduler::killTask(int id) {
 }
 
 #if 0
-/* ƒ^ƒXƒN‚ğˆê“I‚É~‚ß‚é */
+/* ã‚¿ã‚¹ã‚¯ã‚’ä¸€æ™‚çš„ã«æ­¢ã‚ã‚‹ */
 void Scheduler::sleepTask(dword ms) {
     if (ms < 10) {
         while (0 < ms--) {
@@ -121,7 +121,7 @@ void Scheduler::sleepTask(dword ms) {
 }
 #endif
 
-/* ’èŠú“I‚Èƒ^ƒXƒNƒXƒCƒbƒ` */
+/* å®šæœŸçš„ãªã‚¿ã‚¹ã‚¯ã‚¹ã‚¤ãƒƒãƒ */
 void Scheduler::switchTask() {
     if (Scheduler::ready == false) return;
     Scheduler::current = Scheduler::runq->removeAt(0);
@@ -129,53 +129,53 @@ void Scheduler::switchTask() {
     farjmp(0, Scheduler::current->selector);
 }
 
-/* ƒAƒCƒhƒ‹ƒ^ƒXƒN */
+/* ã‚¢ã‚¤ãƒ‰ãƒ«ã‚¿ã‚¹ã‚¯ */
 void task_idle(void) {
     for (;;) {
         io_hlt();
     }
 }
 
-/* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“Àsƒ^ƒXƒN */
+/* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³å®Ÿè¡Œã‚¿ã‚¹ã‚¯ */
 void task_exec(void) {
-    /* Às’†‚Ìƒ^ƒXƒN */
+    /* å®Ÿè¡Œä¸­ã®ã‚¿ã‚¹ã‚¯ */
     Task* current = Scheduler::current;
 
     if (current->fifo->isEmpty() == false) {
-        /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ */
+        /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿ */
         Message* message = current->fifo->removeAt(0);
         FileEntry* entry = File::load((char *) message->data);
         delete(message);
         dword app_size = entry->size;
         byte* app_code = entry->data;
 
-        /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“î•ñ‚Ìæ“¾ */
+        /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±ã®å–å¾— */
         int seg_size     = *((int *) (app_code + 0x0000));
         int esp          = *((int *) (app_code + 0x000c));
         int data_size    = *((int *) (app_code + 0x0010));
         int data_hrb     = *((int *) (app_code + 0x0014));
         int malloc_start = *((int *) (app_code + 0x0020));
 
-        /* ƒfƒoƒbƒO—p */
+        /* ãƒ‡ãƒãƒƒã‚°ç”¨ */
         //Console::printf("%d,%x,%d,%x,%x\n", seg_size, esp, data_size, data_hrb, malloc_start);
 
-        /* ƒf[ƒ^ƒZƒOƒƒ“ƒg‚ÌŠm•Û‚ÆƒAƒvƒŠƒP[ƒVƒ‡ƒ“—pƒƒ‚ƒŠƒ}ƒl[ƒWƒƒ‚Ì‰Šú‰» */
+        /* ãƒ‡ãƒ¼ã‚¿ã‚»ã‚°ãƒ¡ãƒ³ãƒˆã®ç¢ºä¿ã¨ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ç”¨ãƒ¡ãƒ¢ãƒªãƒãƒãƒ¼ã‚¸ãƒ£ã®åˆæœŸåŒ– */
         byte* app_data   = new byte[seg_size];
         current->ds_base = (int) app_data;
         current->memory  = new Memory();
         current->memory->init((dword) &app_data[malloc_start], (dword) &app_data[seg_size - 1]);
 
-        /* ƒf[ƒ^ƒZƒOƒƒ“ƒg‚ÆƒR[ƒhƒZƒOƒƒ“ƒg‚Ìİ’è */
+        /* ãƒ‡ãƒ¼ã‚¿ã‚»ã‚°ãƒ¡ãƒ³ãƒˆã¨ã‚³ãƒ¼ãƒ‰ã‚»ã‚°ãƒ¡ãƒ³ãƒˆã®è¨­å®š */
         Descriptor::setSegmentDescriptor
             (&current->ldt[0], app_size - 1, (int) app_code, AR_CODE32_ER + 0x60);
         Descriptor::setSegmentDescriptor
             (&current->ldt[1], seg_size - 1, (int) app_data, AR_DATA32_RW + 0x60);
         memcpy(&app_data[esp], &app_code[data_hrb], data_size - 1);
 
-        /* ÀsŠJn */
+        /* å®Ÿè¡Œé–‹å§‹ */
         start_app(0x1b, 0 * 8 + 4, esp, 1 * 8 + 4, &(current->tss.esp0));
 
-        /* ÀsI—¹ */
+        /* å®Ÿè¡Œçµ‚äº† */
         delete(current->memory);
         delete(app_data);
     }
@@ -184,23 +184,23 @@ void task_exec(void) {
 }
 
 
-/* ƒL[ƒ{[ƒhƒ^ƒXƒN */
+/* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚¿ã‚¹ã‚¯ */
 void task_keyboard(void) {
     for (;;) {
         List<Message*>* fifo = Scheduler::current->fifo;
         if (fifo->isEmpty() == false) {
-            io_cli(); /* Š„‚è‚İ‚ğ‹Ö~‚·‚é */
+            io_cli(); /* å‰²ã‚Šè¾¼ã¿ã‚’ç¦æ­¢ã™ã‚‹ */
             Message* message = fifo->removeAt(0);
             char c = Keyboard::decode(message->arg1);
             Sheet* sheet = SheetCtl::sheets[SheetCtl::top - 1];
             if (sheet->task != NULL) {
-                /* ƒRƒ“ƒ\[ƒ‹‚ÌƒL[“ü—Í */
+                /* ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã®ã‚­ãƒ¼å…¥åŠ› */
                 if (Keyboard::state == MSG_KEY_PRESSED && c != 0 && sheet->task->id == TASK_CONSOLE) {
                     //Console::putKey(c);
                     Message::send(TASK_CONSOLE, Message::create(MSG_CONSOLE_PUTKEY,  c));
                 }
 
-                /* ƒL[ƒCƒxƒ“ƒg */
+                /* ã‚­ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆ */
                 else {
                     Message::send(
                         sheet->task->id, 
@@ -209,16 +209,16 @@ void task_keyboard(void) {
                 }
             }
             delete message;
-            io_sti(); /* Š„‚è‚İ‚ğ‹–‰Â‚·‚é */
+            io_sti(); /* å‰²ã‚Šè¾¼ã¿ã‚’è¨±å¯ã™ã‚‹ */
         } else {
-            /* FIFO‚ª‹ó‚É‚È‚Á‚½‚ç•Ê‚Ìƒ^ƒXƒN‚ÉØ‚è‘Ö‚¦ */
+            /* FIFOãŒç©ºã«ãªã£ãŸã‚‰åˆ¥ã®ã‚¿ã‚¹ã‚¯ã«åˆ‡ã‚Šæ›¿ãˆ */
             Scheduler::switchTask();
         }
     }
 }
 
 
-/* ƒ}ƒEƒXƒ^ƒXƒN */
+/* ãƒã‚¦ã‚¹ã‚¿ã‚¹ã‚¯ */
 void task_mouse(void) {
     bool drag_flag = false;
     int  mx = 0, my = 0;
@@ -226,20 +226,20 @@ void task_mouse(void) {
     for (;;) {
         List<Message*>* fifo = Scheduler::current->fifo;
         if (fifo->isEmpty() == false) {
-            io_cli(); /* Š„‚è‚İ‚ğ‹Ö~‚·‚é */
+            io_cli(); /* å‰²ã‚Šè¾¼ã¿ã‚’ç¦æ­¢ã™ã‚‹ */
             Message* message = fifo->removeAt(0);
             if (Mouse::decode(message->arg1) != 0) {
-                /* ƒ}ƒEƒX‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½ */
+                /* ãƒã‚¦ã‚¹ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸ */
                 if (Mouse::state == MSG_MOUSE_PRESSED) {
                     for (int i = SheetCtl::top - 1; i > 0; i--) {
                         Sheet* sheet = SheetCtl::sheets[i];
 
-                        /* •Â‚¶‚éƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½ */
+                        /* é–‰ã˜ã‚‹ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸ */
                         if (sheet->vx0 + 4 < Mouse::x && Mouse::x < sheet->vx0 + 17 &&
                                 sheet->vy0 + 4 < Mouse::y && Mouse::y < sheet->vy0 + 17 &&
                                     sheet->task != NULL)
                         {
-                            /* ƒCƒxƒ“ƒg”­¶ */
+                            /* ã‚¤ãƒ™ãƒ³ãƒˆç™ºç”Ÿ */
                             Message::send(
                                 sheet->task->id, 
                                 Message::create(MSG_WINDOW_CLOSE, (int) sheet)
@@ -247,25 +247,25 @@ void task_mouse(void) {
                             break;
                         }
 
-                        /* ƒ^ƒCƒgƒ‹ƒo[‚ª‰Ÿ‚³‚ê‚½ */
+                        /* ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼ãŒæŠ¼ã•ã‚ŒãŸ */
                         else if (sheet->vx0 < Mouse::x && Mouse::x < sheet->vx0 + sheet->width &&
                                    sheet->vy0 < Mouse::y && Mouse::y < sheet->vy0 + INSETS_TOP)
                         {
-                            /* ˆê”Ôã‚È‚çƒhƒ‰ƒbƒO‘ÎÛ‚É‚·‚é */
+                            /* ä¸€ç•ªä¸Šãªã‚‰ãƒ‰ãƒ©ãƒƒã‚°å¯¾è±¡ã«ã™ã‚‹ */
                             if (i == SheetCtl::top - 1) {
                                 drag_flag = true;
                                 mx = Mouse::x - sheet->vx0;
                                 my = Mouse::y - sheet->vy0;
                                 break;
                             }
-                            /* ‰º•~‚«‚ğˆê”Ôã‚©‚ç‚Q”Ô–Ú‚Éˆø‚«ã‚°‚é */
+                            /* ä¸‹æ•·ãã‚’ä¸€ç•ªä¸Šã‹ã‚‰ï¼’ç•ªç›®ã«å¼•ãä¸Šã’ã‚‹ */
                             if (i < SheetCtl::top - 1) {
                                 SheetCtl::updown(sheet, SheetCtl::top - 1);
                                 break;
                             }
                         }
 
-                        /* ƒCƒxƒ“ƒg”­¶ */
+                        /* ã‚¤ãƒ™ãƒ³ãƒˆç™ºç”Ÿ */
                         else if (sheet->vx0 < Mouse::x && Mouse::x < sheet->vx0 + sheet->width &&
                                     sheet->vy0 < Mouse::y && Mouse::y < sheet->vy0 + sheet->height &&
                                         i == SheetCtl::top - 1 && sheet->task != NULL)
@@ -281,15 +281,15 @@ void task_mouse(void) {
                     }
                 }
 
-                /* ƒ}ƒEƒX‚ªƒhƒ‰ƒbƒO‚³‚ê‚½ */
+                /* ãƒã‚¦ã‚¹ãŒãƒ‰ãƒ©ãƒƒã‚°ã•ã‚ŒãŸ */
                 else if (Mouse::state == MSG_MOUSE_DRAGGED) {
-                    /* ‰º•~‚«‚ğ“®‚©‚· */
+                    /* ä¸‹æ•·ãã‚’å‹•ã‹ã™ */
                     if (drag_flag == true) {
                         Sheet* sheet = SheetCtl::sheets[SheetCtl::top - 1];
                         SheetCtl::slide(sheet, Mouse::x - mx, Mouse::y - my);
                     }
 
-                    /* ƒCƒxƒ“ƒg”­¶ */
+                    /* ã‚¤ãƒ™ãƒ³ãƒˆç™ºç”Ÿ */
                     else {
                         Sheet* sheet = SheetCtl::sheets[SheetCtl::top - 1];
                         if (sheet->vx0 < Mouse::x && Mouse::x < sheet->vx0 + sheet->width &&
@@ -306,7 +306,7 @@ void task_mouse(void) {
                     }
                 }
 
-                /* ƒ}ƒEƒX‚ª“®‚¢‚½ */
+                /* ãƒã‚¦ã‚¹ãŒå‹•ã„ãŸ */
                 else if (Mouse::state == MSG_MOUSE_MOVED) {
                     Sheet* sheet = SheetCtl::sheets[SheetCtl::top - 1];
                     if (sheet->vx0 < Mouse::x && Mouse::x < sheet->vx0 + sheet->width &&
@@ -322,14 +322,14 @@ void task_mouse(void) {
                     }
                 }
 
-                /* ƒ}ƒEƒX‚Ìƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½ */
+                /* ãƒã‚¦ã‚¹ã®ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸ */
                 else if (Mouse::state == MSG_MOUSE_RELEASED) {
-                    /* ‰º•~‚«‚ÌˆÚ“®I—¹ */
+                    /* ä¸‹æ•·ãã®ç§»å‹•çµ‚äº† */
                     if (drag_flag == true) {
                         drag_flag = false;
                     }
 
-                    /* ƒCƒxƒ“ƒg”­¶ */
+                    /* ã‚¤ãƒ™ãƒ³ãƒˆç™ºç”Ÿ */
                     else {
                         Sheet* sheet = SheetCtl::sheets[SheetCtl::top - 1];
                         if (sheet->vx0 < Mouse::x && Mouse::x < sheet->vx0 + sheet->width &&
@@ -348,15 +348,15 @@ void task_mouse(void) {
                 Mouse::draw();
             }
             delete message;
-            io_sti(); /* Š„‚è‚İ‚ğ‹–‰Â‚·‚é */
+            io_sti(); /* å‰²ã‚Šè¾¼ã¿ã‚’è¨±å¯ã™ã‚‹ */
         } else {
-            /* FIFO‚ª‹ó‚É‚È‚Á‚½‚ç•Ê‚Ìƒ^ƒXƒN‚ÉØ‚è‘Ö‚¦ */
+            /* FIFOãŒç©ºã«ãªã£ãŸã‚‰åˆ¥ã®ã‚¿ã‚¹ã‚¯ã«åˆ‡ã‚Šæ›¿ãˆ */
             Scheduler::switchTask();
         }
     }
 }
 
-/* ƒRƒ“ƒ\[ƒ‹ƒ^ƒXƒN */
+/* ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¿ã‚¹ã‚¯ */
 void task_console(void) {
     Console* console = new Console();
     console->init();
@@ -365,15 +365,15 @@ void task_console(void) {
     for (;;) {
         List<Message*>* fifo = Scheduler::current->fifo;
         if (fifo->isEmpty() == false) {
-            io_cli(); /* Š„‚è‚İ‚ğ‹Ö~‚·‚é */
+            io_cli(); /* å‰²ã‚Šè¾¼ã¿ã‚’ç¦æ­¢ã™ã‚‹ */
             Message* message = fifo->removeAt(0);
             if (message->type == MSG_CONSOLE_PUTKEY) {
                 console->put_key(message->arg1);
             }
             delete message;
-            io_sti(); /* Š„‚è‚İ‚ğ‹–‰Â‚·‚é */
+            io_sti(); /* å‰²ã‚Šè¾¼ã¿ã‚’è¨±å¯ã™ã‚‹ */
         } else {
-            /* FIFO‚ª‹ó‚É‚È‚Á‚½‚ç•Ê‚Ìƒ^ƒXƒN‚ÉØ‚è‘Ö‚¦ */
+            /* FIFOãŒç©ºã«ãªã£ãŸã‚‰åˆ¥ã®ã‚¿ã‚¹ã‚¯ã«åˆ‡ã‚Šæ›¿ãˆ */
             Scheduler::switchTask();
         }
     }

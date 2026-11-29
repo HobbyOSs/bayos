@@ -2,30 +2,30 @@
 
 namespace baygui {
     namespace awt {
-        /** CheckboxGroup �̐V�����C���X�^���X�𐶐����܂��B*/
+        /** CheckboxGroup の新しいインスタンスを生成します。*/
         CheckboxGroup::CheckboxGroup() {
             addClassName(baygui_awt_CheckboxGroup);
             this->checkboxes = new ArrayList();
             this->selectedCheckbox = NULL;
         }
 
-        /** �f�X�g���N�^�ł��B*/
+        /** デストラクタです。*/
         CheckboxGroup::~CheckboxGroup() {
             delete(this->checkboxes);
         }
 
-        /** Checkbox��ݒ肵�܂��B*/
+        /** Checkboxを設定します。*/
         void CheckboxGroup::add(Checkbox* box) {
             this->checkboxes->add(box);
             box->group = this;
         }
 
-        /** ���̃`�F�b�N�{�b�N�X�O���[�v�ł̌��݂̑I����Ԃ��܂��B*/
+        /** このチェックボックスグループでの現在の選択を返します。*/
         Checkbox* CheckboxGroup::getSelectedCheckbox() {
             return this->selectedCheckbox;
         }
 
-        /** ���݂��̃O���[�v���őI������Ă���`�F�b�N�{�b�N�X���A�w�肳�ꂽ�`�F�b�N�{�b�N�X�ɐݒ肵�܂��B*/
+        /** 現在このグループ内で選択されているチェックボックスを、指定されたチェックボックスに設定します。*/
         void CheckboxGroup::setSelectedCheckbox(Checkbox* box) {
             int I = this->checkboxes->size();
             for (int i = 0; i < I; i++) {

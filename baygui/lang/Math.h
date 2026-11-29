@@ -6,12 +6,12 @@ using namespace baygui::lang;
 namespace baygui {
     namespace lang {
         /**
-         * Math �N���X�́A�w���֐��A�ΐ��֐��A�������A����юO�p�֐��Ƃ�����
-         * ��{�I�Ȑ��l���������s���邽�߂̃��\�b�h���܂�ł��܂��B
+         * Math クラスは、指数関数、対数関数、平方根、および三角関数といった
+         * 基本的な数値処理を実行するためのメソッドを含んでいます。
         */
         class Math : public Object {
         private:
-            /** �f�t�H���g�R���X�g���N�^�ł��B*/
+            /** デフォルトコンストラクタです。*/
             Math();
         };
     }

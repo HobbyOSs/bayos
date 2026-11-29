@@ -1,7 +1,7 @@
 #ifndef _SYSTEM_CONSOLE_H_INCLUDED_
 #define _SYSTEM_CONSOLE_H_INCLUDED_
 
-/* ウィンドウのフチの大きさ */
+/* 繧ｦ繧｣繝ｳ繝峨え縺ｮ繝輔メ縺ｮ螟ｧ縺阪＆ */
 
 #define INSETS_LEFT   6
 #define INSETS_TOP    22
@@ -9,7 +9,7 @@
 #define INSETS_RIGHT  6
 
 namespace system {
-    /* コンソール */
+    /* 繧ｳ繝ｳ繧ｽ繝ｼ繝ｫ */
     class Console {
     public:
         int    cx;

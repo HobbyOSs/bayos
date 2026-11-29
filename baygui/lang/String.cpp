@@ -2,13 +2,13 @@
 
 namespace baygui {
     namespace lang {
-        /** V‚µ‚­¶¬‚³‚ê‚½ String ƒIƒuƒWƒFƒNƒg‚ð‰Šú‰»‚µ‚ÄA‹ó‚Ì•¶ŽšƒV[ƒPƒ“ƒX‚ð•\‚·‚æ‚¤‚É‚µ‚Ü‚·B*/
+        /** æ–°ã—ãç”Ÿæˆã•ã‚ŒãŸ String ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’åˆæœŸåŒ–ã—ã¦ã€ç©ºã®æ–‡å­—ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’è¡¨ã™ã‚ˆã†ã«ã—ã¾ã™ã€‚*/
         String::String() {
             addClassName(baygui_lang_String);
             this->_buffer = NULL;
         }
 
-        /** V‚µ‚¢ String ‚ðŠ„‚è“–‚Ä‚ÄA‚±‚ê‚ª•¶Žš”z—ñˆø”‚ÉŒ»ÝŠÜ‚Ü‚ê‚Ä‚¢‚é•¶ŽšƒV[ƒPƒ“ƒX‚ð•\‚·‚æ‚¤‚É‚µ‚Ü‚·B*/
+        /** æ–°ã—ã„ String ã‚’å‰²ã‚Šå½“ã¦ã¦ã€ã“ã‚ŒãŒæ–‡å­—é…åˆ—å¼•æ•°ã«ç¾åœ¨å«ã¾ã‚Œã¦ã„ã‚‹æ–‡å­—ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’è¡¨ã™ã‚ˆã†ã«ã—ã¾ã™ã€‚*/
         String::String(const char* text) {
             addClassName(baygui_lang_String);
             this->_len = strlen(text);
@@ -16,7 +16,7 @@ namespace baygui {
             memcpy(this->_buffer, text, this->_len + 1);
         }
 
-        /** •¶Žš”z—ñˆø”‚Ì•”•ª”z—ñ‚©‚ç‚È‚é•¶Žš‚ðŠÜ‚ÞV‚µ‚¢ String ‚ðŠ„‚è“–‚Ä‚Ü‚·B*/
+        /** æ–‡å­—é…åˆ—å¼•æ•°ã®éƒ¨åˆ†é…åˆ—ã‹ã‚‰ãªã‚‹æ–‡å­—ã‚’å«ã‚€æ–°ã—ã„ String ã‚’å‰²ã‚Šå½“ã¦ã¾ã™ã€‚*/
         String::String(const char* text, int start, int length) {
             addClassName(baygui_lang_String);
             this->_len = length;
@@ -24,12 +24,12 @@ namespace baygui {
             memcpy(this->_buffer, &text[start], length);
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         String::~String() {
             delete this->_buffer;
         }
 
-        /** ‚±‚Ì•¶Žš—ñ‚ªAŽw’è‚³‚ê‚½Ú”öŽ«‚ÅI‚é‚©‚Ç‚¤‚©‚ð”»’è‚µ‚Ü‚·B*/
+        /** ã“ã®æ–‡å­—åˆ—ãŒã€æŒ‡å®šã•ã‚ŒãŸæŽ¥å°¾è¾žã§çµ‚ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚*/
         bool String::endsWith(const char* text) {
             int len = strlen(text);
             int pos = this->_len - len;
@@ -40,12 +40,12 @@ namespace baygui {
             return true;
         }
 
-        /** ‚±‚Ì•¶Žš—ñ‚Ì’·‚³‚ð•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®æ–‡å­—åˆ—ã®é•·ã•ã‚’è¿”ã—ã¾ã™ã€‚*/
         int String::length() {
             return this->_len;
         }
 
-        /** ‚±‚Ì•¶Žš—ñ‚ðAŽw’è‚³‚ê‚½•¶Žš‚Éˆê’v‚·‚éˆÊ’u‚Å•ªŠ„‚µ‚Ü‚·B*/
+        /** ã“ã®æ–‡å­—åˆ—ã‚’ã€æŒ‡å®šã•ã‚ŒãŸæ–‡å­—ã«ä¸€è‡´ã™ã‚‹ä½ç½®ã§åˆ†å‰²ã—ã¾ã™ã€‚*/
         ArrayList* String::split(char ch) {
             ArrayList* list = new ArrayList();
             int p = 0;
@@ -60,7 +60,7 @@ namespace baygui {
             return list;
         }
 
-        /** ‚±‚Ì•¶Žš—ñ‚ªAŽw’è‚³‚ê‚½Ú“ªŽ«‚ÅŽn‚Ü‚é‚©‚Ç‚¤‚©‚ð”»’è‚µ‚Ü‚·B*/
+        /** ã“ã®æ–‡å­—åˆ—ãŒã€æŒ‡å®šã•ã‚ŒãŸæŽ¥é ­è¾žã§å§‹ã¾ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚*/
         bool String::startsWith(const char* text) {
             int len = strlen(text);
             if (len > this->_len) return false;
@@ -71,8 +71,8 @@ namespace baygui {
         }
 
         /**
-         * String ‚ðƒvƒ‰ƒbƒgƒtƒH[ƒ€‚ÌƒfƒtƒHƒ‹ƒg‚Ì•¶ŽšƒGƒ“ƒR[ƒfƒBƒ“ƒOiUTF-8j‚É]‚Á‚ÄƒoƒCƒg‚É•ÏŠ·‚µA
-         * Œ‹‰Ê‚ðV‚µ‚¢ƒoƒCƒg”z—ñ‚ÉŠi”[‚µ‚Ü‚·B
+         * String ã‚’ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®æ–‡å­—ã‚¨ãƒ³ã‚³ãƒ¼ãƒ‡ã‚£ãƒ³ã‚°ï¼ˆUTF-8ï¼‰ã«å¾“ã£ã¦ãƒã‚¤ãƒˆã«å¤‰æ›ã—ã€
+         * çµæžœã‚’æ–°ã—ã„ãƒã‚¤ãƒˆé…åˆ—ã«æ ¼ç´ã—ã¾ã™ã€‚
         */
         char* String::toCharArray() {
             return this->_buffer;

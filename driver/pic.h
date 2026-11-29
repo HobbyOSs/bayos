@@ -15,7 +15,7 @@
 #define PIC1_ICW4 0x00a1
 
 namespace driver {
-    /* PICドライバー */
+    /* PIC繝峨Λ繧､繝舌�ｼ */
     class PIC {
     public:
         static void init(void);

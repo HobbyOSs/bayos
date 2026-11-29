@@ -4,29 +4,29 @@
 namespace baygui {
     namespace awt {
         /**
-         * CheckboxGroup �N���X�� Checkbox �{�^�����O���[�v������̂Ɏg�p���܂��B
+         * CheckboxGroup クラスは Checkbox ボタンをグループ化するのに使用します。
         */
         class CheckboxGroup : public Object {
         protected:
-            /** �`�F�b�N�{�b�N�X�ꗗ�ł��B*/
+            /** チェックボックス一覧です。*/
             ArrayList* checkboxes;
-            /** �I�����ꂽ�`�F�b�N�{�b�N�X�ł��B*/
+            /** 選択されたチェックボックスです。*/
             Checkbox* selectedCheckbox;
             
         public:
-            /** CheckboxGroup �̐V�����C���X�^���X�𐶐����܂��B*/
+            /** CheckboxGroup の新しいインスタンスを生成します。*/
             CheckboxGroup();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~CheckboxGroup();
 
-            /** Checkbox��ݒ肵�܂��B*/
+            /** Checkboxを設定します。*/
             void add(Checkbox* box);
 
-            /** ���̃`�F�b�N�{�b�N�X�O���[�v�ł̌��݂̑I����Ԃ��܂��B*/
+            /** このチェックボックスグループでの現在の選択を返します。*/
             Checkbox* getSelectedCheckbox();
 
-            /** ���݂��̃O���[�v���őI������Ă���`�F�b�N�{�b�N�X���A�w�肳�ꂽ�`�F�b�N�{�b�N�X�ɐݒ肵�܂��B*/
+            /** 現在このグループ内で選択されているチェックボックスを、指定されたチェックボックスに設定します。*/
             void setSelectedCheckbox(Checkbox* box);
         };
     }

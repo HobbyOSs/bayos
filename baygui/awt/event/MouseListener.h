@@ -5,20 +5,20 @@ namespace baygui {
     namespace awt {
         namespace event {
             /**
-             * �R���|�[�l���g��́u�֘A����v�}�E�X�C�x���g
-             * (�v���X�A�����[�X�A�N���b�N�A�R���|�[�l���g�ւ̏o����) 
-             * ���󂯎�邽�߂̃��X�i�[�C���^�t�F�[�X�ł��B
-             * �}�E�X�̈ړ�����уh���b�O��ǐՂ���ɂ́AMouseMotionListener ���g�p���܂��B
+             * コンポーネント上の「関連する」マウスイベント
+             * (プレス、リリース、クリック、コンポーネントへの出入り) 
+             * を受け取るためのリスナーインタフェースです。
+             * マウスの移動およびドラッグを追跡するには、MouseMotionListener を使用します。
             */
             class MouseListener {
             public:
-                /** �R���|�[�l���g�Ƀ}�E�X������ƌĂяo����܂��B*/
+                /** コンポーネントにマウスが入ると呼び出されます。*/
                 virtual void mouseEntered(MouseEvent* e) {};
-                /** �R���|�[�l���g����}�E�X���o��ƌĂяo����܂��B*/
+                /** コンポーネントからマウスが出ると呼び出されます。*/
                 virtual void mouseExited(MouseEvent* e) {};
-                /** �R���|�[�l���g��Ń}�E�X�{�^�����������ƌĂяo����܂��B*/
+                /** コンポーネント上でマウスボタンが押されると呼び出されます。*/
                 virtual void mousePressed(MouseEvent* e) {};
-                /** �R���|�[�l���g��Ń}�E�X�{�^�����������ƌĂяo����܂��B*/
+                /** コンポーネント上でマウスボタンが離されると呼び出されます。*/
                 virtual void mouseReleased(MouseEvent* e) {};
             };
         }

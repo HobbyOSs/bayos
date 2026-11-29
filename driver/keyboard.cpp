@@ -3,10 +3,10 @@
 int Keyboard::shift_ctrl_alt = 0;
 int Keyboard::state = 0;
 
-/* ’Êí‚ÌƒL[ */
+/* é€šå¸¸ã®ã‚­ãƒ¼ */
 char Keyboard::ascii_table[] =
 { 
-    // 58s
+    // 58è¡Œ
     0,
     0 /* ESC (1) */,
     '1',
@@ -48,7 +48,7 @@ char Keyboard::ascii_table[] =
     'l',
     ';',
     ':',
-    0 /* ”¼Šp (41) */,
+    0 /* åŠè§’ (41) */,
     0 /* L-SHIFT (42) */,
     ']',
     'z',
@@ -67,10 +67,10 @@ char Keyboard::ascii_table[] =
     ' '
 };
 
-/* ƒVƒtƒg‚ğ‰Ÿ‚µ‚½‚Æ‚«‚ÌƒL[ */
+/* ã‚·ãƒ•ãƒˆã‚’æŠ¼ã—ãŸã¨ãã®ã‚­ãƒ¼ */
 char Keyboard::ascii_shift_table[] =
 {
-    // 58s
+    // 58è¡Œ
     0,
     0,
     '!',
@@ -131,7 +131,7 @@ char Keyboard::ascii_shift_table[] =
     0
 };
 
-/* ƒL[ƒ{[ƒh‚Ì‰Šú‰» */
+/* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®åˆæœŸåŒ– */
 void Keyboard::init() {
     wait();
     io_out8(PORT_KEYCMD, KEYCMD_WRITE_MODE);
@@ -140,7 +140,7 @@ void Keyboard::init() {
     return;
 }
 
-/* ƒL[ƒ{[ƒhƒRƒ“ƒgƒ[ƒ‰‚ªƒf[ƒ^‘—M‰Â”\‚É‚È‚é‚Ì‚ğ‘Ò‚Â */
+/* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãŒãƒ‡ãƒ¼ã‚¿é€ä¿¡å¯èƒ½ã«ãªã‚‹ã®ã‚’å¾…ã¤ */
 void Keyboard::wait(void) {
     for (;;) {
         if ((io_in8(PORT_KEYSTA) & KEYSTA_SEND_NOTREADY) == 0) {
@@ -150,9 +150,9 @@ void Keyboard::wait(void) {
     return;
 }
 
-/* ¶ƒf[ƒ^‚ğƒfƒR[ƒh‚·‚é */
+/* ç”Ÿãƒ‡ãƒ¼ã‚¿ã‚’ãƒ‡ã‚³ãƒ¼ãƒ‰ã™ã‚‹ */
 char Keyboard::decode(int code) {
-    /* ƒL[ƒR[ƒh‚ğ•¶š‚É•ÏŠ·‚·‚é */
+    /* ã‚­ãƒ¼ã‚³ãƒ¼ãƒ‰ã‚’æ–‡å­—ã«å¤‰æ›ã™ã‚‹ */
     if (code == R_SHIFT_PRESSED || code == L_SHIFT_PRESSED) {
         Keyboard::shift_ctrl_alt |= (1 << 0);
     } else if (code == L_CTRL_PRESSED) {

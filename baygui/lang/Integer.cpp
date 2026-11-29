@@ -2,29 +2,29 @@
 
 namespace baygui {
     namespace lang {
-        /** ƒvƒŠƒ~ƒeƒBƒu‚È int ‚Ìˆø”‚ğ•\‚·AV‚µ‚­Š„‚è“–‚Ä‚ç‚ê‚½ Integer ƒIƒuƒWƒFƒNƒg‚ğ\’z‚µ‚Ü‚·B*/
+        /** ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ãª int ã®å¼•æ•°ã‚’è¡¨ã™ã€æ–°ã—ãå‰²ã‚Šå½“ã¦ã‚‰ã‚ŒãŸ Integer ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Integer::Integer(int value) {
             addClassName(baygui_lang_Integer);
             this->value = value;
         }
 
-        /** •¶š—ñ‚Å•\Œ»‚³‚ê‚é”’l‚ğ•\‚·AV‚µ‚­Š„‚è“–‚Ä‚ç‚ê‚½ Integer ƒIƒuƒWƒFƒNƒg‚ğ¶¬‚µ‚Ü‚·B*/
+        /** æ–‡å­—åˆ—ã§è¡¨ç¾ã•ã‚Œã‚‹æ•°å€¤ã‚’è¡¨ã™ã€æ–°ã—ãå‰²ã‚Šå½“ã¦ã‚‰ã‚ŒãŸ Integer ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆã—ã¾ã™ã€‚*/
         Integer::Integer(const char* s) {
             addClassName(baygui_lang_Integer);
             this->value = atoi(s);
         }
 
-        /** ‚±‚ÌƒIƒuƒWƒFƒNƒg‚ğw’è‚³‚ê‚½ƒIƒuƒWƒFƒNƒg‚Æ”äŠr‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æŒ‡å®šã•ã‚ŒãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨æ¯”è¼ƒã—ã¾ã™ã€‚*/
         bool Integer::equals(Object* obj) {
             return this->intValue() == ((Integer *) obj)->intValue();
         }
 
-        /** ‚±‚Ì Integer ‚Ì’l‚ğ int ’l‚Æ‚µ‚Ä•Ô‚µ‚Ü‚·B*/
+        /** ã“ã® Integer ã®å€¤ã‚’ int å€¤ã¨ã—ã¦è¿”ã—ã¾ã™ã€‚*/
         int Integer::intValue() {
             return this->value;
         }
 
-        /** •¶š—ñ‚Ìˆø”‚ğ•„†•t‚« 10 i”‚Ì®”Œ^‚Æ‚µ‚Ä‰ğÍ‚µ‚Ü‚·B*/
+        /** æ–‡å­—åˆ—ã®å¼•æ•°ã‚’ç¬¦å·ä»˜ã 10 é€²æ•°ã®æ•´æ•°å‹ã¨ã—ã¦è§£æã—ã¾ã™ã€‚*/
         int Integer::parseInt(const char* s) {
             return atoi(s);
         }

@@ -1,14 +1,14 @@
 #include "../bayos.h"
 
-/* ‹Lqq‚Ì‰Šú‰» */
+/* è¨˜è¿°å­ã®åˆæœŸåŒ– */
 void Descriptor::init(void) {
     SegmentDescriptor* gdt = (SegmentDescriptor *) ADDRESS_GDT;
     GateDescriptor*    idt = (GateDescriptor    *) ADDRESS_IDT;
 
     /*
-      GDT‚Ì‰Šú‰»
-      0x00000000 - 0xffffffff -- ƒJ[ƒlƒ‹ƒf[ƒ^ƒZƒOƒƒ“ƒg (4GB)
-      0x00280000 - 0x002fffff -- ƒJ[ƒlƒ‹ƒR[ƒhƒZƒOƒƒ“ƒg (512KB)
+      GDTã®åˆæœŸåŒ–
+      0x00000000 - 0xffffffff -- ã‚«ãƒ¼ãƒãƒ«ãƒ‡ãƒ¼ã‚¿ã‚»ã‚°ãƒ¡ãƒ³ãƒˆ (4GB)
+      0x00280000 - 0x002fffff -- ã‚«ãƒ¼ãƒãƒ«ã‚³ãƒ¼ãƒ‰ã‚»ã‚°ãƒ¡ãƒ³ãƒˆ (512KB)
     */
     for (int i = 0; i <= LIMIT_GDT / 8; i++) {
         setSegmentDescriptor(gdt + i, 0, 0, 0);
@@ -17,22 +17,22 @@ void Descriptor::init(void) {
     setSegmentDescriptor(gdt + 2, LIMIT_KERNEL, ADDRESS_KERNEL, AR_CODE32_ER);
     load_gdtr(LIMIT_GDT, ADDRESS_GDT);
 
-    /* IDT‚Ì‰Šú‰» */
+    /* IDTã®åˆæœŸåŒ– */
     for (int i = 0; i <= LIMIT_IDT / 8; i++) {
         setGateDescriptor(idt + i, 0, 0, 0);
     }
     load_idtr(LIMIT_IDT, ADDRESS_IDT);
 
     /*
-      IDT‚Ìİ’è
-      asm_inthandler0c -- ƒXƒ^ƒbƒN—áŠO
-      asm_inthandler0d -- ˆê”Ê•ÛŒì—áŠO
-      asm_inthandler20 -- ƒ^ƒCƒ}[Š„‚è‚İ
-      asm_inthandler21 -- PS/2ƒL[ƒ{[ƒhŠ„‚è‚İ
-      asm_inthandler27 -- PIC0‚©‚ç‚Ì•sŠ®‘SŠ„‚è‚İ‘Îô
-      asm_inthandler29 -- ƒTƒEƒ“ƒhŠ„‚è‚İ
-      asm_inthandler2c -- PS/2ƒ}ƒEƒXŠ„‚è‚İ
-      asm_hrb_api      -- ƒVƒXƒeƒ€ƒR[ƒ‹
+      IDTã®è¨­å®š
+      asm_inthandler0c -- ã‚¹ã‚¿ãƒƒã‚¯ä¾‹å¤–
+      asm_inthandler0d -- ä¸€èˆ¬ä¿è­·ä¾‹å¤–
+      asm_inthandler20 -- ã‚¿ã‚¤ãƒãƒ¼å‰²ã‚Šè¾¼ã¿
+      asm_inthandler21 -- PS/2ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰å‰²ã‚Šè¾¼ã¿
+      asm_inthandler27 -- PIC0ã‹ã‚‰ã®ä¸å®Œå…¨å‰²ã‚Šè¾¼ã¿å¯¾ç­–
+      asm_inthandler29 -- ã‚µã‚¦ãƒ³ãƒ‰å‰²ã‚Šè¾¼ã¿
+      asm_inthandler2c -- PS/2ãƒã‚¦ã‚¹å‰²ã‚Šè¾¼ã¿
+      asm_hrb_api      -- ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«
     */
     setGateDescriptor(idt + 0x07, (int) asm_inthandler07, 2 * 8, AR_INTGATE32);
     setGateDescriptor(idt + 0x0c, (int) asm_inthandler0c, 2 * 8, AR_INTGATE32);
@@ -46,7 +46,7 @@ void Descriptor::init(void) {
     return;
 }
 
-/* ƒZƒOƒƒ“ƒg‹Lqq‚ğİ’è‚·‚é */
+/* ã‚»ã‚°ãƒ¡ãƒ³ãƒˆè¨˜è¿°å­ã‚’è¨­å®šã™ã‚‹ */
 void Descriptor::setSegmentDescriptor(SegmentDescriptor* sd, unsigned int limit, int base, int ar) {
     if (limit > 0xfffff) {
         ar |= 0x8000; /* G_bit = 1 */
@@ -63,7 +63,7 @@ void Descriptor::setSegmentDescriptor(SegmentDescriptor* sd, unsigned int limit,
     return;
 }
 
-/* Š„‚è‚İ‹Lqq‚ğİ’è‚·‚é */
+/* å‰²ã‚Šè¾¼ã¿è¨˜è¿°å­ã‚’è¨­å®šã™ã‚‹ */
 void Descriptor::setGateDescriptor(GateDescriptor* gd, int offset, int selector, int ar) {
     gd->offset_low   = offset & 0xffff;
     gd->selector     = selector;

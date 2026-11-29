@@ -2,17 +2,17 @@
 #define SYSTEM_MESSAGE_H_INCLUDED_
 
 namespace system {
-    /* ƒƒbƒZ[ƒW */
+    /* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ */
     class Message {
     public:
-        int type;   /* ƒƒbƒZ[ƒWí•Ê */
-        int from;   /* ‘—MŒ³ */
-        int arg1;   /* ˆø”(1) */
-        int arg2;   /* ˆø”(2) */
-        int arg3;   /* ˆø”(3) */
-        int arg4;   /* ˆø”(4) */
-        int len;    /* ƒf[ƒ^‚Ì’·‚³ */
-        byte* data; /* ‰Â•Ï’·ƒf[ƒ^ */
+        int type;   /* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ç¨®åˆ¥ */
+        int from;   /* é€ä¿¡å…ƒ */
+        int arg1;   /* å¼•æ•°(1) */
+        int arg2;   /* å¼•æ•°(2) */
+        int arg3;   /* å¼•æ•°(3) */
+        int arg4;   /* å¼•æ•°(4) */
+        int len;    /* ãƒ‡ãƒ¼ã‚¿ã®é•·ã• */
+        byte* data; /* å¯å¤‰é•·ãƒ‡ãƒ¼ã‚¿ */
 
     public:
         Message();

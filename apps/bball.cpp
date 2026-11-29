@@ -35,9 +35,9 @@ public:
             int x0 = point[i][0];
             int y0 = point[i][1];
             for (int j = i + 1; j <= 15; j++) {
-                int dis = j - i; /* 2‚Â‚Ì“_‚Ì‹——£ */
+                int dis = j - i; /* 2ã¤ã®ç‚¹ã®è·é›¢ */
                 if (dis >= 8)
-                dis = 15 - dis; /* ‹t‰ñ‚è‚É”‚¦‚é */
+                dis = 15 - dis; /* é€†å›žã‚Šã«æ•°ãˆã‚‹ */
                 if (dis != 0) {
                 g->setColor(color4bit[16 - dis][0],color4bit[16 - dis][1],color4bit[16 - dis][2]);
                 g->drawLine(x0, y0, point[j][0], point[j][1]);

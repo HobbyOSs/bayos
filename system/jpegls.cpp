@@ -7,7 +7,7 @@
 
 #include "jpegls.h"
 
-// ƒWƒOƒUƒOƒe[ƒuƒ‹
+// ã‚¸ã‚°ã‚¶ã‚°ãƒ†ãƒ¼ãƒ–ãƒ«
 static int zigzag_table[]= {
                                0, 1, 8, 16,9, 2, 3,10,
                                17,24,32,25,18,11, 4, 5,
@@ -21,13 +21,13 @@ static int zigzag_table[]= {
                            };
 
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 CJPEGLS::CJPEGLS() {
     init();
 }
 
 CJPEGLS::~CJPEGLS() {
-    //“Á‚É‚È‚µ
+    //ç‰¹ã«ãªã—
 }
 
 int CJPEGLS::Open( unsigned char *data,int size ) {
@@ -35,7 +35,7 @@ int CJPEGLS::Open( unsigned char *data,int size ) {
     data_size = size;
     data_index= 0;
 
-    //ƒwƒbƒ_‚Ìƒp[ƒX
+    //ãƒ˜ãƒƒãƒ€ã®ãƒ‘ãƒ¼ã‚¹
     return header();
 }
 
@@ -50,7 +50,7 @@ void CJPEGLS::Decode( unsigned char * dest ) {
 
 // -------------------------- I/O ----------------------------
 
-// ƒrƒbƒOƒGƒ“ƒfƒBƒAƒ“‚Á‚Û‚¢
+// ãƒ“ãƒƒã‚°ã‚¨ãƒ³ãƒ‡ã‚£ã‚¢ãƒ³ã£ã½ã„
 unsigned char CJPEGLS::get_byte(void) {
     unsigned char c;
 
@@ -90,9 +90,9 @@ unsigned short CJPEGLS::get_bits(int bit) {
     return ret;
 }
 
-// ------------------------ JPEG ƒZƒOƒƒ“ƒgÀ‘• -----------------
+// ------------------------ JPEG ã‚»ã‚°ãƒ¡ãƒ³ãƒˆå®Ÿè£… -----------------
 
-// –¢‘Î‰‚È‚Ì‚Í‚·‚Á”ò‚Î‚·
+// æœªå¯¾å¿œãªã®ã¯ã™ã£é£›ã°ã™
 void CJPEGLS::skip(void) {
     unsigned w;
 
@@ -185,8 +185,8 @@ void CJPEGLS::dht(void) {
     while (len > 0) {
         val = get_byte();
 
-        tc = (val>>4) & 0x0F; // ƒe[ƒuƒ‹ƒNƒ‰ƒX(DC/AC¬•ªƒZƒŒƒNƒ^)
-        th =  val     & 0x0F; // ƒe[ƒuƒ‹ƒwƒbƒ_(‰½–‡–Ú‚ÌƒvƒŒ[ƒ“‚©)
+        tc = (val>>4) & 0x0F; // ãƒ†ãƒ¼ãƒ–ãƒ«ã‚¯ãƒ©ã‚¹(DC/ACæˆåˆ†ã‚»ãƒ¬ã‚¯ã‚¿)
+        th =  val     & 0x0F; // ãƒ†ãƒ¼ãƒ–ãƒ«ãƒ˜ãƒƒãƒ€(ä½•æšç›®ã®ãƒ—ãƒ¬ãƒ¼ãƒ³ã‹)
 
         table = (HUFF*)&(huff[tc][th]);
 
@@ -197,7 +197,7 @@ void CJPEGLS::dht(void) {
         }
         table->elem = num;
 
-        // •„†¶¬
+        // ç¬¦å·ç”Ÿæˆ
         k=0;
         for (i=1;i<=16;i++) {
             for (j=0;j<Li[i];j++) {
@@ -262,7 +262,7 @@ void CJPEGLS::init(void) {
     bit_remain = 0;
     bit_buff   = 0;
 
-    // DRIƒŠƒZƒbƒg–³‚µ
+    // DRIãƒªã‚»ãƒƒãƒˆç„¡ã—
     interval = 0;
 }
 
@@ -307,7 +307,7 @@ int CJPEGLS::header(void) {
 
 // ------------------------------------ MCU decode --------------------------
 
-// ƒfƒR[ƒh
+// ãƒ‡ã‚³ãƒ¼ãƒ‰
 int CJPEGLS::decode_init(void) {
     int i,j;
 
@@ -323,7 +323,7 @@ int CJPEGLS::decode_init(void) {
             }
         }
         if (j >= compo_count) {
-            // ƒvƒƒOƒŒƒbƒVƒuJPEG‚¾‚Æ‚±‚ê‚ªo‚Ü‚·
+            // ãƒ—ãƒ­ã‚°ãƒ¬ãƒƒã‚·ãƒ–JPEGã ã¨ã“ã‚ŒãŒå‡ºã¾ã™
             return 1;
         }
     }
@@ -340,7 +340,7 @@ int CJPEGLS::decode_init(void) {
     return 0;
 }
 
-// ƒnƒtƒ}ƒ“ 1ƒVƒ“ƒ{ƒ‹•œ†
+// ãƒãƒ•ãƒãƒ³ 1ã‚·ãƒ³ãƒœãƒ«å¾©å·
 int CJPEGLS::get_huff(int tc,int th) {
     HUFF *h = &(huff[tc][th]);
     int code,size,k,v;
@@ -362,12 +362,12 @@ int CJPEGLS::get_huff(int tc,int th) {
         }
     }
 
-    //•„†ƒGƒ‰[
+    //ç¬¦å·ã‚¨ãƒ©ãƒ¼
     return -1;
 }
 
-// ‹tDCTiƒpƒN
-// •‚“®­”‚Â‚©‚Á‚¿‚á‚Á‚Ä‚é‚ñ‚ÅA‚Ç‚¤‚É‚©‚µ‚½‚¢
+// é€†DCTï¼ˆãƒ‘ã‚¯
+// æµ®å‹•å°‘æ•°ã¤ã‹ã£ã¡ã‚ƒã£ã¦ã‚‹ã‚“ã§ã€ã©ã†ã«ã‹ã—ãŸã„
 
 #ifdef USE_CHENDCT
 
@@ -455,9 +455,9 @@ void CJPEGLS::idct(int *src,int *dst) {
         s5 = (t6 - t5) * 41 / 58;      // 1/sqrt(2)
         s6 = (t5 + t6) * 41 / 58;      // 1/sqrt(2)
 
-        dst[ 0] = ((s0 + t7) >> 15);   // Œ‹‰Ê‚Í 1/2 ‚É‚È‚Á‚Ä‚éI
-        dst[ 8] = ((s1 + s6) >> 15);   // signed ‚ğ unsigned‚ÉƒLƒƒƒXƒg
-        dst[16] = ((s2 + s5) >> 15);   // ‚µ‚Ä‚é‚Ì‚ğ’ˆÓ‚·‚é–B
+        dst[ 0] = ((s0 + t7) >> 15);   // çµæœã¯ 1/2 ã«ãªã£ã¦ã‚‹ï¼
+        dst[ 8] = ((s1 + s6) >> 15);   // signed ã‚’ unsignedã«ã‚­ãƒ£ã‚¹ãƒˆ
+        dst[16] = ((s2 + s5) >> 15);   // ã—ã¦ã‚‹ã®ã‚’æ³¨æ„ã™ã‚‹äº‹ã€‚
         dst[24] = ((s3 + t4) >> 15);
         dst[32] = ((s3 - t4) >> 15);
         dst[40] = ((s2 - s5) >> 15);
@@ -471,7 +471,7 @@ void CJPEGLS::idct(int *src,int *dst) {
 
 #endif
 
-// •„†‰»‚³‚ê‚½”’l‚ğŒ³‚É–ß‚·
+// ç¬¦å·åŒ–ã•ã‚ŒãŸæ•°å€¤ã‚’å…ƒã«æˆ»ã™
 
 int CJPEGLS::get_value(int size) {
     int val = 0;
@@ -485,8 +485,8 @@ int CJPEGLS::get_value(int size) {
     return val;
 }
 
-// ---- ƒuƒƒbƒN‚ÌƒfƒR[ƒh ---
-// ƒnƒtƒ}ƒ“ƒfƒR[ƒh{‹t—Êq‰»{‹tƒWƒOƒUƒO
+// ---- ãƒ–ãƒ­ãƒƒã‚¯ã®ãƒ‡ã‚³ãƒ¼ãƒ‰ ---
+// ãƒãƒ•ãƒãƒ³ãƒ‡ã‚³ãƒ¼ãƒ‰ï¼‹é€†é‡å­åŒ–ï¼‹é€†ã‚¸ã‚°ã‚¶ã‚°
 int CJPEGLS::decode_huff(int scan,int *block) {
     int size, val, run, index;
     int *pQt = (int *)(qt[scan_qt[scan]]);
@@ -500,7 +500,7 @@ int CJPEGLS::decode_huff(int scan,int *block) {
     mcu_preDC[scan] += val;
     block[0] = mcu_preDC[scan] * pQt[0];
 
-    // AC•œ†
+    // ACå¾©å·
     index = 1;
     while (index<64) {
         size = get_huff(1,scan_ac[scan]);
@@ -528,8 +528,8 @@ int CJPEGLS::decode_huff(int scan,int *block) {
     return 0;
 }
 
-// ƒuƒƒbƒN (•âŠÔ‚©‚¯‚é‚É‚ÍA‚±‚±‚Å)
-// ƒŠƒTƒ“ƒvƒŠƒ“ƒO
+// ãƒ–ãƒ­ãƒƒã‚¯ (è£œé–“ã‹ã‘ã‚‹ã«ã¯ã€ã“ã“ã§)
+// ãƒªã‚µãƒ³ãƒ—ãƒªãƒ³ã‚°
 #define INDEX(X,Y) (((Y)*8)+(X))
 
 void CJPEGLS::mcu_bitblt(int *src,int *dest,int width,
@@ -578,30 +578,30 @@ void CJPEGLS::mcu_bitblt(int *src,int *dest,int width,
     }
 }
 #undef INDEX
-// MCUˆêŒÂ•ÏŠ·
+// MCUä¸€å€‹å¤‰æ›
 void CJPEGLS::decode_mcu(void) {
     int scan,val;
     int h,v;
     int *p,hh,vv;
     int block[64],dest[64];
 
-    // mcu_width x mcu_heightƒTƒCƒY‚ÌƒuƒƒbƒN‚ğ“WŠJ
+    // mcu_width x mcu_heightã‚µã‚¤ã‚ºã®ãƒ–ãƒ­ãƒƒã‚¯ã‚’å±•é–‹
     for (scan=0;scan<scan_count;scan++) {
         hh = scan_h[scan];
         vv = scan_v[scan];
         for (v=0;v<vv;v++) {
             for (h=0;h<hh;h++) {
 
-                // ƒuƒƒbƒN(8x8)‚ÌƒfƒR[ƒh
+                // ãƒ–ãƒ­ãƒƒã‚¯(8x8)ã®ãƒ‡ã‚³ãƒ¼ãƒ‰
                 val = decode_huff(scan , block);
 
-                // ‹tDCT
+                // é€†DCT
                 idct(block,dest);
 
-                // ‘‚«‚İƒoƒbƒtƒ@
+                // æ›¸ãè¾¼ã¿ãƒãƒƒãƒ•ã‚¡
                 p = mcu_buf + (scan * 32 * 32);
 
-                // Šg‘å“]‘—
+                // æ‹¡å¤§è»¢é€
                 mcu_bitblt(dest , p ,
                            mcu_width,
                            mcu_width * h / hh,
@@ -668,7 +668,7 @@ void CJPEGLS::decode(unsigned char *rgb) {
     int h_unit,v_unit;
     int mcu_count,h,v;
 
-    // MCUƒTƒCƒYŒvZ
+    // MCUã‚µã‚¤ã‚ºè¨ˆç®—
     decode_init();
 
     h_unit = width / mcu_width;
@@ -680,7 +680,7 @@ void CJPEGLS::decode(unsigned char *rgb) {
         v_unit++;
     }
 
-    // 1ƒuƒƒbƒN“WŠJ‚·‚é‚©‚à‚µ‚ê‚È‚¢
+    // 1ãƒ–ãƒ­ãƒƒã‚¯å±•é–‹ã™ã‚‹ã‹ã‚‚ã—ã‚Œãªã„
     mcu_count = 0;
     for (v=0;v<v_unit;v++) {
         for (h=0;h<h_unit;h++) {
@@ -691,8 +691,8 @@ void CJPEGLS::decode(unsigned char *rgb) {
 
             if (interval > 0 && mcu_count >= interval) {
 
-                // RSTmƒ}[ƒJ‚ğ‚·‚Á”ò‚Î‚·(FF hoge)
-                // hoge‚Í“Ç‚İ”ò‚Î‚µ‚Ä‚é‚Ì‚ÅAFF‚à”ò‚Î‚·
+                // RSTmãƒãƒ¼ã‚«ã‚’ã™ã£é£›ã°ã™(FF hoge)
+                // hogeã¯èª­ã¿é£›ã°ã—ã¦ã‚‹ã®ã§ã€FFã‚‚é£›ã°ã™
 
                 bit_remain -= (bit_remain & 7);
                 bit_remain -= 8;

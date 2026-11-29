@@ -5,54 +5,54 @@ namespace baygui {
     namespace awt {
         class Frame;
 
-        /** Graphics �N���X�́A���ׂẴO���t�B�b�N�R���e�L�X�g�̒��ۊ��N���X�ł��B*/
+        /** Graphics クラスは、すべてのグラフィックコンテキストの抽象基底クラスです。*/
         class Graphics : public Object {
         public:
-            /** �g�b�v���x���E�B���h�E�ł��B*/
+            /** トップレベルウィンドウです。*/
             Frame* frame;
-            /** �`��p�̃o�b�t�@�[�ł��B*/
+            /** 描画用のバッファーです。*/
             unsigned char* buffer;
 
         protected:
-            /** �g�b�v���x���E�B���h�E�̍��[����̈ʒu�ł��B*/
+            /** トップレベルウィンドウの左端からの位置です。*/
             int tx;
-            /** �g�b�v���x���E�B���h�E�̍��[����̈ʒu�ł��B*/
+            /** トップレベルウィンドウの左端からの位置です。*/
             int ty;
-            /** �`�悷��F�ł��B*/
+            /** 描画する色です。*/
             unsigned int color;
 
         public:
-            /** �V���� Graphics �I�u�W�F�N�g���쐬���܂��B*/
+            /** 新しい Graphics オブジェクトを作成します。*/
             Graphics();
 
             /**
-             * ���̃O���t�B�b�N�X�R���e�L�X�g�̍��W�̌n�̍��W (x1, y1) ��
-             * ���W (x2, y2) �Ƃ̊ԂɌ��݂̐F���g���Đ���`���܂��B
+             * このグラフィックスコンテキストの座標体系の座標 (x1, y1) と
+             * 座標 (x2, y2) との間に現在の色を使って線を描きます。
             */
             void drawLine(int x1, int y1, int x2, int y2);
 
-            /** �w�肳�ꂽ�_��`���܂��B*/
+            /** 指定された点を描きます。*/
             void drawPixel(int x, int y);
 
-            /** �w�肳�ꂽ��`�̗֊s��`���܂��B*/
+            /** 指定された矩形の輪郭を描きます。*/
             void drawRect(int x, int y, int width, int height);
 
             /**
-             * ���̃O���t�B�b�N�X�R���e�L�X�g�̌��݂̃t�H���g�ƐF���g���A
-             * �w�肳�ꂽ������ɂ���Ďw�肳�ꂽ�e�L�X�g��`���܂��B
+             * このグラフィックスコンテキストの現在のフォントと色を使い、
+             * 指定された文字列によって指定されたテキストを描きます。
             */
             void drawString(const char* str, int x, int y);
 
-            /** �w�肳�ꂽ��`��h��Ԃ��܂��B*/
+            /** 指定された矩形を塗りつぶします。*/
             void fillRect(int x, int y, int w, int h);
 
-            /** ���̃O���t�B�b�N�X�R���e�L�X�g�̌��݂̐F���A�w�肳�ꂽ�F�ɐݒ肵�܂��B*/
+            /** このグラフィックスコンテキストの現在の色を、指定された色に設定します。*/
             void setColor(unsigned int color);
 
-            /** ���̃O���t�B�b�N�X�R���e�L�X�g�̌��݂̐F���A�w�肳�ꂽ�F�ɐݒ肵�܂��B*/
+            /** このグラフィックスコンテキストの現在の色を、指定された色に設定します。*/
             void setColor(unsigned char r, unsigned char g, unsigned char b);
 
-            /** �O���t�B�b�N�X�R���e�L�X�g�̌��_�����݂̍��W�n�� (x, y) �ɕϊ����܂��B*/
+            /** グラフィックスコンテキストの原点を現在の座標系の (x, y) に変換します。*/
             void translate(int x, int y);
         };
     }

@@ -20,7 +20,7 @@ void HariMain(void)
         "MOUSE_DRAGGED"
     };
     MOUSE_INFO mouse_info;
-    tomo_getmouse(0/*â‘ÎÀ•W*/, &mouse_info);
+    tomo_getmouse(0/*çµ¶å¯¾åº§æ¨™*/, &mouse_info);
     printf("mouse.x = %d\n", mouse_info.x);
     printf("mouse.y = %d\n", mouse_info.y);
     printf("mouse.button = %d\n", mouse_info.button);

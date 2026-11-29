@@ -1,7 +1,7 @@
 #ifndef _SYSTEM_SHEET_H_INCLUDED_
 #define _SYSTEM_SHEET_H_INCLUDED_
 
-/* ƒVƒXƒeƒ€ƒJƒ‰[16Fi16bpp”Åj*/
+/* ã‚·ã‚¹ãƒ†ãƒ ã‚«ãƒ©ãƒ¼16è‰²ï¼ˆ16bppç‰ˆï¼‰*/
 
 #define BLACK        0x0000
 #define LIGHT_RED    0xf800
@@ -20,20 +20,20 @@
 #define DARK_AQUA    0x0410
 #define DARK_GRAY    0x8410
 
-/* ‰º•~‚«‚Ì’è” */
+/* ä¸‹æ•·ãã®å®šæ•° */
 
 #define MAX_SHEETS       256
 #define WALLPAPER_WIDTH  640
 #define WALLPAPER_HEIGHT 127
 #define WALLPAPER_SCALE  2
 
-/* ƒtƒHƒ“ƒg‚Ì’è” */
+/* ãƒ•ã‚©ãƒ³ãƒˆã®å®šæ•° */
 
 #define FONT_W 6
 #define FONT_H 12
 
 namespace system {
-    /* ‰º•~‚« */
+    /* ä¸‹æ•·ã */
     class Sheet {
     public:
         word* buffer;
@@ -41,7 +41,7 @@ namespace system {
         Task* task;
     };
 
-    /* ‰º•~‚«ƒ}ƒl[ƒWƒƒ */
+    /* ä¸‹æ•·ããƒãƒãƒ¼ã‚¸ãƒ£ */
     class SheetCtl {
     public:
         static int xsize;

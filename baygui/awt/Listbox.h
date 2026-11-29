@@ -4,38 +4,38 @@
 namespace baygui {
     namespace awt {
         /**
-         * List �R���|�[�l���g�́A�e�L�X�g���ڂ̃X�N���[�����X�g�����[�U�ɑ΂��ĕ\�����܂��B
+         * List コンポーネントは、テキスト項目のスクロールリストをユーザに対して表示します。
         */
         class Listbox : public Component {
         protected:
-            /** �X�N���[�����X�g�ł��B*/
+            /** スクロールリストです。*/
             ArrayList* items;
-            /** �I���ʒu�ł��B*/
+            /** 選択位置です。*/
             int selectedIndex;
             
         public:
-            /** �V�����X�N���[�����X�g���쐬���܂��B*/
+            /** 新しいスクロールリストを作成します。*/
             Listbox();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Listbox();
 
-            /** �w�肳�ꂽ���ڂ��X�N���[�����X�g�̏I���ɒǉ����܂��B*/
+            /** 指定された項目をスクロールリストの終わりに追加します。*/
             void add(const char* item);
 
-            /** �w�肷��C���f�b�N�X�ɑΉ����鍀�ڂ�Ԃ��܂��B*/
+            /** 指定するインデックスに対応する項目を返します。*/
             char* getItem(int index);
 
-            /** ���X�g�őI������Ă��鍀�ڂ̃C���f�b�N�X��Ԃ��܂��B*/
+            /** リストで選択されている項目のインデックスを返します。*/
             int getSelectedIndex();
 
-            /** ���X�g���̍��ڂ̐���Ԃ��܂��B*/
+            /** リスト内の項目の数を返します。*/
             int getItemCount();
 
-            /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+            /** このコンポーネントをペイントします。*/
             virtual void paint(Graphics* g);
 
-            /** ���̃R���|�[�l���g�Ŕ�������}�E�X�C�x���g���������܂��B*/
+            /** このコンポーネントで発生するマウスイベントを処理します。*/
             virtual void processMouseEvent(MouseEvent* e);
         };
     }

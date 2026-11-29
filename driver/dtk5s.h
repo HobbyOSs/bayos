@@ -1,11 +1,11 @@
 #ifndef _DRIVER_TEK5SDECODER_H_INCLUDED_
 #define _DRIVER_TEK5SDECODER_H_INCLUDED_
 
-int tek_checkformat(int siz, byte *p); /* “WŠJŒã‚ÌƒTƒCƒY‚ğ•Ô‚· */
-/* -1:”ñosacmp */
-/* -2:osacmp‚¾‚ª‘Î‰‚Å‚«‚È‚¢ */
+int tek_checkformat(int siz, byte *p); /* å±•é–‹å¾Œã®ã‚µã‚¤ã‚ºã‚’è¿”ã™ */
+/* -1:éosacmp */
+/* -2:osacmpã ãŒå¯¾å¿œã§ããªã„ */
 
-int tek_decode(int siz, byte *p, byte *q); /* ¬Œ÷‚µ‚½‚ç0 */
-/* ³‚Ì’l‚ÍƒtƒH[ƒ}ƒbƒg‚ÌˆÙíE–¢‘Î‰A•‰‚Ì’l‚Íƒƒ‚ƒŠ•s‘« */
+int tek_decode(int siz, byte *p, byte *q); /* æˆåŠŸã—ãŸã‚‰0 */
+/* æ­£ã®å€¤ã¯ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®ç•°å¸¸ãƒ»æœªå¯¾å¿œã€è² ã®å€¤ã¯ãƒ¡ãƒ¢ãƒªä¸è¶³ */
 
 #endif

@@ -4,37 +4,37 @@
 namespace baygui {
     namespace lang {
         /**
-         * Object �N���X�́A�N���X�K�w�̃��[�g�ł��B
-         * ���ׂẴN���X�́A�X�[�p�[�N���X�Ƃ��� Object �������܂��B
+         * Object クラスは、クラス階層のルートです。
+         * すべてのクラスは、スーパークラスとして Object を持ちます。
         */
         class Object {
         private:
-            /** �N���X�����X�g�̃f�t�H���g�e�ʂł��B*/
+            /** クラス名リストのデフォルト容量です。*/
             static const int defaultCapacity = 5;
-            /** �N���X�����X�g���̗v�f�ꗗ�ł��B*/
+            /** クラス名リスト内の要素一覧です。*/
             int* _elements;
-            /** �N���X�����X�g���̗v�f���ł��B*/
+            /** クラス名リスト内の要素数です。*/
             int _size;
-            /** �N���X�����X�g�̌��݂̗e�ʂł��B*/
+            /** クラス名リストの現在の容量です。*/
             int _capacity;
 
         public:
-            /** �f�t�H���g�R���X�g���N�^�ł��B */
+            /** デフォルトコンストラクタです。 */
             Object();
 
-            /** �f�X�g���N�^�ł��B */
+            /** デストラクタです。 */
             virtual ~Object();
 
         protected:
-            /** C++ �ɂ��[�� instaceof �̂��߂Ɏg�p���܂��B*/
+            /** C++ による擬似 instaceof のために使用します。*/
             void addClassName(int className);
 
         public:
-            /** C++ �ɂ��[�� instanceof �ł��B*/
+            /** C++ による擬似 instanceof です。*/
             bool instanceof(int className);
 
         protected:
-            /** C++ �ɂ��[�� instaceof �̂��߂Ɏg�p���܂��B*/
+            /** C++ による擬似 instaceof のために使用します。*/
             void removeClassName(int className);
         };
     }

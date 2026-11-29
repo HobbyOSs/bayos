@@ -7,41 +7,41 @@
 namespace baygui {
     namespace awt {
         /**
-         * Color �N���X�́A�f�t�H���g�̃V�X�e���J���[���J�v�Z��������̂Ɏg�p����܂��B
+         * Color クラスは、デフォルトのシステムカラーをカプセル化するのに使用されます。
         */
         class Color {
         public:
-            /** ���F */
+            /** 黒色 */
             static const unsigned int black     = 0xff000000;
-            /** �Z�����F */
+            /** 濃い茶色 */
             static const unsigned int maroon    = 0xff800000;
-            /** �Z���ΐF */
+            /** 濃い緑色 */
             static const unsigned int green     = 0xff008000;
-            /** �Z�����F */
+            /** 濃い黄色 */
             static const unsigned int olive     = 0xff808000;
-            /** �Z���F */
+            /** 濃い青色 */
             static const unsigned int navy      = 0xff000080;
-            /** ���F */
+            /** 紫色 */
             static const unsigned int purple    = 0xff800080;
-            /** �Â��F */
+            /** 暗い青色 */
             static const unsigned int teal      = 0xff008080;
-            /** ���邢�D�F */
+            /** 明るい灰色 */
             static const unsigned int lightGray = 0xffC0C0C0;
-            /** �D�F */
+            /** 灰色 */
             static const unsigned int gray      = 0xff808080;
-            /** �ԐF */
+            /** 赤色 */
             static const unsigned int red       = 0xffff0000;
-            /** ���邢�ΐF */
+            /** 明るい緑色 */
             static const unsigned int lime      = 0xff00ff00;
-            /** ���F */
+            /** 黄色 */
             static const unsigned int yellow    = 0xffffff00;
-            /** �F */
+            /** 青色 */
             static const unsigned int blue      = 0xff0000ff;
-            /** ���邢�ԐF */
+            /** 明るい赤色 */
             static const unsigned int magenta   = 0xffff00ff;
-            /** ���F */
+            /** 水色 */
             static const unsigned int cyan      = 0xff00ffff;
-            /** ���F */
+            /** 白色 */
             static const unsigned int white     = 0xffffffff;
         };
     }

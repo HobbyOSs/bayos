@@ -14,7 +14,7 @@
 #define AR_INTGATE32    0x008e
 
 namespace system {
-    /* ƒZƒOƒƒ“ƒg‹Lqq */
+    /* ã‚»ã‚°ãƒ¡ãƒ³ãƒˆè¨˜è¿°å­ */
     class SegmentDescriptor {
     public:
         short limit_low, base_low;
@@ -22,7 +22,7 @@ namespace system {
         char  limit_high, base_high;
     };
 
-    /* Š„‚è‚İ‹Lqq */
+    /* å‰²ã‚Šè¾¼ã¿è¨˜è¿°å­ */
     class GateDescriptor {
     public:
         short offset_low, selector;
@@ -30,7 +30,7 @@ namespace system {
         short offset_high;
     };
 
-    /* ‹Lqq */
+    /* è¨˜è¿°å­ */
     class Descriptor {
     public:
         static void init(void);

@@ -5,26 +5,26 @@
 
 namespace baygui {
     namespace awt {
-        /** V‚µ‚¢ƒeƒLƒXƒgƒtƒB[ƒ‹ƒh‚ð\’z‚µ‚Ü‚·B*/
+        /** æ–°ã—ã„ãƒ†ã‚­ã‚¹ãƒˆãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         TextField::TextField() {
             addClassName(baygui_awt_TextField);
             this->background = Color::white;
             this->text = NULL;
         }
 
-        /** Žw’è‚³‚ê‚½ƒeƒLƒXƒg‚Å‰Šú‰»‚³‚ê‚½V‚µ‚¢ƒeƒLƒXƒgƒtƒB[ƒ‹ƒh‚ð\’z‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸãƒ†ã‚­ã‚¹ãƒˆã§åˆæœŸåŒ–ã•ã‚ŒãŸæ–°ã—ã„ãƒ†ã‚­ã‚¹ãƒˆãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         TextField::TextField(const char* text) {
             addClassName(baygui_awt_TextField);
             this->background = Color::white;
             setText(text);
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ðƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void TextField::paint(Graphics* g) {
             int w = getWidth();
             int h = getHeight();
 
-            /* ŠO˜g‚ð•`‰æ */
+            /* å¤–æž ã‚’æç”» */
             if (hasFocus() == true && isEnabled() == true) {
                 g->setColor(0, 128, 255);
                 g->drawRect(0, 0, w, h);
@@ -33,13 +33,13 @@ namespace baygui {
                 g->drawRect(0, 0, w, h);
             }
 
-            /* “à˜g‚ð•`‰æ */
+            /* å†…æž ã‚’æç”» */
             g->setColor(getBackground());
             g->fillRect(1, 1, w - 2, h - 2);
             g->setColor(getForeground());
             g->drawRect(1, 1, w - 2, h - 2);
 
-            /* •¶Žš—ñ‚ð•`‰æ */
+            /* æ–‡å­—åˆ—ã‚’æç”» */
             int fh = 12;
             if (isEnabled() == true) {
                 g->setColor(getForeground());

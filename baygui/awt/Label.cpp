@@ -2,52 +2,52 @@
 
 namespace baygui {
     namespace awt {
-        /** ��̃��x�����\�z���܂��B*/
+        /** 空のラベルを構築します。*/
         Label::Label() {
             addClassName(baygui_awt_Label);
             this->alignment = Label::LEFT;
             this->text = NULL;
         }
 
-        /** �V�������x�������������āA�w�肳�ꂽ�e�L�X�g������ō\�z���܂��B*/
+        /** 新しいラベルを左揃えして、指定されたテキスト文字列で構築します。*/
         Label::Label(const char* text) {
             addClassName(baygui_awt_Label);
             this->alignment = Label::LEFT;
             setText(text);
         }
 
-        /** �w�肳�ꂽ�e�L�X�g��������A�w�肳�ꂽ�z�u�ŕ\������V�������x�����\�z���܂��B*/
+        /** 指定されたテキスト文字列を、指定された配置で表示する新しいラベルを構築します。*/
         Label::Label(const char* text, int alignment) {
             addClassName(baygui_awt_Label);
             this->alignment = alignment;
             setText(text);
         }
 
-        /** �f�X�g���N�^�ł��B*/
+        /** デストラクタです。*/
         Label::~Label() {
             delete this->text;
         }
 
-        /** ���̃��x���̌��݂̔z�u��Ԃ��܂��B*/
+        /** このラベルの現在の配置を返します。*/
         int Label::getAlignment() {
             return this->alignment;
         }
 
-        /** ���̃��x���̃e�L�X�g��Ԃ��܂��B*/
+        /** このラベルのテキストを返します。*/
         char* Label::getText() {
             return this->text;
         }
 
-        /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+        /** このコンポーネントをペイントします。*/
         void Label::paint(Graphics* g) {
             int w = getWidth();
             int h = getHeight();
 
-            /* ��x�w�i�F�ŃN���A */
+            /* 一度背景色でクリア */
             g->setColor(getBackground());
             g->fillRect(0, 0, w, h);
 
-            /* �������`�� */
+            /* 文字列を描画 */
             int fw = FontMetrice::stringWidth(this->text);
             int fh = FontMetrice::getHeight();
             if (isEnabled() == true) {
@@ -64,12 +64,12 @@ namespace baygui {
             }
         }
 
-        /** ���̃��x���̔z�u���A�w�肳�ꂽ�z�u�ɐݒ肵�܂��B*/
+        /** このラベルの配置を、指定された配置に設定します。*/
         void Label::setAlignment(int alignment) {
             this->alignment = alignment;
         }
 
-        /** ���̃��x���̃e�L�X�g���A�w�肳�ꂽ�e�L�X�g�ɐݒ肵�܂��B*/
+        /** このラベルのテキストを、指定されたテキストに設定します。*/
         void Label::setText(const char* text) {
             if (this->text != NULL) delete this->text;
             int I = strlen(text) + 1;

@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** ‚’¼ƒ{ƒ^ƒ“iƒpƒŒƒbƒgj*/
+        /** å‚ç›´ãƒœã‚¿ãƒ³ï¼ˆãƒ‘ãƒ¬ãƒƒãƒˆï¼‰*/
         static unsigned int button_palette[] = {
                                             0xff040204,
                                             0xff8486dc,
@@ -12,7 +12,7 @@ namespace baygui {
                                             0xfff4f2f4,
                                         };
 
-        /** ‚’¼ƒ{ƒ^ƒ“iƒf[ƒ^j*/
+        /** å‚ç›´ãƒœã‚¿ãƒ³ï¼ˆãƒ‡ãƒ¼ã‚¿ï¼‰*/
         static unsigned char button_data[] = {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                                  0x0,0x5,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x4,0x0,
@@ -33,7 +33,7 @@ namespace baygui {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                              };
 
-        /** ãŒü‚«–îˆóiƒpƒŒƒbƒgj*/
+        /** ä¸Šå‘ãçŸ¢å°ï¼ˆãƒ‘ãƒ¬ãƒƒãƒˆï¼‰*/
         static unsigned int arrow_palette[] = {
                                            0xff040204,
                                            0xffcccecc,
@@ -41,7 +41,7 @@ namespace baygui {
                                            0xffe4e6e4,
                                        };
 
-        /** ãŒü‚«–îˆóiƒf[ƒ^j*/
+        /** ä¸Šå‘ãçŸ¢å°ï¼ˆãƒ‡ãƒ¼ã‚¿ï¼‰*/
         static unsigned char arrow1_data[] = {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                                  0x0,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x3,0x0,
@@ -61,7 +61,7 @@ namespace baygui {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                              };
 
-        /** ‰ºŒü‚«–îˆóiƒf[ƒ^j*/
+        /** ä¸‹å‘ãçŸ¢å°ï¼ˆãƒ‡ãƒ¼ã‚¿ï¼‰*/
         static unsigned char arrow2_data[] = {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                                  0x0,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x3,0x0,
@@ -81,7 +81,7 @@ namespace baygui {
                                                  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
                                              };
 
-        /** V‚µ‚¢‚’¼ƒXƒNƒ[ƒ‹ƒo[‚ğ\’z‚µ‚Ü‚·B*/
+        /** æ–°ã—ã„å‚ç›´ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Scrollbar::Scrollbar() {
             addClassName(baygui_awt_Scrollbar);
             this->orientation = VERTICAL;
@@ -92,7 +92,7 @@ namespace baygui {
             this->value     = 0;
         }
 
-        /** w’è‚³‚ê‚½•ûŒü‚ÌV‚µ‚¢ƒXƒNƒ[ƒ‹ƒo[‚ğ\’z‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸæ–¹å‘ã®æ–°ã—ã„ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Scrollbar::Scrollbar(int orientation) {
             addClassName(baygui_awt_Scrollbar);
             this->orientation = orientation;
@@ -103,64 +103,64 @@ namespace baygui {
             this->value     = 0;
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Scrollbar::~Scrollbar() {
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌuƒuƒƒbƒNv‘•ª’l‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã€Œãƒ–ãƒ­ãƒƒã‚¯ã€å¢—åˆ†å€¤ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Scrollbar::getBlocksize() {
             return this->blocksize;
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌÅ‘å’l‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®æœ€å¤§å€¤ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Scrollbar::getMaximum() {
             return this->maximum;
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌÅ¬’l‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®æœ€å°å€¤ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Scrollbar::getMinimum() {
             return this->minimum;
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌŒ»İ’l‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ç¾åœ¨å€¤ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Scrollbar::getValue() {
             return this->value;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void Scrollbar::paint(Graphics* g) {
             int w = getWidth();
             int h = getHeight();
 
-            /* ŠO˜g‚ğ•`‰æ */
+            /* å¤–æ ã‚’æç”» */
             g->setColor(Color::gray);
             g->fillRect(0, 0, w, h);
             g->setColor(Color::black);
             g->drawRect(0, 0, w, h);
 
-            /* ”ñŠˆ«‚Ì‚Æ‚«‚Íƒ{ƒ^ƒ“‚ğ•`‰æ‚µ‚È‚¢ */
+            /* éæ´»æ€§ã®ã¨ãã¯ãƒœã‚¿ãƒ³ã‚’æç”»ã—ãªã„ */
             if (isEnabled() == false) return;
 
-            /* Å‘å’l‚ÆÅ¬’l‚ª“™‚µ‚¢‚Æ‚«‚Íƒ{ƒ^ƒ“‚ğ•`‰æ‚µ‚È‚¢ */
+            /* æœ€å¤§å€¤ã¨æœ€å°å€¤ãŒç­‰ã—ã„ã¨ãã¯ãƒœã‚¿ãƒ³ã‚’æç”»ã—ãªã„ */
             if ((this->maximum - this->minimum) == 0) return;
 
-            /* ‚’¼ƒXƒNƒ[ƒ‹ƒo[‚ğ•`‰æ */
+            /* å‚ç›´ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã‚’æç”» */
             if (this->orientation == VERTICAL) {
-                /* ãŒü‚«–îˆó‚ğ•`‰æ */
+                /* ä¸Šå‘ãçŸ¢å°ã‚’æç”» */
                 for (int i = 0; i < 16; i++) {
                     for (int j = 0; j < 16; j++) {
                         g->setColor(arrow_palette[arrow1_data[i * 16 + j] & 0xFF]);
                         g->drawPixel(j, i);
                     }
                 }
-                /* ‰ºŒü‚«–îˆó‚ğ•`‰æ */
+                /* ä¸‹å‘ãçŸ¢å°ã‚’æç”» */
                 for (int i = 0; i < 16; i++) {
                     for (int j = 0; j < 16; j++) {
                         g->setColor(arrow_palette[arrow2_data[i * 16 + j] & 0xFF]);
                         g->drawPixel(j, i + h - 16);
                     }
                 }
-                /* ƒ{ƒ^ƒ“‚ğ•`‰æ */
+                /* ãƒœã‚¿ãƒ³ã‚’æç”» */
                 int offset = 15 + (h - 47) * (this->value - this->minimum) / (this->maximum - this->minimum);
                 for (int i = 0; i < 17; i++) {
                     for (int j = 0; j < 16; j++) {
@@ -168,23 +168,23 @@ namespace baygui {
                         g->drawPixel(j, i + offset);
                     }
                 }
-            /* …•½ƒXƒNƒ[ƒ‹ƒo[‚ğ•`‰æ */
+            /* æ°´å¹³ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã‚’æç”» */
             } else {
-                /* ¶Œü‚«–îˆó‚ğ•`‰æ */
+                /* å·¦å‘ãçŸ¢å°ã‚’æç”» */
                 for (int i = 0; i < 16; i++) {
                     for (int j = 0; j < 16; j++) {
                         g->setColor(arrow_palette[arrow1_data[i * 16 + j] & 0xFF]);
                         g->drawPixel(i, j);
                     }
                 }
-                /* ‰EŒü‚«–îˆó‚ğ•`‰æ */
+                /* å³å‘ãçŸ¢å°ã‚’æç”» */
                 for (int i = 0; i < 16; i++) {
                     for (int j = 0; j < 16; j++) {
                         g->setColor(arrow_palette[arrow2_data[i * 16 + j] & 0xFF]);
                         g->drawPixel(i + w - 16, j);
                     }
                 }
-                /* ƒ{ƒ^ƒ“‚ğ•`‰æ */
+                /* ãƒœã‚¿ãƒ³ã‚’æç”» */
                 int offset = 15 + (w - 47) * (this->value - this->minimum) / (this->maximum - this->minimum);
                 for (int i = 0; i < 17; i++) {
                     for (int j = 0; j < 16; j++) {
@@ -195,7 +195,7 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Scrollbar::processMouseEvent(MouseEvent* e) {
             Component::processMouseEvent(e);
 
@@ -203,7 +203,7 @@ namespace baygui {
                 int mx = e->getX();
                 int my = e->getY();
 
-                /* ‚’¼ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Æ‚« */
+                /* å‚ç›´ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã¨ã */
                 if (this->orientation == VERTICAL) {
                     if (0 < my && my < 16) {
                         setValue(this->value - this->blocksize);
@@ -212,7 +212,7 @@ namespace baygui {
                     } else {
                         setValue((my - 16) * (this->maximum - this->minimum) / (getHeight() - 32) + this->minimum);
                     }
-                /* …•½ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Æ‚« */
+                /* æ°´å¹³ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã¨ã */
                 } else {
                     if (0 < mx && mx < 16) {
                         setValue(this->value - this->blocksize);
@@ -225,7 +225,7 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Scrollbar::processMouseMotionEvent(MouseEvent* e) {
             Component::processMouseMotionEvent(e);
 
@@ -233,7 +233,7 @@ namespace baygui {
                 int mx = e->getX();
                 int my = e->getY();
 
-                /* ‚’¼ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Æ‚« */
+                /* å‚ç›´ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã¨ã */
                 if (this->orientation == VERTICAL) {
                     if (my < 16) {
                         setValue(this->minimum);
@@ -242,7 +242,7 @@ namespace baygui {
                     } else {
                         setValue((my - 16) * (this->maximum - this->minimum) / (getHeight() - 32) + this->minimum);
                     }
-                /* …•½ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Æ‚« */
+                /* æ°´å¹³ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã¨ã */
                 } else if (this->orientation == HORIZONTAL) {
                     if (mx < 16) {
                         setValue(this->minimum);
@@ -255,25 +255,25 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌuƒuƒƒbƒNv‘•ª’l‚ğİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã€Œãƒ–ãƒ­ãƒƒã‚¯ã€å¢—åˆ†å€¤ã‚’è¨­å®šã—ã¾ã™ã€‚*/
         void Scrollbar::setBlocksize(int n) {
             this->blocksize = n;
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌÅ‘å’l‚ğİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®æœ€å¤§å€¤ã‚’è¨­å®šã—ã¾ã™ã€‚*/
         void Scrollbar::setMaximum(int n) {
             this->maximum = n;
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚ÌÅ¬’l‚ğİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®æœ€å°å€¤ã‚’è¨­å®šã—ã¾ã™ã€‚*/
         void Scrollbar::setMinimum(int n) {
             this->minimum = n;
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğˆÚ“®‚µAƒTƒCƒY•ÏX‚µ‚Ü‚·B
-         * ‚’¼ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Í•‚ª16A…•½ƒXƒNƒ[ƒ‹ƒo[‚Ì‚Æ‚«‚Í‚‚³‚ª16‚É‚È‚è‚Ü‚·B
-         * ‚»‚êˆÈŠO‚Ì’l‚ğİ’è‚µ‚Ä‚à16‚É‚È‚è‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ç§»å‹•ã—ã€ã‚µã‚¤ã‚ºå¤‰æ›´ã—ã¾ã™ã€‚
+         * å‚ç›´ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®æ™‚ã¯å¹…ãŒ16ã€æ°´å¹³ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®ã¨ãã¯é«˜ã•ãŒ16ã«ãªã‚Šã¾ã™ã€‚
+         * ãã‚Œä»¥å¤–ã®å€¤ã‚’è¨­å®šã—ã¦ã‚‚16ã«ãªã‚Šã¾ã™ã€‚
         */
         void Scrollbar::setBounds(int x, int y, int w, int h) {
             if (this->orientation == VERTICAL) {
@@ -283,7 +283,7 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒXƒNƒ[ƒ‹ƒo[‚Ì’l‚ğAw’è‚³‚ê‚½’l‚Éİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ã®å€¤ã‚’ã€æŒ‡å®šã•ã‚ŒãŸå€¤ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Scrollbar::setValue(int value) {
             if (value < this->minimum) {
                 this->value = this->minimum;

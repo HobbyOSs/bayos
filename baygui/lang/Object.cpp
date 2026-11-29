@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace lang {
-        /** ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Å‚·B */
+        /** ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚ */
         Object::Object() {
             this->_elements = new int[defaultCapacity];
             this->_size = 0;
@@ -10,15 +10,15 @@ namespace baygui {
             addClassName(baygui_lang_Object);
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B */
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚ */
         Object::~Object() {
             delete [] this->_elements;
         }
 
-        /** C++ ‚É‚æ‚é‹[Ž— instaceof ‚Ì‚½‚ß‚ÉŽg—p‚µ‚Ü‚·B*/
+        /** C++ ã«ã‚ˆã‚‹æ“¬ä¼¼ instaceof ã®ãŸã‚ã«ä½¿ç”¨ã—ã¾ã™ã€‚*/
         void Object::addClassName(int className) {
             if (this->_size == this->_capacity) {
-                /* ‘«‚è‚È‚­‚È‚Á‚½‚ç—e—Ê‚ð”{‚É‘‚â‚· */
+                /* è¶³ã‚Šãªããªã£ãŸã‚‰å®¹é‡ã‚’å€ã«å¢—ã‚„ã™ */
                 this->_capacity <<= 1;
                 int* ptr = new int[this->_capacity];
                 for (int i = 0; i < this->_size; i++) {
@@ -31,7 +31,7 @@ namespace baygui {
             this->_size++;
         }
 
-        /** C++ ‚É‚æ‚é‹[Ž— instanceof ‚Å‚·B*/
+        /** C++ ã«ã‚ˆã‚‹æ“¬ä¼¼ instanceof ã§ã™ã€‚*/
         bool Object::instanceof(int className) {
             for (int i = this->_size - 1; i >= 0; i--) {
                 if (className == this->_elements[i]) return true;
@@ -39,7 +39,7 @@ namespace baygui {
             return false;
         }
 
-        /** C++ ‚É‚æ‚é‹[Ž— instaceof ‚Ì‚½‚ß‚ÉŽg—p‚µ‚Ü‚·B*/
+        /** C++ ã«ã‚ˆã‚‹æ“¬ä¼¼ instaceof ã®ãŸã‚ã«ä½¿ç”¨ã—ã¾ã™ã€‚*/
         void Object::removeClassName(int className) {
             int index;
             for (index = this->_size - 1; index >= 0; index--) {

@@ -8,43 +8,43 @@
 
 namespace baygui {
     namespace awt {
-        /** Frame �́A�^�C�g���ƃ{�[�_�t���̃g�b�v���x���E�B���h�E�ł��B*/
+        /** Frame は、タイトルとボーダ付きのトップレベルウィンドウです。*/
         class Frame : public Container {
         public:
-            /** �g�b�v���x���E�B���h�E�̃n���h���ł��B*/
+            /** トップレベルウィンドウのハンドルです。*/
             unsigned int handle;
-            /** �`��p�̃o�b�t�@�[�ł��B*/
+            /** 描画用のバッファーです。*/
             unsigned char* buffer;
-            /** ���݃t�H�[�J�X������R���|�[�l���g������킵�܂��B*/
+            /** 現在フォーカスがあるコンポーネントをあらわします。*/
             Component* active;
 
         protected:
-            /** ���̃t���[���̃^�C�g���ł��B*/
+            /** このフレームのタイトルです。*/
             char* title;
 
         public:
-            /** ������Ԃŉ��ł͂Ȃ� Frame �̐V�����C���X�^���X�𐶐����܂��BFrame �̃^�C�g���͋�ł��B*/
+            /** 初期状態で可視ではない Frame の新しいインスタンスを生成します。Frame のタイトルは空です。*/
             Frame();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Frame();
 
-            /** �t���[���̃^�C�g����Ԃ��܂��B*/
+            /** フレームのタイトルを返します。*/
             char* getTitle();
 
-            /** ���̃R���|�[�l���g�����̓t�H�[�J�X���擾���邱�Ƃ�v�����܂��B*/
+            /** このコンポーネントが入力フォーカスを取得することを要求します。*/
             virtual void requestFocus();
 
-            /** �A�v���P�[�V�����̎��s���J�n���܂��B*/
+            /** アプリケーションの実行を開始します。*/
             void run();
 
-            /** ���̃t���[���̃T�C�Y�ύX���܂��B*/
+            /** このフレームのサイズ変更します。*/
             virtual void setBounds(int x, int y, int width, int height);
 
-            /** ���̃t���[���̃^�C�g�����A�w�肳�ꂽ������ɐݒ肵�܂��B*/
+            /** このフレームのタイトルを、指定された文字列に設定します。*/
             void setTitle(const char* title);
 
-            /** ���̃R���|�[�l���g�Ƀt�H�[�J�X���ړ����܂��B*/
+            /** 次のコンポーネントにフォーカスを移動します。*/
             virtual void transferFocus();
         };
     }

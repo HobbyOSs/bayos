@@ -1,7 +1,7 @@
 #ifndef _SYSTEM_LIST_H_INCLUDED_
 #define _SYSTEM_LIST_H_INCLUDED_
 
-/* ‰Â•Ï’·”z—ñƒNƒ‰ƒX */
+/* å¯å¤‰é•·é…åˆ—ã‚¯ãƒ©ã‚¹ */
 template <class T> class List {
 public:
     List();
@@ -21,58 +21,58 @@ public:
     int  indexOf(T element) const;
 
 private:
-    T*  data_;        /* ‰Šú”z—ñ     */
-    int size_;        /* ”z—ñ‚ÌƒTƒCƒY */
-    int elements_;    /* —v‘f”       */
-    int increase_;    /* ‘‰Á•ª       */
+    T*  data_;        /* åˆæœŸé…åˆ—     */
+    int size_;        /* é…åˆ—ã®ã‚µã‚¤ã‚º */
+    int elements_;    /* è¦ç´ æ•°       */
+    int increase_;    /* å¢—åŠ åˆ†       */
 
-    /* ‰Šú‰» */
+    /* åˆæœŸåŒ– */
     void init(int size, int increase);
 };
 
-/* ƒRƒ“ƒXƒgƒ‰ƒNƒ^ */
+/* ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ */
 template <class T> List<T>::List() {
     init(5, 5);
     return;
 }
 
-/* ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^ */
+/* ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ */
 template <class T> List<T>::List(int size) {
     init(size, 5);
     return;
 }
 
-/* ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^ */
+/* ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ */
 template <class T> List<T>::List(int size, int increase) {
     init(size, increase);
     return;
 }
 
-/* ƒfƒXƒNƒgƒ‰ƒNƒ^ */
+/* ãƒ‡ã‚¹ã‚¯ãƒˆãƒ©ã‚¯ã‚¿ */
 template <class T> List<T>::~List() {
-    /* ƒƒ‚ƒŠ‚Ì‰ğ•ú */
+    /* ãƒ¡ãƒ¢ãƒªã®è§£æ”¾ */
     delete[] data_;
     return;
 }
 
-/* ‹ó‚©‚Ç‚¤‚©‚ğ•Ô‚· */
+/* ç©ºã‹ã©ã†ã‹ã‚’è¿”ã™ */
 template <class T> bool List<T>::isEmpty() const {
     return elements_ == 0;
 }
 
-/* —v‘f‚ğ’Ç‰Á‚·‚é */
+/* è¦ç´ ã‚’è¿½åŠ ã™ã‚‹ */
 template <class T> void List<T>::add(T element) {
-    /* ”z—ñ‚ªˆê”t‚É‚È‚Á‚½ */
+    /* é…åˆ—ãŒä¸€æ¯ã«ãªã£ãŸ */
     if (size_ == elements_) {
 
-        /* ”z—ñ‚ğ2”{‚É‚·‚é */
+        /* é…åˆ—ã‚’2å€ã«ã™ã‚‹ */
         size_ += increase_;
         T* temp = new T[size_];
 
-        /* Å“K‰»H */
+        /* æœ€é©åŒ–ï¼Ÿ */
         int numElements = elements_;
 
-        /* ƒIƒŠƒWƒiƒ‹‚Ì”z—ñ‚ğV‚µ‚¢”z—ñ‚ÉƒRƒs[ */
+        /* ã‚ªãƒªã‚¸ãƒŠãƒ«ã®é…åˆ—ã‚’æ–°ã—ã„é…åˆ—ã«ã‚³ãƒ”ãƒ¼ */
         for (int i = 0; i < numElements; i++) {
             temp[i] = data_[i];
         }
@@ -81,42 +81,42 @@ template <class T> void List<T>::add(T element) {
         data_ = temp;
     }
 
-    /* —v‘f‚Ì’Ç‰Á */
+    /* è¦ç´ ã®è¿½åŠ  */
     data_[elements_] = element;
     elements_++;
     return;
 }
 
-/* i”Ô–Ú‚Ì—v‘f‚ğ“¾‚é */
+/* iç•ªç›®ã®è¦ç´ ã‚’å¾—ã‚‹ */
 template <class T> T List<T>::get(int index) const {
-    /* ”ÍˆÍƒ`ƒFƒbƒN */
+    /* ç¯„å›²ãƒã‚§ãƒƒã‚¯ */
     if (index < 0 || index >=elements_) {
         return (T)NULL;
     }
     return data_[index];
 }
 
-/* ”z—ñ‚Ì‚æ‚¤‚ÉƒAƒNƒZƒX‚·‚é */
+/* é…åˆ—ã®ã‚ˆã†ã«ã‚¢ã‚¯ã‚»ã‚¹ã™ã‚‹ */
 template <class T> T List<T>::operator[](int index) {
     return (this->get(index));
 }
 
-/* ƒTƒCƒY‚ğ“¾‚é */
+/* ã‚µã‚¤ã‚ºã‚’å¾—ã‚‹ */
 template <class T> int List<T>::size() const {
     return elements_;
 }
 
-/* i”Ô–Ú‚Ì—v‘f‚ğíœ‚·‚é */
+/* iç•ªç›®ã®è¦ç´ ã‚’å‰Šé™¤ã™ã‚‹ */
 template <class T> T List<T>::removeAt(int index) {
-    /* ”ÍˆÍƒ`ƒFƒbƒN */
+    /* ç¯„å›²ãƒã‚§ãƒƒã‚¯ */
     if (index < 0 || index >=elements_) {
         return (T)NULL;
     }
 
-    /* íœ‚·‚é—v‘f‚ğƒRƒs[ */
+    /* å‰Šé™¤ã™ã‚‹è¦ç´ ã‚’ã‚³ãƒ”ãƒ¼ */
     T toRemove = data_[index];
 
-    /* ‹ó‚«‚ğ–„‚ß‚é */
+    /* ç©ºãã‚’åŸ‹ã‚ã‚‹ */
     int numElements = elements_;
     for (int i = index; i < numElements - 1; i++) {
         data_[i] = data_[i + 1];
@@ -126,11 +126,11 @@ template <class T> T List<T>::removeAt(int index) {
 }
 
 template <class T> T List<T>::remove(T element) {
-    /* Å“K‰»H */
+    /* æœ€é©åŒ–ï¼Ÿ */
     int size = this->size();
 
     for (int i = 0; i < size; i++) {
-        /* íœ‚·‚é—v‘f‚ªŒ©‚Â‚©‚Á‚½ */
+        /* å‰Šé™¤ã™ã‚‹è¦ç´ ãŒè¦‹ã¤ã‹ã£ãŸ */
         if (data_[i] == element) {
             return (removeAt(i));
         }
@@ -140,37 +140,37 @@ template <class T> T List<T>::remove(T element) {
 }
 
 template <class T> void List<T>::removeAll() {
-    /* ƒƒ‚ƒŠ‚Ì‰ğ•ú */
+    /* ãƒ¡ãƒ¢ãƒªã®è§£æ”¾ */
     delete[] data_;
     init(5, 5);
 }
 
 template <class T> void List<T>::init(int size, int increase) {
-    /* —v‘f” */
+    /* è¦ç´ æ•° */
     elements_ = 0;
 
-    /* ƒTƒCƒY‚Æ‘‰Á•ª‚ğİ’è */
+    /* ã‚µã‚¤ã‚ºã¨å¢—åŠ åˆ†ã‚’è¨­å®š */
     size_     = size     > 0 ? size : 5;
     increase_ = increase > 0 ? increase : 5;
 
-    /* ‰Šú”z—ñ‚ğì‚é */
+    /* åˆæœŸé…åˆ—ã‚’ä½œã‚‹ */
     data_ = new T[size_];
     return;
 }
 
 template <class T> int List<T>::indexOf(T element) const {
-    /* Å“K‰»H */
+    /* æœ€é©åŒ–ï¼Ÿ */
     int size = this->size();
 
-    /* —v‘f‚ğ’T‚· */
+    /* è¦ç´ ã‚’æ¢ã™ */
     for (int i = 0; i < size; i++) {
-        /* —v‘f‚ªŒ©‚Â‚©‚Á‚½ */
+        /* è¦ç´ ãŒè¦‹ã¤ã‹ã£ãŸ */
         if (data_[i] == element) {
             return i;
         }
     }
 
-    /* Œ©‚Â‚©‚ç‚È‚©‚Á‚½ */
+    /* è¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ */
     return -1;
 }
 

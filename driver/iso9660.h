@@ -73,7 +73,7 @@ namespace driver {
     } DirectoryEntry;
     #pragma pack(0)
 
-    /* ISO9660ファイルマネージャ */
+    /* ISO9660繝輔ぃ繧､繝ｫ繝槭ロ繝ｼ繧ｸ繝｣ */
     class ISO9660 {
     private:
         static List<FileEntry*>* files;

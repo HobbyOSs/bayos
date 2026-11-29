@@ -1,34 +1,34 @@
 #ifndef _SYSTEM_SCHEDULER_H_INCLUDED_
 #define _SYSTEM_SCHEDULER_H_INCLUDED_
 
-#define MAX_TASKS       256   /* Å‘åƒ^ƒXƒN” */
-#define TASK_GDT_0      3     /* TSS‚ğGDT‚Ì‰½”Ô‚©‚çŠ„‚è“–‚Ä‚é‚Ì‚© */
-#define TASK_KERNEL     0     /* ƒJ[ƒlƒ‹ƒ^ƒXƒN‚Ì”Ô† */
-#define TASK_IDLE       1     /* ƒAƒCƒhƒ‹ƒ^ƒXƒN‚Ì”Ô† */
-#define TASK_KEYBOARD   2     /* ƒL[ƒ{[ƒhƒ^ƒXƒN‚Ì”Ô† */
-#define TASK_MOUSE      3     /* ƒ}ƒEƒXƒ^ƒXƒN‚Ì”Ô† */
-#define TASK_CONSOLE    4     /* ƒRƒ“ƒ\[ƒ‹ƒ^ƒXƒN‚Ì”Ô† */
+#define MAX_TASKS       256   /* æœ€å¤§ã‚¿ã‚¹ã‚¯æ•° */
+#define TASK_GDT_0      3     /* TSSã‚’GDTã®ä½•ç•ªã‹ã‚‰å‰²ã‚Šå½“ã¦ã‚‹ã®ã‹ */
+#define TASK_KERNEL     0     /* ã‚«ãƒ¼ãƒãƒ«ã‚¿ã‚¹ã‚¯ã®ç•ªå· */
+#define TASK_IDLE       1     /* ã‚¢ã‚¤ãƒ‰ãƒ«ã‚¿ã‚¹ã‚¯ã®ç•ªå· */
+#define TASK_KEYBOARD   2     /* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚¿ã‚¹ã‚¯ã®ç•ªå· */
+#define TASK_MOUSE      3     /* ãƒã‚¦ã‚¹ã‚¿ã‚¹ã‚¯ã®ç•ªå· */
+#define TASK_CONSOLE    4     /* ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¿ã‚¹ã‚¯ã®ç•ªå· */
 
-/* CŒ¾Œê‚ÌŠÖ”éŒ¾ */
+/* Cè¨€èªã®é–¢æ•°å®£è¨€ */
 extern "C" {
-    /* ƒAƒCƒhƒ‹ƒ^ƒXƒN */
+    /* ã‚¢ã‚¤ãƒ‰ãƒ«ã‚¿ã‚¹ã‚¯ */
     void task_idle(void);
 
-    /* ƒAƒvƒŠÀsƒ^ƒXƒN */
+    /* ã‚¢ãƒ—ãƒªå®Ÿè¡Œã‚¿ã‚¹ã‚¯ */
     void task_exec(void);
 
-    /* ƒL[ƒ{[ƒhƒ^ƒXƒN */
+    /* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚¿ã‚¹ã‚¯ */
     void task_keyboard(void);
 
-    /* ƒ}ƒEƒXƒ^ƒXƒN */
+    /* ãƒã‚¦ã‚¹ã‚¿ã‚¹ã‚¯ */
     void task_mouse(void);
 
-    /* ƒRƒ“ƒ\[ƒ‹ƒ^ƒXƒN */
+    /* ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¿ã‚¹ã‚¯ */
     void task_console(void);
 }
 
 namespace system {
-    /* 32ƒrƒbƒgTSS */
+    /* 32ãƒ“ãƒƒãƒˆTSS */
     class TSS32 {
     public:
         int backlink, esp0, ss0, esp1, ss1, esp2, ss2, cr3;
@@ -39,23 +39,23 @@ namespace system {
 
     class Console;
 
-    /* ƒ^ƒXƒN */
+    /* ã‚¿ã‚¹ã‚¯ */
     class Task {
     public:
-        int   id;             /* ƒ^ƒXƒNID */
-        int   selector;       /* GDT‚Ì”Ô† */
-        bool  enable;         /* “®ìƒtƒ‰ƒO */
-        char  name[16];       /* ƒ^ƒXƒN–¼ */
-        TSS32 tss;            /* 32ƒrƒbƒgTSS */
-        int   ds_base;        /* ƒf[ƒ^ƒZƒOƒƒ“ƒgŠJnƒAƒhƒŒƒX */
-        int   fpu[108 / 4];   /* FPUƒŒƒWƒXƒ^ */
-        List<Message*>* fifo; /* FIFOƒoƒbƒtƒ@ */
-        Memory*  memory;      /* ƒAƒvƒŠ—pƒƒ‚ƒŠƒ}ƒl[ƒWƒƒ */
-        Console* console;     /* ƒRƒ“ƒ\[ƒ‹ */
-        SegmentDescriptor ldt[2]; /* ƒ[ƒJƒ‹‹Lqq */
+        int   id;             /* ã‚¿ã‚¹ã‚¯ID */
+        int   selector;       /* GDTã®ç•ªå· */
+        bool  enable;         /* å‹•ä½œãƒ•ãƒ©ã‚° */
+        char  name[16];       /* ã‚¿ã‚¹ã‚¯å */
+        TSS32 tss;            /* 32ãƒ“ãƒƒãƒˆTSS */
+        int   ds_base;        /* ãƒ‡ãƒ¼ã‚¿ã‚»ã‚°ãƒ¡ãƒ³ãƒˆé–‹å§‹ã‚¢ãƒ‰ãƒ¬ã‚¹ */
+        int   fpu[108 / 4];   /* FPUãƒ¬ã‚¸ã‚¹ã‚¿ */
+        List<Message*>* fifo; /* FIFOãƒãƒƒãƒ•ã‚¡ */
+        Memory*  memory;      /* ã‚¢ãƒ—ãƒªç”¨ãƒ¡ãƒ¢ãƒªãƒãƒãƒ¼ã‚¸ãƒ£ */
+        Console* console;     /* ã‚³ãƒ³ã‚½ãƒ¼ãƒ« */
+        SegmentDescriptor ldt[2]; /* ãƒ­ãƒ¼ã‚«ãƒ«è¨˜è¿°å­ */
     };
 
-    /* ƒ^ƒXƒNƒXƒPƒWƒ…[ƒ‰ */
+    /* ã‚¿ã‚¹ã‚¯ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ© */
     class Scheduler {
     public:
         static Task** task_list;

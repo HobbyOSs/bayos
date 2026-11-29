@@ -4,7 +4,7 @@
 #define BAYOS_VERSION "BayOS $LastChangedDate: 2007-03-02 01:29:19 +0900 (Fri, 02 Mar 2007) $"
 #define BAYOS_COPYING "Copyright (C) 2004-2006, bayside."
 
-/* ヘッダファイル一覧 */
+/* 繝倥ャ繝繝輔ぃ繧､繝ｫ荳隕ｧ */
 
 #include "apilib.h"
 #include "system/arraylist.h"

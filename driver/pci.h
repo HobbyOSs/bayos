@@ -8,7 +8,7 @@ typedef unsigned char  byte;
 typedef unsigned short word;
 typedef unsigned int   dword;
 
-/* PCI ƒpƒPƒbƒg\‘¢‘Ì */
+/* PCI ãƒ‘ã‚±ãƒƒãƒˆæ§‹é€ ä½“ */
 typedef union
 {
     dword command;
@@ -23,7 +23,7 @@ typedef union
     } p;
 } PciPacket;
 
-/* PCI —p’è” */
+/* PCI ç”¨å®šæ•° */
 enum {
     REG_CONFIG_ADDRESS = 0x0CF8,
     REG_CONFIG_DATA    = 0x0CFC,
@@ -46,7 +46,7 @@ enum {
     PCI_IRQ_PIN        = 0x3D
 };
 
-/* PCI î•ñ\‘¢‘Ì */
+/* PCI æƒ…å ±æ§‹é€ ä½“ */
 typedef struct {
     int   Exist;
     byte  DeviceNo;
@@ -56,7 +56,7 @@ typedef struct {
     dword IrqLine;
 } PciInf;
 
-/* PCI ƒhƒ‰ƒCƒo[ */
+/* PCI ãƒ‰ãƒ©ã‚¤ãƒãƒ¼ */
 class Pci {
 public:
     static void  CheckPciExist(word ChkVendor, word ChkDevice, PciInf* RetPciInf);

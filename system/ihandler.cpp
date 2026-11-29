@@ -1,37 +1,37 @@
 #include "../bayos.h"
 
-/* ƒ^ƒCƒ}[ƒnƒ“ƒhƒ‰ */
+/* ã‚¿ã‚¤ãƒãƒ¼ãƒãƒ³ãƒ‰ãƒ© */
 void inthandler20(int *esp) {
-    io_out8(PIC0_OCW2, 0x60); /* IRQ-00ó•tŠ®—¹‚ğPIC‚É’Ê’m */
-    Timer::count++;           /* ƒJƒEƒ“ƒgƒAƒbƒv */
-    Scheduler::switchTask();  /* 10ms‚²‚Æ‚Éƒ^ƒXƒNƒXƒCƒbƒ`‚ğs‚¤ */
+    io_out8(PIC0_OCW2, 0x60); /* IRQ-00å—ä»˜å®Œäº†ã‚’PICã«é€šçŸ¥ */
+    Timer::count++;           /* ã‚«ã‚¦ãƒ³ãƒˆã‚¢ãƒƒãƒ— */
+    Scheduler::switchTask();  /* 10msã”ã¨ã«ã‚¿ã‚¹ã‚¯ã‚¹ã‚¤ãƒƒãƒã‚’è¡Œã† */
     return;
 }
 
-/* ƒL[ƒ{[ƒhƒnƒ“ƒhƒ‰ */
+/* ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒãƒ³ãƒ‰ãƒ© */
 void inthandler21(int *esp) {
-    io_out8(PIC0_OCW2, 0x61);   /* IRQ-01ó•tŠ®—¹‚ğPIC‚É’Ê’m */
+    io_out8(PIC0_OCW2, 0x61);   /* IRQ-01å—ä»˜å®Œäº†ã‚’PICã«é€šçŸ¥ */
     int data = io_in8(PORT_KEYDAT);
     Message::send(TASK_KEYBOARD, Message::create(MSG_KEYBOARD_RAW_DATA, data));
     return;
 }
 
-/* PIC0‚©‚ç‚Ì•sŠ®‘SŠ„‚è‚İ‘Îô */
+/* PIC0ã‹ã‚‰ã®ä¸å®Œå…¨å‰²ã‚Šè¾¼ã¿å¯¾ç­– */
 void inthandler27(int *esp) {
-    io_out8(PIC0_OCW2, 0x67);   /* IRQ-07ó•tŠ®—¹‚ğPIC‚É’Ê’m */
+    io_out8(PIC0_OCW2, 0x67);   /* IRQ-07å—ä»˜å®Œäº†ã‚’PICã«é€šçŸ¥ */
     return;
 }
 
-/* ƒ}ƒEƒXƒnƒ“ƒhƒ‰ */
+/* ãƒã‚¦ã‚¹ãƒãƒ³ãƒ‰ãƒ© */
 void inthandler2c(int *esp) {
-    io_out8(PIC1_OCW2, 0x64);   /* IRQ-12ó•tŠ®—¹‚ğPIC1‚É’Ê’m */
-    io_out8(PIC0_OCW2, 0x62);   /* IRQ-02ó•tŠ®—¹‚ğPIC0‚É’Ê’m */
+    io_out8(PIC1_OCW2, 0x64);   /* IRQ-12å—ä»˜å®Œäº†ã‚’PIC1ã«é€šçŸ¥ */
+    io_out8(PIC0_OCW2, 0x62);   /* IRQ-02å—ä»˜å®Œäº†ã‚’PIC0ã«é€šçŸ¥ */
     int data = io_in8(PORT_KEYDAT);
     Message::send(TASK_MOUSE, Message::create(MSG_MOUSE_RAW_DATA, data));
     return;
 }
 
-/* FPUŠ„‚è‚İ */
+/* FPUå‰²ã‚Šè¾¼ã¿ */
 int *inthandler07(int *esp) {
     Task* current = Scheduler::current;
     io_cli();
@@ -47,26 +47,26 @@ int *inthandler07(int *esp) {
     return 0;
 }
 
-/* ƒXƒ^ƒbƒN—áŠO */
+/* ã‚¹ã‚¿ãƒƒã‚¯ä¾‹å¤– */
 int *inthandler0d(int *esp) {
     Console::putString("stack exception\n");
-    return &(Scheduler::current->tss.esp0); /* ˆÙíI—¹‚³‚¹‚é */
+    return &(Scheduler::current->tss.esp0); /* ç•°å¸¸çµ‚äº†ã•ã›ã‚‹ */
 }
 
-/* ˆê”Ê•ÛŒì—áŠO */
+/* ä¸€èˆ¬ä¿è­·ä¾‹å¤– */
 int *inthandler0c(int *esp) {
     Console::putString("general protection\n");
-    return &(Scheduler::current->tss.esp0); /* ˆÙíI—¹‚³‚¹‚é */
+    return &(Scheduler::current->tss.esp0); /* ç•°å¸¸çµ‚äº†ã•ã›ã‚‹ */
 }
 
-/* ƒVƒXƒeƒ€ƒR[ƒ‹ */
+/* ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ« */
 int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx, int eax) {
     Task* current = Scheduler::current;
     int ds_base   = current->ds_base;
 
     /*
-      •Û‘¶‚Ì‚½‚ß‚ÌPUSHAD‚ğ‹­ˆø‚É‘‚«Š·‚¦‚é
-      ƒVƒXƒeƒ€ƒR[ƒ‹‚Ì–ß‚è’l‚Í reg[7] ‚Éİ’è‚·‚é‚±‚Æ
+      ä¿å­˜ã®ãŸã‚ã®PUSHADã‚’å¼·å¼•ã«æ›¸ãæ›ãˆã‚‹
+      ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ã®æˆ»ã‚Šå€¤ã¯ reg[7] ã«è¨­å®šã™ã‚‹ã“ã¨
       reg[0] : EDI, reg[1] : ESI, reg[2] : EBP, reg[3] : ESP
       reg[4] : EBX, reg[5] : EDX, reg[6] : ECX, reg[7] : EAX
     */
@@ -113,7 +113,7 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
         int col = ebp;
         SheetCtl::fillRect(sheet, x0, y0, x1, y1, col);
     } else if (func_num == API_INITMALLOC) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_MALLOC) {
         void* addr = current->memory->allocate(ecx);
         reg[7] = ((int) addr) - ds_base;
@@ -156,13 +156,13 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
         #endif
         reg[7] = 0;
     } else if (func_num == API_ALLOCTIMER) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_INITTIMER) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_SETTIMER) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_FREETIMER) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_BEEP) {
         Beep::tone(eax);
     } else if (func_num == API_FOPEN) {
@@ -170,7 +170,7 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
         FileEntry* entry = File::load(s);
         reg[7] = (int) entry;
     } else if (func_num == API_FCLOSE) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_FSIZE) {
         FileEntry* entry = (FileEntry *) eax;
         if (entry != NULL) {
@@ -179,7 +179,7 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
             reg[7] = 0;
         }
     } else if (func_num == API_FSEEK) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_FREAD) {
         char* s = (char *) ebx + ds_base;
         int maxsize = ecx;
@@ -191,22 +191,22 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
             reg[7] = 0;
         }
     } else if (func_num == API_CMDLINE) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == API_GETLANG) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == TOMO_GETMOUSE) {
         int tx, ty;
-        /* ‰æ–Ê‚Ì¶ã‚©‚ç‚Ìâ‘ÎÀ•W */
+        /* ç”»é¢ã®å·¦ä¸Šã‹ã‚‰ã®çµ¶å¯¾åº§æ¨™ */
         if (ebx == 0) {
             tx = ty = 0;
         }
-        /* ‰º•~‚«‚Ì¶ã‚©‚ç‚Ì‘Š‘ÎÀ•W */
+        /* ä¸‹æ•·ãã®å·¦ä¸Šã‹ã‚‰ã®ç›¸å¯¾åº§æ¨™ */
         else {
             Sheet* sheet = (Sheet *) ebx;
             tx = sheet->vx0;
             ty = sheet->vy0;
         }
-        /* ƒ}ƒEƒXî•ñ‚Ìİ’è */
+        /* ãƒã‚¦ã‚¹æƒ…å ±ã®è¨­å®š */
         MOUSE_INFO* info = (MOUSE_INFO *) (ecx + ds_base);
         info->x = Mouse::x - tx;
         info->y = Mouse::y - ty;
@@ -215,9 +215,9 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
     } else if (func_num == TOMO_GETTICK) {
         reg[7] = Timer::count;
     } else if (func_num == TOMO_RDMSR) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == TOMO_SETLANG) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == TOMO_SYSINFO) {
         BOOT_PARAM *boot_param = (BOOT_PARAM *) ADR_BOOTINFO;
         SYS_INFO* info = (SYS_INFO *) (eax + ds_base);
@@ -239,11 +239,11 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
         info->minutes = RTC::minutes;
         info->second  = RTC::second;
     } else if (func_num == TOMO_WRMSR) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == BAYOS_THREAD_ID) {
         reg[7] = Scheduler::current->id;
     } else if (func_num == BAYOS_THREAD_JOIN) {
-        // ‰½‚à‚µ‚È‚¢
+        // ä½•ã‚‚ã—ãªã„
     } else if (func_num == BAYOS_THREAD_KILL) {
         Scheduler::killTask(eax);
     } else if (func_num == BAYOS_THREAD_YIELD) {
@@ -272,7 +272,7 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
             info->arg3 = message->arg3;
             info->arg4 = message->arg4;
             info->len  = message->len;
-            /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‹óŠÔ‚Ö‚Ìƒf[ƒ^ƒRƒs[ */
+            /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ç©ºé–“ã¸ã®ãƒ‡ãƒ¼ã‚¿ã‚³ãƒ”ãƒ¼ */
             if (info->len > 0 && info->data != NULL) {
                 current->memory->free((byte *) info->data + ds_base);
             }
@@ -292,5 +292,5 @@ int *hrb_api(int edi, int esi, int ebp, int esp, int ebx, int func_num, int ecx,
         info->length = SheetCtl::wstrinfo->length;
     }
 
-    return 0; /* 0ˆÈŠO‚ª•Ô‚é‚ÆƒAƒvƒŠ‚ª‹­§I—¹‚³‚ê‚é */
+    return 0; /* 0ä»¥å¤–ãŒè¿”ã‚‹ã¨ã‚¢ãƒ—ãƒªãŒå¼·åˆ¶çµ‚äº†ã•ã‚Œã‚‹ */
 }

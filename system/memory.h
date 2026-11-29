@@ -2,7 +2,7 @@
 #define _SYSTEM_MEMORY_H_INCLUDED_
 
 namespace system {
-    /* ƒƒ‚ƒŠƒ}ƒl[ƒWƒƒ[ */
+    /* ãƒ¡ãƒ¢ãƒªãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ */
     class Memory {
     private:
         dword start, end, used, firstFree;
@@ -25,17 +25,17 @@ namespace system {
 using namespace system;
 
 //
-// ‚±‚±‚©‚ç‰º‚Íƒƒ‚ƒŠ[‘€ì—p‚ÌŠÖ”
+// ã“ã“ã‹ã‚‰ä¸‹ã¯ãƒ¡ãƒ¢ãƒªãƒ¼æ“ä½œç”¨ã®é–¢æ•°
 //
 
-/* CŒ¾Œê‚ÌŠÖ”éŒ¾ */
+/* Cè¨€èªã®é–¢æ•°å®£è¨€ */
 extern "C" {
     void* memcpy(void* s1, const void* s2, size_t size);
 }
 
 //
-// ‚±‚±‚©‚ç‰º‚Í C++Œ¾Œê‚Ì new / delete ƒTƒ|[ƒg
-// ‚¨‚æ‚Ñ CŒ¾Œê‚Ì malloc / free ƒTƒ|[ƒg
+// ã“ã“ã‹ã‚‰ä¸‹ã¯ C++è¨€èªã® new / delete ã‚µãƒãƒ¼ãƒˆ
+// ãŠã‚ˆã³ Cè¨€èªã® malloc / free ã‚µãƒãƒ¼ãƒˆ
 //
 
 extern Memory g_km;
@@ -45,7 +45,7 @@ void* operator new[](size_t size);
 void  operator delete(void* address);
 void  operator delete[](void* address);
 
-/* CŒ¾Œê‚ÌŠÖ”éŒ¾ */
+/* Cè¨€èªã®é–¢æ•°å®£è¨€ */
 extern "C" {
     void* malloc(size_t size);
     void  free(void* address);

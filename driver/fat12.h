@@ -4,7 +4,7 @@
 #define ADR_DISKIMG 0x00100000
 
 namespace driver {
-    /* ファイル情報 */
+    /* 繝輔ぃ繧､繝ｫ諠�蝣ｱ */
     class FileInfo {
     public:
         byte  name[8], ext[3], type;
@@ -13,7 +13,7 @@ namespace driver {
         dword size;
     };
 
-    /* FAT12ファイルマネージャ */
+    /* FAT12繝輔ぃ繧､繝ｫ繝槭ロ繝ｼ繧ｸ繝｣ */
     class FAT12 {
     private:
         static List<FileEntry*>* files;

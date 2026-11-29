@@ -21,7 +21,7 @@ void* memcpy(void* s1, const void* s2, size_t size) {
     int count4 = size / 4;
     int count1 = size - count4 * 4;
 
-    /* 4ƒoƒCƒg“]‘—•”•ª */
+    /* 4ãƒã‚¤ãƒˆè»¢é€éƒ¨åˆ† */
     asm volatile("movl %0, %%edi \n"
                  "movl %1, %%esi \n"
                  "movl %2, %%ecx \n"
@@ -31,7 +31,7 @@ void* memcpy(void* s1, const void* s2, size_t size) {
                  : "m"(s1), "m"(s2), "m"(count4)
                  : "edi", "esi", "ecx");
 
-    /* 1ƒoƒCƒg“]‘—•”•ª */
+    /* 1ãƒã‚¤ãƒˆè»¢é€éƒ¨åˆ† */
     asm volatile("movl %0, %%ecx \n"
                  "rep movsb      \n"
                  :

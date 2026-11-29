@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** –¢ƒ`ƒFƒbƒNiƒpƒŒƒbƒgj */
+        /** æœªãƒã‚§ãƒƒã‚¯ï¼ˆãƒ‘ãƒ¬ãƒƒãƒˆï¼‰ */
         static unsigned int unchecked_palette[] = {
             0xff040204,
             0xff8c8e8c,
@@ -10,13 +10,13 @@ namespace baygui {
             0xff4c4e4c,
             0xffb4b2b4,
             0xfffcfefc,
-            0xffc0c0c0, /* ”wŒiF */
+            0xffc0c0c0, /* èƒŒæ™¯è‰² */
             0xffeceeec,
             0xff5c5e5c,
             0xffc4c2c4,
         };
 
-        /** –¢ƒ`ƒFƒbƒNiƒf[ƒ^j*/
+        /** æœªãƒã‚§ãƒƒã‚¯ï¼ˆãƒ‡ãƒ¼ã‚¿ï¼‰*/
         static unsigned char unchecked_data[] = {
             0x6,0x6,0x6,0x6,0x3,0x0,0x0,0x3,0x6,0x6,0x6,0x6,
             0x6,0x6,0x0,0x8,0x2,0x2,0x2,0x9,0x3,0x0,0x6,0x6,
@@ -32,13 +32,13 @@ namespace baygui {
             0x6,0x6,0x6,0x6,0x3,0x0,0x0,0x3,0x6,0x6,0x6,0x6,
         };
 
-        /** ƒ`ƒFƒbƒNiƒpƒŒƒbƒgj */
+        /** ãƒã‚§ãƒƒã‚¯ï¼ˆãƒ‘ãƒ¬ãƒƒãƒˆï¼‰ */
         static unsigned int checked_palette[] = {
             0xff040204,
             0xff8c8e8c,
             0xff4c4e4c,
             0xffe4e2e4,
-            0xffc0c0c0, /* ”wŒiF */
+            0xffc0c0c0, /* èƒŒæ™¯è‰² */
             0xffc4c2c4,
             0xff7c7e7c,
             0xff2c2a2c,
@@ -47,7 +47,7 @@ namespace baygui {
             0xff5c5e5c,
         };
 
-        /** ƒ`ƒFƒbƒNiƒf[ƒ^j*/
+        /** ãƒã‚§ãƒƒã‚¯ï¼ˆãƒ‡ãƒ¼ã‚¿ï¼‰*/
         static unsigned char checked_data[] = {
             0x4,0x4,0x4,0x4,0x7,0x0,0x0,0x7,0x4,0x4,0x4,0x4,
             0x4,0x4,0x7,0x0,0x2,0xa,0xa,0xa,0x2,0x0,0x4,0x4,
@@ -63,7 +63,7 @@ namespace baygui {
             0x4,0x4,0x4,0x4,0x2,0x0,0x0,0x2,0x4,0x4,0x4,0x4,
         };
 
-        /** ƒ‰ƒxƒ‹‚È‚µ‚Ìƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚ğ\’z‚µ‚Ü‚·B*/
+        /** ãƒ©ãƒ™ãƒ«ãªã—ã®ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Checkbox::Checkbox() {
             addClassName(baygui_awt_Checkbox);
             this->state = false;
@@ -71,7 +71,7 @@ namespace baygui {
             this->label = NULL;
         }
 
-        /** w’è‚³‚ê‚½ƒ‰ƒxƒ‹‚ª•t‚¢‚½ƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚ğ\’z‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸãƒ©ãƒ™ãƒ«ãŒä»˜ã„ãŸãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Checkbox::Checkbox(const char* label) {
             addClassName(baygui_awt_Checkbox);
             this->state = false;
@@ -79,31 +79,31 @@ namespace baygui {
             setLabel(label);
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Checkbox::~Checkbox() {
             delete this->label;
         }
 
-        /** ƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚Ìƒ‰ƒxƒ‹‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã®ãƒ©ãƒ™ãƒ«ã‚’è¿”ã—ã¾ã™ã€‚*/
         char* Checkbox::getLabel() {
             return this->label;
         }
 
-        /** ‚±‚Ìƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚ªuƒIƒ“v‚Ìó‘Ô‚Å‚ ‚é‚©AuƒIƒtv‚Ìó‘Ô‚Å‚ ‚é‚©‚ğ”»’è‚µ‚Ü‚·B*/
+        /** ã“ã®ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ãŒã€Œã‚ªãƒ³ã€ã®çŠ¶æ…‹ã§ã‚ã‚‹ã‹ã€ã€Œã‚ªãƒ•ã€ã®çŠ¶æ…‹ã§ã‚ã‚‹ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚*/
         bool Checkbox::getState() {
             return this->state;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void Checkbox::paint(Graphics* g) {
             int w = getWidth();
             int h = getHeight();
 
-            /* ˆê“x”wŒiF‚ÅƒNƒŠƒA */
+            /* ä¸€åº¦èƒŒæ™¯è‰²ã§ã‚¯ãƒªã‚¢ */
             g->setColor(getBackground());
             g->fillRect(0, 0, w, h);
 
-            /* •¶š—ñ‚ğ•`‰æ */
+            /* æ–‡å­—åˆ—ã‚’æç”» */
             int fh = 12;
             int y = (h - fh) / 2;
             if (isEnabled() == true) {
@@ -113,10 +113,10 @@ namespace baygui {
             }
             g->drawString(getLabel(), 14, y);
 
-            /* ƒ`ƒFƒbƒN‚ğ•`‰æ */
+            /* ãƒã‚§ãƒƒã‚¯ã‚’æç”» */
             for (int i = 0; i < 12; i++) {
                 for (int j = 0; j < 12; j++) {
-                    /* ƒ`ƒFƒbƒN‚Ìü‚è‚Í”wŒiF‚Å“h‚é */
+                    /* ãƒã‚§ãƒƒã‚¯ã®å‘¨ã‚Šã¯èƒŒæ™¯è‰²ã§å¡—ã‚‹ */
                     unsigned int c = 0;
                     if (this->state == true) {
                         c = checked_palette[checked_data[i * 12 + j] & 0xFF];
@@ -133,7 +133,7 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Checkbox::processMouseEvent(MouseEvent* e) {
             Component::processMouseEvent(e);
 
@@ -144,7 +144,7 @@ namespace baygui {
             }
         }
 
-        /** ƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚Ìƒ‰ƒxƒ‹‚ğAw’è‚³‚ê‚½•¶š—ñ‚Éİ’è‚µ‚Ü‚·B*/
+        /** ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã®ãƒ©ãƒ™ãƒ«ã‚’ã€æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Checkbox::setLabel(const char* label) {
             if (this->label != NULL) delete this->label;
             int I = strlen(label) + 1;
@@ -152,7 +152,7 @@ namespace baygui {
             memcpy(this->label, label, I);
         }
 
-        /** ‚±‚Ìƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚Ìó‘Ô‚ğAw’è‚³‚ê‚½ó‘Ô‚Éİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã®çŠ¶æ…‹ã‚’ã€æŒ‡å®šã•ã‚ŒãŸçŠ¶æ…‹ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Checkbox::setState(bool state) {
             if (this->state == true && state == false) {
                 this->state = false;

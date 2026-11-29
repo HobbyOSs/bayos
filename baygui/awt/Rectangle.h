@@ -6,22 +6,22 @@ using namespace baygui::lang;
 namespace baygui {
     namespace awt {
         /**
-         * Rectangle ‚ÍARectangle ƒIƒuƒWƒFƒNƒg‚ÌÀ•W‹óŠÔ‚Å‚Ì¶ã‚Ì“_ (xA y)A
-         * ‚¨‚æ‚Ñ‚»‚Ì•‚Æ‚‚³‚É‚æ‚Á‚ÄˆÍ‚Ü‚ê‚éÀ•W‹óŠÔ“à‚Ì—Ìˆæ‚ğw’è‚µ‚Ü‚·B
+         * Rectangle ã¯ã€Rectangle ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åº§æ¨™ç©ºé–“ã§ã®å·¦ä¸Šã®ç‚¹ (xã€ y)ã€
+         * ãŠã‚ˆã³ãã®å¹…ã¨é«˜ã•ã«ã‚ˆã£ã¦å›²ã¾ã‚Œã‚‹åº§æ¨™ç©ºé–“å†…ã®é ˜åŸŸã‚’æŒ‡å®šã—ã¾ã™ã€‚
         */
         class Rectangle : public Object {
         public:
-            /** Rectangle ‚Ì‚‚³‚Å‚·B*/
+            /** Rectangle ã®é«˜ã•ã§ã™ã€‚*/
             int height;
-            /** Rectangle ‚Ì•‚Å‚·B*/
+            /** Rectangle ã®å¹…ã§ã™ã€‚*/
             int width;
-            /** Rectangle ‚Ì x À•W‚Å‚·B*/
+            /** Rectangle ã® x åº§æ¨™ã§ã™ã€‚*/
             int x;
-            /** Rectangle ‚Ì y À•W‚Å‚·B*/
+            /** Rectangle ã® y åº§æ¨™ã§ã™ã€‚*/
             int y;
 
         public:
-            /** ¶ã‹÷‚ªÀ•W‹óŠÔ‚Ì (0, 0) ‚É‚ ‚èA•‚Æ‚‚³‚ª—¼•û‚Æ‚à 0 ‚ÌV‚µ‚¢ Rectangle ‚ğ\’z‚µ‚Ü‚·B*/
+            /** å·¦ä¸Šéš…ãŒåº§æ¨™ç©ºé–“ã® (0, 0) ã«ã‚ã‚Šã€å¹…ã¨é«˜ã•ãŒä¸¡æ–¹ã¨ã‚‚ 0 ã®æ–°ã—ã„ Rectangle ã‚’æ§‹ç¯‰ã—ã¾ã™ã€‚*/
             Rectangle();
         };
     }

@@ -3,7 +3,7 @@
 namespace baygui {
     namespace awt {
         namespace event {
-            /** �f�t�H���g�R���X�g���N�^�ł��B*/
+            /** デフォルトコンストラクタです。*/
             KeyEvent::KeyEvent() {
                 addClassName(baygui_awt_event_KeyEvent);
                 this->consumed = false;
@@ -14,7 +14,7 @@ namespace baygui {
                 this->modifiers = 0;
             }
 
-            /** �w�肳�ꂽ�\�[�X�I�u�W�F�N�g�ƌ^���g�p���āAKeyEvent �I�u�W�F�N�g���\�z���܂��B*/
+            /** 指定されたソースオブジェクトと型を使用して、KeyEvent オブジェクトを構築します。*/
             KeyEvent::KeyEvent(Object* source, int id, int modifiers, int keyCode, char keyChar) {
                 addClassName(baygui_awt_event_KeyEvent);
                 this->consumed = false;
@@ -25,17 +25,17 @@ namespace baygui {
                 this->modifiers = modifiers;
             }
 
-            /** ���̃C�x���g�̃L�[�Ɋ֘A����������Ԃ��܂��B*/
+            /** このイベントのキーに関連した文字を返します。*/
             char KeyEvent::getKeyChar() {
                 return this->keyChar;
             }
 
-            /** ���̃C�x���g�̃L�[�Ɋ֘A���������^�̃L�[�R�[�h��Ԃ��܂��B*/
+            /** このイベントのキーに関連した整数型のキーコードを返します。*/
             int KeyEvent::getKeyCode() {
                 return this->keyCode;
             }
 
-            /** ���̃C�x���g�̃L�[�Ɋ֘A���������^�̏C���q��Ԃ��܂��B*/
+            /** このイベントのキーに関連した整数型の修飾子を返します。*/
             int KeyEvent::getModifiers() {
                 return this->modifiers;
             }

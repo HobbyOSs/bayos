@@ -4,12 +4,12 @@
 namespace baygui {
     namespace awt {
         namespace event {
-            /** �R���|�[�l���g��̃}�E�X���[�V�����C�x���g���󂯎�邽�߂̃��X�i�[�C���^�t�F�[�X�ł��B�N���b�N����т��̑��̃C�x���g�ɂ́AMouseListener ���g�p���܂��B*/
+            /** コンポーネント上のマウスモーションイベントを受け取るためのリスナーインタフェースです。クリックおよびその他のイベントには、MouseListener を使用します。*/
             class MouseMotionListener {
             public:
-                /** �R���|�[�l���g��Ń}�E�X�̃{�^���������ꂽ���ƃh���b�O���ꂽ�Ƃ��ɌĂяo����܂��B*/
+                /** コンポーネント上でマウスのボタンが押されたあとドラッグされたときに呼び出されます。*/
                 virtual void mouseDragged(MouseEvent* e) {};
-                /** �R���|�[�l���g��Ń}�E�X���ړ������ (�{�^���͉�����Ȃ�) �ƌĂяo����܂��B*/
+                /** コンポーネント上でマウスが移動される (ボタンは押されない) と呼び出されます。*/
                 virtual void mouseMoved(MouseEvent* e) {};
             };
         }

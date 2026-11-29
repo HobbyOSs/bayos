@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğV‚µ‚­\’z‚µ‚Ü‚·B*/
+        /** ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æ–°ã—ãæ§‹ç¯‰ã—ã¾ã™ã€‚*/
         Component::Component() {
             addClassName(baygui_awt_Component);
             this->tx = 0;
@@ -20,7 +20,7 @@ namespace baygui {
             this->mouseMotionListeners = new ArrayList();
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Component::~Component() {
             delete this->rectangle;
             delete this->graphics;
@@ -30,47 +30,47 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒL[ƒCƒxƒ“ƒg‚ğó‚¯æ‚é‚½‚ß‚ÉA
-         * w’è‚³‚ê‚½ƒL[ƒŠƒXƒi[‚ğ’Ç‰Á‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ã‚­ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‹ãŸã‚ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸã‚­ãƒ¼ãƒªã‚¹ãƒŠãƒ¼ã‚’è¿½åŠ ã—ã¾ã™ã€‚
         */
         void Component::addKeyListener(KeyListener* l) {
             this->keyListeners->add((Object*) l);
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒ}ƒEƒXƒCƒxƒ“ƒg‚ğó‚¯æ‚é‚½‚ß‚ÉA
-         * w’è‚³‚ê‚½ƒ}ƒEƒXƒŠƒXƒi[‚ğ’Ç‰Á‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‹ãŸã‚ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸãƒã‚¦ã‚¹ãƒªã‚¹ãƒŠãƒ¼ã‚’è¿½åŠ ã—ã¾ã™ã€‚
         */
         void Component::addMouseListener(MouseListener* l) {
             this->mouseListeners->add((Object*) l);
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚ğó‚¯æ‚é‚½‚ß‚ÉA
-         * w’è‚³‚ê‚½ƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒŠƒXƒi[‚ğ’Ç‰Á‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‹ãŸã‚ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ãƒªã‚¹ãƒŠãƒ¼ã‚’è¿½åŠ ã—ã¾ã™ã€‚
         */
         void Component::addMouseMotionListener(MouseMotionListener* l) {
             this->mouseMotionListeners->add((Object*) l);
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ü‚½‚Í‚»‚ÌƒTƒuƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì 1 ‚Â‚ÉƒCƒxƒ“ƒg‚ğƒfƒBƒXƒpƒbƒ`‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã¾ãŸã¯ãã®ã‚µãƒ–ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã® 1 ã¤ã«ã‚¤ãƒ™ãƒ³ãƒˆã‚’ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒã—ã¾ã™ã€‚*/
         void Component::dispatchEvent(AWTEvent* e) {
             processEvent(e);
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒoƒbƒNƒOƒ‰ƒEƒ“ƒhƒJƒ‰[‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚«ãƒ©ãƒ¼ã‚’è¿”ã—ã¾ã™ã€‚*/
         unsigned int Component::getBackground() {
             return this->background;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì‹«ŠE‚ğ Rectangle ƒIƒuƒWƒFƒNƒg‚Æ‚µ‚Ä•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å¢ƒç•Œã‚’ Rectangle ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ã—ã¦è¿”ã—ã¾ã™ã€‚*/
         Rectangle* Component::getBounds() {
             return this->rectangle;
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ü‚½‚Í‚»‚Ì’¼Ú‚ÌƒTƒuƒRƒ“ƒ|[ƒlƒ“ƒg‚ªˆÊ’u (x, y) 
-         * ‚ğŠÜ‚ñ‚Å‚¢‚é‚©‚Ç‚¤‚©‚ğ”»’è‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã¾ãŸã¯ãã®ç›´æ¥ã®ã‚µãƒ–ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒä½ç½® (x, y) 
+         * ã‚’å«ã‚“ã§ã„ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚
         */
         Component* Component::getComponentAt(int x, int y) {
             return (getX() < x && x < getX() + getWidth() &&
@@ -78,21 +78,21 @@ namespace baygui {
                    ? this : NULL;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒtƒHƒAƒOƒ‰ƒEƒ“ƒhƒJƒ‰[‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚«ãƒ©ãƒ¼ã‚’è¿”ã—ã¾ã™ã€‚*/
         unsigned int Component::getForeground() {
             return this->foreground;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒOƒ‰ƒtƒBƒbƒNƒXƒRƒ“ƒeƒLƒXƒg‚ğì¬‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’ä½œæˆã—ã¾ã™ã€‚*/
         Graphics* Component::getGraphics() {
             if (this->graphics->frame == NULL) {
-                /* ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìâ‘ÎˆÊ’u‚ğŒvZ */
+                /* ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®çµ¶å¯¾ä½ç½®ã‚’è¨ˆç®— */
                 this->tx = getX();
                 this->ty = getY();
                 Component* c = this;
                 while (1) {
                     if (c->getParent() == NULL) {
-                        /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒtƒŒ[ƒ€‚ğİ’è‚µAâ‘ÎˆÊ’u‚ğİ’è */
+                        /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¨­å®šã—ã€çµ¶å¯¾ä½ç½®ã‚’è¨­å®š */
                         this->graphics->frame  = (Frame *) c;
                         this->graphics->buffer = ((Frame *) c)->buffer;
                         this->graphics->translate(this->tx, this->ty);
@@ -107,49 +107,49 @@ namespace baygui {
             return this->graphics;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒTƒCƒY‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ã‚µã‚¤ã‚ºã‚’è¿”ã—ã¾ã™ã€‚*/
         int Component::getHeight() {
             return this->rectangle->height;
         }
 
-        /** ‚±‚Ì Component ‚ªƒL[ƒ{[ƒhƒtƒH[ƒJƒX‚ğ‚Âê‡‚É true ‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã® Component ãŒã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’æŒã¤å ´åˆã« true ã‚’è¿”ã—ã¾ã™ã€‚*/
         bool Component::hasFocus() {
             return this->focused;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªg—p‰Â”\‚Å‚ ‚é‚©‚Ç‚¤‚©‚ğ”»’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒä½¿ç”¨å¯èƒ½ã§ã‚ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã—ã¾ã™ã€‚*/
         bool Component::isEnabled() {
             return this->enabled;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìe‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¦ªã‚’è¿”ã—ã¾ã™ã€‚*/
         Container* Component::getParent() {
             return this->parent;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒTƒCƒY‚ğ•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ã‚µã‚¤ã‚ºã‚’è¿”ã—ã¾ã™ã€‚*/
         int Component::getWidth() {
             return this->rectangle->width;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌˆÊ’u‚ğAƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶ã‹÷‚ğw’è‚·‚é“_‚Æ‚µ‚Ä•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ä½ç½®ã‚’ã€ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å·¦ä¸Šéš…ã‚’æŒ‡å®šã™ã‚‹ç‚¹ã¨ã—ã¦è¿”ã—ã¾ã™ã€‚*/
         int Component::getX() {
             return this->rectangle->x;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌˆÊ’u‚ğAƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì¶ã‹÷‚ğw’è‚·‚é“_‚Æ‚µ‚Ä•Ô‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ä½ç½®ã‚’ã€ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å·¦ä¸Šéš…ã‚’æŒ‡å®šã™ã‚‹ç‚¹ã¨ã—ã¦è¿”ã—ã¾ã™ã€‚*/
         int Component::getY() {
             return this->rectangle->y;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void Component::paint(Graphics* g) {
             if (getWidth() == 0 || getHeight() == 0) return;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒgƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Component::processEvent(AWTEvent* e) {
-            /* ”ñŠˆ«‚Ì‚Æ‚«‚ÍƒCƒxƒ“ƒg‚ğó‚¯•t‚¯‚È‚¢B*/
+            /* éæ´»æ€§ã®ã¨ãã¯ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘ä»˜ã‘ãªã„ã€‚*/
             if (isEnabled() == false) return;
 
             switch (e->getID()) {
@@ -161,7 +161,7 @@ namespace baygui {
                 int mouse_m = ((MouseEvent*) e)->getModifiers();
 
                 if (Component::getComponentAt(mouse_x + getX(), mouse_y + getY()) == this) {
-                    /* ƒ}ƒEƒX‚ª“ü‚Á‚½ */
+                    /* ãƒã‚¦ã‚¹ãŒå…¥ã£ãŸ */
                     if (this->mouseEntered == false) {
                         this->mouseEntered = true;
                         MouseEvent* me = new MouseEvent(
@@ -173,7 +173,7 @@ namespace baygui {
                         );
                         processMouseEvent(me);
                         delete(me);
-                    /* ƒ}ƒEƒX‚ª“®‚¢‚½ */
+                    /* ãƒã‚¦ã‚¹ãŒå‹•ã„ãŸ */
                     } else {
                         MouseEvent* me = new MouseEvent(
                             e->getSource(),
@@ -186,7 +186,7 @@ namespace baygui {
                         delete(me);
                     }
                 } else {
-                    /* ƒ}ƒEƒX‚ªo‚½ */
+                    /* ãƒã‚¦ã‚¹ãŒå‡ºãŸ */
                     if (this->mouseEntered == true) {
                         this->mouseEntered = false;
                         MouseEvent* me = new MouseEvent(
@@ -232,9 +232,9 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒL[ƒCƒxƒ“ƒg‚ğA
-         * “o˜^‚³‚ê‚Ä‚¢‚é‚·‚×‚Ä‚Ì KeyListener ƒIƒuƒWƒFƒNƒg‚É‘—‚é‚±‚Æ‚É‚æ‚èA
-         * ƒL[ƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ã‚­ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã‚’ã€
+         * ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ã™ã¹ã¦ã® KeyListener ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«é€ã‚‹ã“ã¨ã«ã‚ˆã‚Šã€
+         * ã‚­ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚
         */
         void Component::processKeyEvent(KeyEvent* e) {
             int I = this->keyListeners->size();
@@ -252,9 +252,9 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒCƒxƒ“ƒg‚ğA
-         * “o˜^‚³‚ê‚Ä‚¢‚é‚·‚×‚Ä‚Ì MouseListener ƒIƒuƒWƒFƒNƒg‚É‘—‚é‚±‚Æ‚É‚æ‚èA
-         * ƒ}ƒEƒXƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’ã€
+         * ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ã™ã¹ã¦ã® MouseListener ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«é€ã‚‹ã“ã¨ã«ã‚ˆã‚Šã€
+         * ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚
         */
         void Component::processMouseEvent(MouseEvent* e) {
             int I = this->mouseListeners->size();
@@ -275,16 +275,16 @@ namespace baygui {
                     break;
                 }
             }
-            /* ƒtƒH[ƒJƒX‚ª“–‚½‚Á‚½ */
+            /* ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ãŒå½“ãŸã£ãŸ */
             if (this->focused == false && e->getID() == MouseEvent::MOUSE_PRESSED) {
                 requestFocus();
             }
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚ğA
-         * “o˜^‚³‚ê‚Ä‚¢‚é‚·‚×‚Ä‚Ì MouseMotionListener ƒIƒuƒWƒFƒNƒg‚É‘—‚é‚±‚Æ‚É‚æ‚èA
-         * ƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‚’ã€
+         * ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ã™ã¹ã¦ã® MouseMotionListener ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«é€ã‚‹ã“ã¨ã«ã‚ˆã‚Šã€
+         * ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚
         */
         void Component::processMouseMotionEvent(MouseEvent* e) {
             int I = this->mouseMotionListeners->size();
@@ -302,35 +302,35 @@ namespace baygui {
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒL[ƒCƒxƒ“ƒg‚ğó‚¯æ‚ç‚È‚¢‚æ‚¤‚ÉA
-         * w’è‚³‚ê‚½ƒL[ƒŠƒXƒi[‚ğíœ‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ã‚­ãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‰ãªã„ã‚ˆã†ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸã‚­ãƒ¼ãƒªã‚¹ãƒŠãƒ¼ã‚’å‰Šé™¤ã—ã¾ã™ã€‚
         */
         void Component::removeKeyListener(KeyListener* l) {
             this->keyListeners->remove(this->keyListeners->indexOf((Object*) l));
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒ}ƒEƒXƒCƒxƒ“ƒg‚ğó‚¯æ‚ç‚È‚¢‚æ‚¤‚ÉA
-         * w’è‚³‚ê‚½ƒ}ƒEƒXƒŠƒXƒi[‚ğíœ‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‰ãªã„ã‚ˆã†ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸãƒã‚¦ã‚¹ãƒªã‚¹ãƒŠãƒ¼ã‚’å‰Šé™¤ã—ã¾ã™ã€‚
         */
         void Component::removeMouseListener(MouseListener* l) {
             this->mouseListeners->remove(this->mouseListeners->indexOf((Object*) l));
         }
 
         /**
-         * ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚©‚çƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚ğó‚¯æ‚ç‚È‚¢‚æ‚¤‚ÉA
-         * w’è‚³‚ê‚½ƒ}ƒEƒXƒ‚[ƒVƒ‡ƒ“ƒŠƒXƒi[‚ğíœ‚µ‚Ü‚·B
+         * ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‹ã‚‰ãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚‰ãªã„ã‚ˆã†ã«ã€
+         * æŒ‡å®šã•ã‚ŒãŸãƒã‚¦ã‚¹ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ãƒªã‚¹ãƒŠãƒ¼ã‚’å‰Šé™¤ã—ã¾ã™ã€‚
         */
         void Component::removeMouseListener(MouseMotionListener* l) {
             this->mouseListeners->remove(this->mouseListeners->indexOf((Object*) l));
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğÄ•`‰æ‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å†æç”»ã—ã¾ã™ã€‚*/
         void Component::repaint(int x, int y, int width, int height) {
             update(getGraphics(), x, y, width, height);
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ª“ü—ÍƒtƒH[ƒJƒX‚ğæ“¾‚·‚é‚±‚Æ‚ğ—v‹‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒå…¥åŠ›ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’å–å¾—ã™ã‚‹ã“ã¨ã‚’è¦æ±‚ã—ã¾ã™ã€‚*/
         void Component::requestFocus() {
             this->focused = true;
             if (this->graphics->frame->active != NULL) {
@@ -340,7 +340,7 @@ namespace baygui {
             repaint();
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğˆÚ“®‚µAƒTƒCƒY•ÏX‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ç§»å‹•ã—ã€ã‚µã‚¤ã‚ºå¤‰æ›´ã—ã¾ã™ã€‚*/
         void Component::setBounds(int x, int y, int width, int height) {
             this->rectangle->x = x;
             this->rectangle->y = y;
@@ -348,28 +348,28 @@ namespace baygui {
             this->rectangle->height = height;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒoƒbƒNƒOƒ‰ƒEƒ“ƒhƒJƒ‰[‚ğİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒãƒƒã‚¯ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚«ãƒ©ãƒ¼ã‚’è¨­å®šã—ã¾ã™ã€‚*/
         void Component::setBackground(unsigned int c) {
             this->background = c;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌeƒRƒ“ƒ|[ƒlƒ“ƒg‚ğw’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¦ªã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æŒ‡å®šã—ã¾ã™ã€‚*/
         void Component::setParent(Container* parent) {
             this->parent = parent;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌƒtƒHƒAƒOƒ‰ƒEƒ“ƒhƒJƒ‰[‚ğİ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ã‚«ãƒ©ãƒ¼ã‚’è¨­å®šã—ã¾ã™ã€‚*/
         void Component::setForeground(unsigned int c) {
             this->foreground = c;
         }
 
-        /** Ÿ‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÉƒtƒH[ƒJƒX‚ğˆÚ“®‚µ‚Ü‚·B*/
+        /** æ¬¡ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’ç§»å‹•ã—ã¾ã™ã€‚*/
         void Component::transferFocus() {
             this->focused = false;
             repaint();
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğXV‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’æ›´æ–°ã—ã¾ã™ã€‚*/
         void Component::update(Graphics* g, int x, int y, int w, int h) {
             paint(g);
 #ifdef HARIBOTE

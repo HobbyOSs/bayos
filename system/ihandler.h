@@ -4,7 +4,7 @@
 #define ADR_BOOTINFO 0x00000ff0
 #define ADR_DISKIMG  0x00100000
 
-/* ‚Í‚è‚Ú‚ÄOSƒVƒXƒeƒ€ƒR[ƒ‹”Ô† */
+/* ã¯ã‚Šã¼ã¦OSã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ç•ªå· */
 
 #define API_PUTCHAR    0x01
 #define API_PUTSTR0    0x02
@@ -34,7 +34,7 @@
 #define API_CMDLINE    0x1A
 #define API_GETLANG    0x1B
 
-/* ‚Í‚è‚Ú‚Ä—F‚Ì‰ï‹¤’ÊƒVƒXƒeƒ€ƒR[ƒ‹”Ô† */
+/* ã¯ã‚Šã¼ã¦å‹ã®ä¼šå…±é€šã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ç•ªå· */
 
 #define TOMO_GETMOUSE  0x1000
 #define TOMO_GETTICK   0x1001
@@ -44,7 +44,7 @@
 #define TOMO_SYSTIME   0x1005
 #define TOMO_WRMSR     0x1006
 
-/* BayOSƒVƒXƒeƒ€ƒR[ƒ‹”Ô† */
+/* BayOSã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ç•ªå· */
 
 #define BAYOS_THREAD_ID     0x3000
 #define BAYOS_THREAD_JOIN   0x3001
@@ -54,20 +54,20 @@
 #define BAYOS_MESG_RECEIVE  0x3005
 #define BAYOS_GET_WSTR_INFO 0x3006
 
-/* CŒ¾Œê‚ÌŠÖ”éŒ¾ */
+/* Cè¨€èªã®é–¢æ•°å®£è¨€ */
 extern "C" {
-    /* ƒu[ƒg‚Ìƒpƒ‰ƒ[ƒ^ (0x0ff0-0x0fff) */
+    /* ãƒ–ãƒ¼ãƒˆæ™‚ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ (0x0ff0-0x0fff) */
     typedef struct BOOT_PARAM {
-        byte cyls;     /* ƒu[ƒgƒZƒNƒ^‚Í‚Ç‚±‚Ü‚ÅƒfƒBƒXƒN‚ğ“Ç‚ñ‚¾‚Ì‚© */
-        byte leds;     /* ƒu[ƒg‚ÌƒL[ƒ{[ƒh‚ÌLED‚Ìó‘Ô */
-        byte bpps;     /* ƒrƒfƒIƒ‚[ƒh  ‰½ƒrƒbƒgƒJƒ‰[‚© */
-        byte reserve;  /* —\–ñ */
-        word screen_x; /* ‰æ–Ê‰ğ‘œ“x */
-        word screen_y; /* ‰æ–Ê‰ğ‘œ“x */
-        byte *vram;    /* VRAM‚ÌƒAƒhƒŒƒX */
+        byte cyls;     /* ãƒ–ãƒ¼ãƒˆã‚»ã‚¯ã‚¿ã¯ã©ã“ã¾ã§ãƒ‡ã‚£ã‚¹ã‚¯ã‚’èª­ã‚“ã ã®ã‹ */
+        byte leds;     /* ãƒ–ãƒ¼ãƒˆæ™‚ã®ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®LEDã®çŠ¶æ…‹ */
+        byte bpps;     /* ãƒ“ãƒ‡ã‚ªãƒ¢ãƒ¼ãƒ‰  ä½•ãƒ“ãƒƒãƒˆã‚«ãƒ©ãƒ¼ã‹ */
+        byte reserve;  /* äºˆç´„ */
+        word screen_x; /* ç”»é¢è§£åƒåº¦ */
+        word screen_y; /* ç”»é¢è§£åƒåº¦ */
+        byte *vram;    /* VRAMã®ã‚¢ãƒ‰ãƒ¬ã‚¹ */
     };
 
-    /* I/OŒn */
+    /* I/Oç³» */
     void io_hlt(void);
     void io_cli(void);
     void io_sti(void);
@@ -89,12 +89,12 @@ extern "C" {
     void fnsave(int *addr);
     void frstor(int *addr);
 
-    /* ƒ†[ƒeƒBƒŠƒeƒBŒn */
+    /* ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£ç³» */
     unsigned int get_physical_size(unsigned int start, unsigned int end);
     void farjmp(int eip, int cs);
     void farcall(int eip, int cs);
 
-    /* Š„‚è‚İŒn */
+    /* å‰²ã‚Šè¾¼ã¿ç³» */
     void asm_inthandler07(void);
     void asm_inthandler0c(void);
     void asm_inthandler0d(void);
@@ -103,11 +103,11 @@ extern "C" {
     void asm_inthandler27(void);
     void asm_inthandler2c(void);
 
-    /* ƒVƒXƒeƒ€ƒR[ƒ‹Œn */
+    /* ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ç³» */
     void asm_hrb_api(void);
     void asm_end_app(void);
 
-    /* Š„‚è‚İŒn */
+    /* å‰²ã‚Šè¾¼ã¿ç³» */
     int* inthandler07(int *esp);
     int* inthandler0d(int *esp);
     int* inthandler0c(int *esp);
@@ -117,7 +117,7 @@ extern "C" {
     void inthandler2c(int *esp);
     void start_app(int eip, int cs, int esp, int ds, int *tss_esp0);
 
-    /* ƒVƒXƒeƒ€ƒR[ƒ‹Œn */
+    /* ã‚·ã‚¹ãƒ†ãƒ ã‚³ãƒ¼ãƒ«ç³» */
     int* hrb_api(int edi, int esi, int ebp, int esp, int ebx, int edx, int ecx, int eax);
 }
 

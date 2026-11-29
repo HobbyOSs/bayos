@@ -28,22 +28,22 @@ char*  Mouse::cursor[] =
     "......11..."
 };
 
-/* ƒ}ƒEƒX‚Ì‰Šú‰» */
+/* ãƒã‚¦ã‚¹ã®åˆæœŸåŒ– */
 void Mouse::init() {
     Keyboard::wait();
     io_out8(PORT_KEYCMD, KEYCMD_SENDTO_MOUSE);
     Keyboard::wait();
     io_out8(PORT_KEYDAT, MOUSECMD_ENABLE);
 
-    /* •Ï”‚Ì‰Šú‰» */
+    /* å¤‰æ•°ã®åˆæœŸåŒ– */
     Mouse::x = SheetCtl::xsize / 2;
     Mouse::y = SheetCtl::ysize / 2;
     Mouse::button = 0;
     Mouse::phase  = 0;
 
-    /* ƒ}ƒEƒX—p‚Ì‰º•~‚«‚Ì‰Šú‰» */
+    /* ãƒã‚¦ã‚¹ç”¨ã®ä¸‹æ•·ãã®åˆæœŸåŒ– */
     Mouse::sheet = SheetCtl::allocate();
-    SheetCtl::setbuf(Mouse::sheet, (word *) malloc (MOUSE_W * MOUSE_H * sizeof(short)), MOUSE_W, MOUSE_H, 1/* “§‰ß */);
+    SheetCtl::setbuf(Mouse::sheet, (word *) malloc (MOUSE_W * MOUSE_H * sizeof(short)), MOUSE_W, MOUSE_H, 1/* é€é */);
     for (int i = 0; i < MOUSE_W; i++) {
         for (int j = 0; j < MOUSE_H; j++) {
             if (Mouse::cursor[j][i] == '1') {
@@ -51,7 +51,7 @@ void Mouse::init() {
             } else if (Mouse::cursor[j][i] == '2') {
                 Mouse::sheet->buffer[j * MOUSE_W + i] = BLACK;
             } else {
-                Mouse::sheet->buffer[j * MOUSE_W + i] = 1;/* “§‰ß */
+                Mouse::sheet->buffer[j * MOUSE_W + i] = 1;/* é€é */
             }
         }
     }
@@ -62,9 +62,9 @@ void Mouse::init() {
     return;
 }
 
-/* ¶ƒf[ƒ^‚ÌƒfƒR[ƒh */
+/* ç”Ÿãƒ‡ãƒ¼ã‚¿ã®ãƒ‡ã‚³ãƒ¼ãƒ‰ */
 int Mouse::decode(byte data) {
-    /* ƒ}ƒEƒX‚Ì0xfa‚ğ‘Ò‚Á‚Ä‚¢‚é’iŠK */
+    /* ãƒã‚¦ã‚¹ã®0xfaã‚’å¾…ã£ã¦ã„ã‚‹æ®µéš */
     if (Mouse::phase == 0) {
         if (data == 0xfa) {
             Mouse::phase = 1;
@@ -72,24 +72,24 @@ int Mouse::decode(byte data) {
         return 0;
     }
 
-    /* ƒ}ƒEƒX‚Ì1ƒoƒCƒg–Ú‚ğ‘Ò‚Á‚Ä‚¢‚é’iŠK */
+    /* ãƒã‚¦ã‚¹ã®1ãƒã‚¤ãƒˆç›®ã‚’å¾…ã£ã¦ã„ã‚‹æ®µéš */
     if (Mouse::phase == 1) {
         if ((data & 0xc8) == 0x08) {
-            /* ³‚µ‚¢1ƒoƒCƒg–Ú‚¾‚Á‚½ */
+            /* æ­£ã—ã„1ãƒã‚¤ãƒˆç›®ã ã£ãŸ */
             Mouse::buff[0] = data;
             Mouse::phase   = 2;
         }
         return 0;
     }
 
-    /* ƒ}ƒEƒX‚Ì2ƒoƒCƒg–Ú‚ğ‘Ò‚Á‚Ä‚¢‚é’iŠK */
+    /* ãƒã‚¦ã‚¹ã®2ãƒã‚¤ãƒˆç›®ã‚’å¾…ã£ã¦ã„ã‚‹æ®µéš */
     if (Mouse::phase == 2) {
         Mouse::buff[1] = data;
         Mouse::phase   = 3;
         return 0;
     }
 
-    /* ƒ}ƒEƒX‚Ì3ƒoƒCƒg–Ú‚ğ‘Ò‚Á‚Ä‚¢‚é’iŠK */
+    /* ãƒã‚¦ã‚¹ã®3ãƒã‚¤ãƒˆç›®ã‚’å¾…ã£ã¦ã„ã‚‹æ®µéš */
     if (Mouse::phase == 3) {
         Mouse::buff[2] = data;
         Mouse::phase   = 1;
@@ -105,29 +105,29 @@ int Mouse::decode(byte data) {
             dy |= 0xffffff00;
         }
 
-        dy = - dy; /* ƒ}ƒEƒX‚Å‚Íy•ûŒü‚Ì•„†‚ª‰æ–Ê‚Æ”½‘Î */
+        dy = - dy; /* ãƒã‚¦ã‚¹ã§ã¯yæ–¹å‘ã®ç¬¦å·ãŒç”»é¢ã¨åå¯¾ */
 
         if (dx == 0 && dy == 0) {
             if (Mouse::button == 0) {
-                Mouse::state = MSG_MOUSE_RELEASED;  /* ƒ}ƒEƒX‚Ìƒ{ƒ^ƒ“‚ğ—£‚µ‚½ */
+                Mouse::state = MSG_MOUSE_RELEASED;  /* ãƒã‚¦ã‚¹ã®ãƒœã‚¿ãƒ³ã‚’é›¢ã—ãŸ */
             } else {
-                Mouse::state = MSG_MOUSE_PRESSED;   /* ƒ}ƒEƒX‚Ìƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½ */
+                Mouse::state = MSG_MOUSE_PRESSED;   /* ãƒã‚¦ã‚¹ã®ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸ */
             }
         } else {
             if (Mouse::button == 0) {
-                Mouse::state = MSG_MOUSE_MOVED;     /* ƒ}ƒEƒX‚ÌˆÚ“® */
+                Mouse::state = MSG_MOUSE_MOVED;     /* ãƒã‚¦ã‚¹ã®ç§»å‹• */
             } else {
-                Mouse::state = MSG_MOUSE_DRAGGED;   /* ƒ}ƒEƒX‚Ìƒhƒ‰ƒbƒO */
+                Mouse::state = MSG_MOUSE_DRAGGED;   /* ãƒã‚¦ã‚¹ã®ãƒ‰ãƒ©ãƒƒã‚° */
             }
         }
 
         Mouse::x += dx;
         Mouse::y += dy;
 
-        Mouse::x = x & ~1; /* 2ƒhƒbƒg‚¸‚Â‚µ‚©“®‚©‚¹‚È‚¢ */
-        Mouse::y = y & ~1; /* 2ƒhƒbƒg‚¸‚Â‚µ‚©“®‚©‚¹‚È‚¢ */
+        Mouse::x = x & ~1; /* 2ãƒ‰ãƒƒãƒˆãšã¤ã—ã‹å‹•ã‹ã›ãªã„ */
+        Mouse::y = y & ~1; /* 2ãƒ‰ãƒƒãƒˆãšã¤ã—ã‹å‹•ã‹ã›ãªã„ */
 
-        /* ‰æ–Ê‚Ì’[‚És‚Á‚Ä‚µ‚Ü‚Á‚½ê‡‚Ìˆ— */
+        /* ç”»é¢ã®ç«¯ã«è¡Œã£ã¦ã—ã¾ã£ãŸå ´åˆã®å‡¦ç† */
         if (Mouse::x < 0) Mouse::x = 0;
         if (Mouse::y < 0) Mouse::y = 0;
         if (Mouse::x >= SheetCtl::xsize) Mouse::x = SheetCtl::xsize;
@@ -136,10 +136,10 @@ int Mouse::decode(byte data) {
         return 1;
     }
 
-    return -1; /* ‚±‚±‚É—ˆ‚é‚±‚Æ‚Í‚È‚¢‚Í‚¸ */
+    return -1; /* ã“ã“ã«æ¥ã‚‹ã“ã¨ã¯ãªã„ã¯ãš */
 }
 
-/* •`‰æ */
+/* æç”» */
 void Mouse::draw() {
     SheetCtl::slide(Mouse::sheet, Mouse::x, Mouse::y);
 }

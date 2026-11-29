@@ -2,7 +2,7 @@
 #define _DRIVER_BEEP_H_INCLUDED_
 
 namespace driver {
-    /* ビープドライバー */
+    /* 繝薙�ｼ繝励ラ繝ｩ繧､繝舌�ｼ */
     class Beep {
     public:
         static void tone(int freq);

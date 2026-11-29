@@ -9,172 +9,172 @@ namespace baygui {
     namespace awt {
         class Container;
 
-        /** �u�R���|�[�l���g�v�́A��ʂɕ\���ł��A���[�U�ƑΘb�ł���O���t�B�J���ȕ\�������I�u�W�F�N�g�ł��B*/
+        /** 「コンポーネント」は、画面に表示でき、ユーザと対話できるグラフィカルな表現を持つオブジェクトです。*/
         class Component : public Object {
         protected:
-            /** �g�b�v���x���E�B���h�E�̍��[����̈ʒu�ł��B*/
+            /** トップレベルウィンドウの左端からの位置です。*/
             int tx;
-            /** �g�b�v���x���E�B���h�E�̍��[����̈ʒu�ł��B*/
+            /** トップレベルウィンドウの左端からの位置です。*/
             int ty;
-            /** ���̃R���|�[�l���g�̔w�i�F�ł��B*/
+            /** このコンポーネントの背景色です。*/
             unsigned int background;
-            /** ���̃R���|�[�l���g�̑O�i�F�ł��B*/
+            /** このコンポーネントの前景色です。*/
             unsigned int foreground;
-            /** ���̃R���|�[�l���g�Ƀt�H�[�J�X�����邩�ǂ���������킵�܂��B*/
+            /** このコンポーネントにフォーカスかあるかどうかをあらわします。*/
             bool focused;
-            /** ���̃R���|�[�l���g���g�p�\���ǂ���������킵�܂��B*/
+            /** このコンポーネントが使用可能かどうかをあらわします。*/
             bool enabled;
-            /** ���̃R���|�[�l���g�Ƀ}�E�X�����������ǂ���������킵�܂��B*/
+            /** このコンポーネントにマウスが入ったかどうかをあらわします。*/
             bool mouseEntered;
-            /** ���̃R���|�[�l���g�� Rectangle �ł��B*/
+            /** このコンポーネントの Rectangle です。*/
             Rectangle* rectangle;
-            /** ���̃R���|�[�l���g�̃O���t�B�b�N�R���e�L�X�g�ł��B*/
+            /** このコンポーネントのグラフィックコンテキストです。*/
             Graphics* graphics;
-            /** ���̃R���|�[�l���g�̐e�R���|�[�l���g�ł��B*/
+            /** このコンポーネントの親コンポーネントです。*/
             Container* parent;
-            /** �L�[�C�x���g�p���X�i�[���X�g�ł��B*/
+            /** キーイベント用リスナーリストです。*/
             ArrayList* keyListeners;
-            /** �}�E�X�C�x���g�p���X�i�[���X�g�ł��B*/
+            /** マウスイベント用リスナーリストです。*/
             ArrayList* mouseListeners;
-            /** �}�E�X���[�V�����C�x���g�p���X�i�[���X�g�ł��B*/
+            /** マウスモーションイベント用リスナーリストです。*/
             ArrayList* mouseMotionListeners;
 
         public:
-            /** �R���|�[�l���g��V�����\�z���܂��B*/
+            /** コンポーネントを新しく構築します。*/
             Component();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Component();
 
             /**
-             * ���̃R���|�[�l���g����L�[�C�x���g���󂯎�邽�߂ɁA
-             * �w�肳�ꂽ�L�[���X�i�[��ǉ����܂��B
+             * このコンポーネントからキーイベントを受け取るために、
+             * 指定されたキーリスナーを追加します。
             */
             void addKeyListener(KeyListener* l);
 
             /**
-             * ���̃R���|�[�l���g����}�E�X�C�x���g���󂯎�邽�߂ɁA
-             * �w�肳�ꂽ�}�E�X���X�i�[��ǉ����܂��B
+             * このコンポーネントからマウスイベントを受け取るために、
+             * 指定されたマウスリスナーを追加します。
             */
             void addMouseListener(MouseListener* l);
 
             /**
-             * ���̃R���|�[�l���g����}�E�X���[�V�����C�x���g���󂯎�邽�߂ɁA
-             * �w�肳�ꂽ�}�E�X���[�V�������X�i�[��ǉ����܂��B
+             * このコンポーネントからマウスモーションイベントを受け取るために、
+             * 指定されたマウスモーションリスナーを追加します。
             */
             void addMouseMotionListener(MouseMotionListener* l);
 
-            /** ���̃R���|�[�l���g�܂��͂��̃T�u�R���|�[�l���g�� 1 �ɃC�x���g���f�B�X�p�b�`���܂��B*/
+            /** このコンポーネントまたはそのサブコンポーネントの 1 つにイベントをディスパッチします。*/
             virtual void dispatchEvent(AWTEvent* e);
 
-            /** ���̃R���|�[�l���g�̃o�b�N�O���E���h�J���[��Ԃ��܂��B*/
+            /** このコンポーネントのバックグラウンドカラーを返します。*/
             unsigned int getBackground();
 
-            /** ���̃R���|�[�l���g�̋��E�� Rectangle �I�u�W�F�N�g�Ƃ��ĕԂ��܂��B*/
+            /** このコンポーネントの境界を Rectangle オブジェクトとして返します。*/
             Rectangle* getBounds();
 
             /**
-             * ���̃R���|�[�l���g�܂��͂��̒��ڂ̃T�u�R���|�[�l���g���ʒu (x, y) 
-             * ���܂�ł��邩�ǂ����𔻒肵�܂��B
+             * このコンポーネントまたはその直接のサブコンポーネントが位置 (x, y) 
+             * を含んでいるかどうかを判定します。
             */
             virtual Component* getComponentAt(int x, int y);
 
-            /** ���̃R���|�[�l���g�̃t�H�A�O���E���h�J���[��Ԃ��܂��B*/
+            /** このコンポーネントのフォアグラウンドカラーを返します。*/
             unsigned int getForeground();
 
-            /** ���̃R���|�[�l���g�̃O���t�B�b�N�X�R���e�L�X�g���쐬���܂��B*/
+            /** このコンポーネントのグラフィックスコンテキストを作成します。*/
             virtual Graphics* getGraphics();
 
-            /** ���̃R���|�[�l���g�̃T�C�Y��Ԃ��܂��B*/
+            /** このコンポーネントのサイズを返します。*/
             int getHeight();
 
-            /** ���� Component ���L�[�{�[�h�t�H�[�J�X�����ꍇ�� true ��Ԃ��܂��B*/
+            /** この Component がキーボードフォーカスを持つ場合に true を返します。*/
             bool hasFocus();
 
-            /** ���̃R���|�[�l���g���g�p�\�ł��邩�ǂ����𔻒肵�܂��B*/
+            /** このコンポーネントが使用可能であるかどうかを判定します。*/
             bool isEnabled();
 
-            /** ���̃R���|�[�l���g�̐e��Ԃ��܂��B*/
+            /** このコンポーネントの親を返します。*/
             Container* getParent();
 
-            /** ���̃R���|�[�l���g�̃T�C�Y��Ԃ��܂��B*/
+            /** このコンポーネントのサイズを返します。*/
             int getWidth();
 
-            /** ���̃R���|�[�l���g�̈ʒu���A�R���|�[�l���g�̍�������w�肷��_�Ƃ��ĕԂ��܂��B*/
+            /** このコンポーネントの位置を、コンポーネントの左上隅を指定する点として返します。*/
             int getX();
 
-            /** ���̃R���|�[�l���g�̈ʒu���A�R���|�[�l���g�̍�������w�肷��_�Ƃ��ĕԂ��܂��B*/
+            /** このコンポーネントの位置を、コンポーネントの左上隅を指定する点として返します。*/
             int getY();
 
-            /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+            /** このコンポーネントをペイントします。*/
             virtual void paint(Graphics* g);
 
         protected:
-            /** ���̃R���|�[�l���g�Ŕ�������R���|�[�l���g�C�x���g���������܂��B*/
+            /** このコンポーネントで発生するコンポーネントイベントを処理します。*/
             virtual void processEvent(AWTEvent* e);
 
             /**
-             * ���̃R���|�[�l���g�Ŕ�������L�[�C�x���g���A
-             * �o�^����Ă��邷�ׂĂ� KeyListener �I�u�W�F�N�g�ɑ��邱�Ƃɂ��A
-             * �L�[�C�x���g���������܂��B
+             * このコンポーネントで発生するキーイベントを、
+             * 登録されているすべての KeyListener オブジェクトに送ることにより、
+             * キーイベントを処理します。
             */
             virtual void processKeyEvent(KeyEvent* e);
 
             /**
-             * ���̃R���|�[�l���g�Ŕ�������}�E�X�C�x���g���A
-             * �o�^����Ă��邷�ׂĂ� MouseListener �I�u�W�F�N�g�ɑ��邱�Ƃɂ��A
-             * �}�E�X�C�x���g���������܂��B
+             * このコンポーネントで発生するマウスイベントを、
+             * 登録されているすべての MouseListener オブジェクトに送ることにより、
+             * マウスイベントを処理します。
             */
             virtual void processMouseEvent(MouseEvent* e);
 
             /**
-             * ���̃R���|�[�l���g�Ŕ�������}�E�X���[�V�����C�x���g���A
-             * �o�^����Ă��邷�ׂĂ� MouseMotionListener �I�u�W�F�N�g�ɑ��邱�Ƃɂ��A
-             * �}�E�X���[�V�����C�x���g���������܂��B
+             * このコンポーネントで発生するマウスモーションイベントを、
+             * 登録されているすべての MouseMotionListener オブジェクトに送ることにより、
+             * マウスモーションイベントを処理します。
             */
             virtual void processMouseMotionEvent(MouseEvent* e);
 
         public:
             /**
-             * ���̃R���|�[�l���g����L�[�C�x���g���󂯎��Ȃ��悤�ɁA
-             * �w�肳�ꂽ�L�[���X�i�[���폜���܂��B
+             * このコンポーネントからキーイベントを受け取らないように、
+             * 指定されたキーリスナーを削除します。
             */
             void removeKeyListener(KeyListener* l);
 
             /**
-             * ���̃R���|�[�l���g����}�E�X�C�x���g���󂯎��Ȃ��悤�ɁA
-             * �w�肳�ꂽ�}�E�X���X�i�[���폜���܂��B
+             * このコンポーネントからマウスイベントを受け取らないように、
+             * 指定されたマウスリスナーを削除します。
             */
             void removeMouseListener(MouseListener* l);
 
             /**
-             * ���̃R���|�[�l���g����}�E�X���[�V�����C�x���g���󂯎��Ȃ��悤�ɁA
-             * �w�肳�ꂽ�}�E�X���[�V�������X�i�[���폜���܂��B
+             * このコンポーネントからマウスモーションイベントを受け取らないように、
+             * 指定されたマウスモーションリスナーを削除します。
             */
             void removeMouseListener(MouseMotionListener* l);
 
-            /** ���̃R���|�[�l���g���ĕ`�悵�܂��B*/
+            /** このコンポーネントを再描画します。*/
             virtual void repaint(int x = 0, int y = 0, int w = 0, int h = 0);
 
-            /** ���̃R���|�[�l���g�����̓t�H�[�J�X���擾���邱�Ƃ�v�����܂��B*/
+            /** このコンポーネントが入力フォーカスを取得することを要求します。*/
             virtual void requestFocus();
 
-            /** ���̃R���|�[�l���g�̃o�b�N�O���E���h�J���[��ݒ肵�܂��B*/
+            /** このコンポーネントのバックグラウンドカラーを設定します。*/
             void setBackground(unsigned int c);
 
-            /** ���̃R���|�[�l���g���ړ����A�T�C�Y�ύX���܂��B*/
+            /** このコンポーネントを移動し、サイズ変更します。*/
             virtual void setBounds(int x, int y, int width, int height);
 
-            /** ���̃R���|�[�l���g�̃t�H�A�O���E���h�J���[��ݒ肵�܂��B*/
+            /** このコンポーネントのフォアグラウンドカラーを設定します。*/
             void setForeground(unsigned int c);
 
-            /** ���̃R���|�[�l���g�̐e�R���|�[�l���g���w�肵�܂��B*/
+            /** このコンポーネントの親コンポーネントを指定します。*/
             virtual void setParent(Container* parent);
 
-            /** ���̃R���|�[�l���g�Ƀt�H�[�J�X���ړ����܂��B*/
+            /** 次のコンポーネントにフォーカスを移動します。*/
             virtual void transferFocus();
 
-            /** ���̃R���|�[�l���g���X�V���܂��B*/
+            /** このコンポーネントを更新します。*/
             virtual void update(Graphics* g, int x = 0, int y = 0, int w = 0, int h = 0);
         };
     }

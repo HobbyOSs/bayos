@@ -4,15 +4,15 @@
 namespace baygui {
     namespace awt {
         /**
-         * FontMetrics �N���X�́A����̉�ʂł̓���̃t�H���g�Ɋւ���`������J�v�Z��������
-         * �t�H���g���g���b�N�I�u�W�F�N�g���`���܂��B
+         * FontMetrics クラスは、特定の画面での特定のフォントに関する描画情報をカプセル化する
+         * フォントメトリックオブジェクトを定義します。
         */
         class FontMetrice : public Object {
         public:
-            /** ���̃t�H���g�̃e�L�X�g 1 �s�̕W���̍������擾���܂��B*/
+            /** このフォントのテキスト 1 行の標準の高さを取得します。*/
             static int getHeight();
 
-            /** �w�肳�ꂽ��������A���� Font �ŕ\�����邽�߂̗L�����̍��v��Ԃ��܂��B*/
+            /** 指定された文字列を、この Font で表示するための有効幅の合計を返します。*/
             static int stringWidth(const char* str);
         };
     }

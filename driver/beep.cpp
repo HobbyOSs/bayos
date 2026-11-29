@@ -1,6 +1,6 @@
 #include "../bayos.h"
 
-/* w’è‚µ‚½ü”g”‚Ì‰¹‚ğ–Â‚ç‚· */
+/* æŒ‡å®šã—ãŸå‘¨æ³¢æ•°ã®éŸ³ã‚’é³´ã‚‰ã™ */
 void Beep::tone(int freq) {
     if (freq == 0) {
         int i = io_in8(0x61);

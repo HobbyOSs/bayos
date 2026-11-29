@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** V‚µ‚¢ƒXƒNƒ[ƒ‹ƒŠƒXƒg‚ðì¬‚µ‚Ü‚·B*/
+        /** æ–°ã—ã„ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒªã‚¹ãƒˆã‚’ä½œæˆã—ã¾ã™ã€‚*/
         Listbox::Listbox() {
             addClassName(baygui_awt_Listbox);
             this->items = new ArrayList();
@@ -10,17 +10,17 @@ namespace baygui {
             this->background = Color::white;
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Listbox::~Listbox() {
             delete this->items;
         }
 
-        /** Žw’è‚³‚ê‚½€–Ú‚ðƒXƒNƒ[ƒ‹ƒŠƒXƒg‚ÌI‚í‚è‚É’Ç‰Á‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã•ã‚ŒãŸé …ç›®ã‚’ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒªã‚¹ãƒˆã®çµ‚ã‚ã‚Šã«è¿½åŠ ã—ã¾ã™ã€‚*/
         void Listbox::add(const char* item) {
             this->items->add(new String(item));
         }
 
-        /** Žw’è‚·‚éƒCƒ“ƒfƒbƒNƒX‚É‘Î‰ž‚·‚é€–Ú‚ð•Ô‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã™ã‚‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã«å¯¾å¿œã™ã‚‹é …ç›®ã‚’è¿”ã—ã¾ã™ã€‚*/
         char* Listbox::getItem(int index) {
             String* str = (String *) this->items->get(index);
             if (str != NULL) {
@@ -30,24 +30,24 @@ namespace baygui {
             }
         }
 
-        /** ƒŠƒXƒg‚Å‘I‘ð‚³‚ê‚Ä‚¢‚é€–Ú‚ÌƒCƒ“ƒfƒbƒNƒX‚ð•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆã§é¸æŠžã•ã‚Œã¦ã„ã‚‹é …ç›®ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Listbox::getSelectedIndex() {
             return selectedIndex;
         }
 
-        /** ƒŠƒXƒg“à‚Ì€–Ú‚Ì”‚ð•Ô‚µ‚Ü‚·B*/
+        /** ãƒªã‚¹ãƒˆå†…ã®é …ç›®ã®æ•°ã‚’è¿”ã—ã¾ã™ã€‚*/
         int Listbox::getItemCount() {
             return this->items->size();
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ðƒyƒCƒ“ƒg‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ãƒšã‚¤ãƒ³ãƒˆã—ã¾ã™ã€‚*/
         void Listbox::paint(Graphics* g)
         {
             int w = getWidth();
             int h = getHeight();
             int visibleRows = (h - 2) / 16;
 
-            // ŠO˜g
+            // å¤–æž 
             if (hasFocus() == true && isEnabled() == true) {
                 g->setColor(0,128,255);
                 g->drawRect(0, 0, w, h);
@@ -56,13 +56,13 @@ namespace baygui {
                 g->drawRect(0, 0, w, h);
             }
 
-            // “à˜g
+            // å†…æž 
             g->setColor(getBackground());
             g->fillRect(1, 1, w - 2, h - 2);
             g->setColor(getForeground());
             g->drawRect(1, 1, w - 2, h - 2);
 
-            // •¶Žš
+            // æ–‡å­—
             int I = this->items->size();
             for (int i = 0; i < visibleRows; i++) {
                 if ((0 + i) < I) {
@@ -79,7 +79,7 @@ namespace baygui {
             } 
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Å”­¶‚·‚éƒ}ƒEƒXƒCƒxƒ“ƒg‚ðˆ—‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ç™ºç”Ÿã™ã‚‹ãƒžã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Listbox::processMouseEvent(MouseEvent* e) {
             Component::processMouseEvent(e);
 

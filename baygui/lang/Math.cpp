@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace lang {
-        /** デフォルトコンストラクタです。*/
+        /** 繝�繝輔か繝ｫ繝医さ繝ｳ繧ｹ繝医Λ繧ｯ繧ｿ縺ｧ縺吶�*/
         Math::Math() {
             addClassName(baygui_lang_Math);
         }

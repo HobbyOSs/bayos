@@ -1,6 +1,6 @@
 #include "../bayos.h"
 
-/* ƒƒ‚ƒŠƒGƒ“ƒgƒŠ[ */
+/* ãƒ¡ãƒ¢ãƒªã‚¨ãƒ³ãƒˆãƒªãƒ¼ */
 class MemoryEntry {
 public:
     int Size;
@@ -24,7 +24,7 @@ public:
     }
 };
 
-/* ƒƒ‚ƒŠƒ}ƒl[ƒWƒƒ[‚Ì‰Šú‰» */
+/* ãƒ¡ãƒ¢ãƒªãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®åˆæœŸåŒ– */
 void Memory::init(dword start, dword end) {
     this->start = this->firstFree = start;
     this->end = end;
@@ -32,7 +32,7 @@ void Memory::init(dword start, dword end) {
     MemoryEntry::write_last(this->start, 0);
 }
 
-/* ƒƒ‚ƒŠ‚ÌŠ„‚è“–‚Ä */
+/* ãƒ¡ãƒ¢ãƒªã®å‰²ã‚Šå½“ã¦ */
 void* Memory::allocate(dword size) {
     dword sz = (sizeof(dword) + size + sizeof(dword) + 15) & 0xfffffff0; // align16
     dword ptr = this->searchFit(sz);
@@ -58,7 +58,7 @@ void* Memory::allocate(dword size) {
     return (void*)(ptr + sizeof(dword));
 }
 
-/* ‹ó‚¢‚Ä‚¢‚éƒƒ‚ƒŠ‚ğ’T‚· */
+/* ç©ºã„ã¦ã„ã‚‹ãƒ¡ãƒ¢ãƒªã‚’æ¢ã™ */
 dword Memory::searchFit(dword size) {
     for (dword p = this->firstFree; p <= this->end; p = ((MemoryEntry*)p)->Next) {
         int sz = ((MemoryEntry*)p)->Size;
@@ -73,7 +73,7 @@ dword Memory::searchFit(dword size) {
     return 0;
 }
 
-/* ƒƒ‚ƒŠ‚ğ‰ğ•ú‚·‚é */
+/* ãƒ¡ãƒ¢ãƒªã‚’è§£æ”¾ã™ã‚‹ */
 void Memory::free(void* address) {
     dword ptr = ((dword)address) - sizeof(dword), prev = 0;
     if (!this->checkAddress(ptr, &prev)) return;
@@ -104,7 +104,7 @@ void Memory::free(void* address) {
     this->setNext(prev, ptr);
 }
 
-/* ƒAƒhƒŒƒX‚ğƒ`ƒFƒbƒN‚·‚é */
+/* ã‚¢ãƒ‰ãƒ¬ã‚¹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹ */
 bool Memory::checkAddress(dword ptr, dword* prev) {
     if (ptr < this->start || ptr > this->end) return false;
 
@@ -121,7 +121,7 @@ bool Memory::checkAddress(dword ptr, dword* prev) {
     return true;
 }
 
-/* Ÿ‚Ìƒƒ‚ƒŠƒGƒ“ƒgƒŠ‚ğİ’è‚·‚é */
+/* æ¬¡ã®ãƒ¡ãƒ¢ãƒªã‚¨ãƒ³ãƒˆãƒªã‚’è¨­å®šã™ã‚‹ */
 void Memory::setNext(dword ptr, dword next) {
     if (ptr == 0) {
         this->firstFree = next;
@@ -130,23 +130,23 @@ void Memory::setNext(dword ptr, dword next) {
     }
 }
 
-/* Ÿ‚Ìƒƒ‚ƒŠƒGƒ“ƒgƒŠ‚ğ“¾‚é */
+/* æ¬¡ã®ãƒ¡ãƒ¢ãƒªã‚¨ãƒ³ãƒˆãƒªã‚’å¾—ã‚‹ */
 dword Memory::getNext(dword ptr) {
     return ptr == 0 ? this->firstFree : ((MemoryEntry*)ptr)->Next;
 }
 
-/* ‘ƒTƒCƒY‚ğ“¾‚é */
+/* ç·ã‚µã‚¤ã‚ºã‚’å¾—ã‚‹ */
 dword Memory::getTotalSize() {
     return (this->end - this->start);
 }
 
-/* ‹ó‚¢‚Ä‚¢‚éƒTƒCƒY‚ğ“¾‚é */
+/* ç©ºã„ã¦ã„ã‚‹ã‚µã‚¤ã‚ºã‚’å¾—ã‚‹ */
 dword Memory::getFreeSize() {
     return (this->end - this->start - this->used);
 }
 
 //
-// ‚±‚±‚©‚ç‰º‚Íƒƒ‚ƒŠ[‘€ì—p‚ÌŠÖ”
+// ã“ã“ã‹ã‚‰ä¸‹ã¯ãƒ¡ãƒ¢ãƒªãƒ¼æ“ä½œç”¨ã®é–¢æ•°
 //
 
 #if 0
@@ -169,7 +169,7 @@ void* memcpy(void* s1, const void* s2, size_t size) {
     int count4 = size / 4;
     int count1 = size - count4 * 4;
 
-    /* 4ƒoƒCƒg“]‘—•”•ª */
+    /* 4ãƒã‚¤ãƒˆè»¢é€éƒ¨åˆ† */
     asm volatile("movl %0, %%edi \n"
                  "movl %1, %%esi \n"
                  "movl %2, %%ecx \n"
@@ -179,7 +179,7 @@ void* memcpy(void* s1, const void* s2, size_t size) {
                  : "m"(s1), "m"(s2), "m"(count4)
                  : "edi", "esi", "ecx");
 
-    /* 1ƒoƒCƒg“]‘—•”•ª */
+    /* 1ãƒã‚¤ãƒˆè»¢é€éƒ¨åˆ† */
     asm volatile("movl %0, %%ecx \n"
                  "rep movsb      \n"
                  :
@@ -190,8 +190,8 @@ void* memcpy(void* s1, const void* s2, size_t size) {
 }
 
 //
-// ‚±‚±‚©‚ç‰º‚Í C++Œ¾Œê‚Ì new / delete ƒTƒ|[ƒg
-// ‚¨‚æ‚Ñ CŒ¾Œê‚Ì malloc / free ƒTƒ|[ƒg
+// ã“ã“ã‹ã‚‰ä¸‹ã¯ C++è¨€èªã® new / delete ã‚µãƒãƒ¼ãƒˆ
+// ãŠã‚ˆã³ Cè¨€èªã® malloc / free ã‚µãƒãƒ¼ãƒˆ
 //
 
 void* operator new(size_t size) {

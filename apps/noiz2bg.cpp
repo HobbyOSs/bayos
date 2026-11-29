@@ -26,7 +26,7 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /* "test044a.c" : 32bit-gbox, fast */
 /*  stack:4k malloc:304k   */
-/*  “®‚¯‚Î‚¢‚¢‚ñ‚¾A“®‚¯‚ÎB */
+/*  å‹•ã‘ã°ã„ã„ã‚“ã ã€å‹•ã‘ã°ã€‚ */
 
 /* ----------- these are from Noiz2sa by Kenta Cho ------------ */
 
@@ -205,7 +205,7 @@ void clearBuffer(unsigned char *pbuf)
         pbuf[i]=0xFF;
 }
 
-// optimized :: ì‡(2002/01/21)    -> ®‚Ì’²®
+// optimized :: å·åˆ(2002/01/21)    -> å¼ã®èª¿æ•´
 void drawBoxAlpha(unsigned char *pbuf,int x1,int y1,int w,int h,int color,int alpha)
 {
     int x,y,x2,y2;
@@ -269,7 +269,7 @@ void drawBackground(unsigned char *pbuf) {
     }
 }
 
-/* ‚±‚±‚©‚ç«‚ª BayOS ŒÅ—L•”•ª */
+/* ã“ã“ã‹ã‚‰â†“ãŒ BayOS å›ºæœ‰éƒ¨åˆ† */
 
 void HariMain(void)
 {

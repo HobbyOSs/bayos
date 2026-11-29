@@ -4,37 +4,37 @@
 namespace baygui {
     namespace awt {
         /**
-         * TextComponent �N���X�́A�e�L�X�g�̕ҏW���\�ɂ��邷�ׂẴR���|�[�l���g�̃X�[�p�[�N���X�ł��B
+         * TextComponent クラスは、テキストの編集を可能にするすべてのコンポーネントのスーパークラスです。
         */
         class TextComponent : public Component {
         protected:
-            /** ���̃e�L�X�g�R���|�[�l���g���ҏW�\���ǂ���������킵�܂��B*/
+            /** このテキストコンポーネントが編集可能かどうかをあらわします。*/
             bool editable;
-            /** ���̃e�L�X�g�R���|�[�l���g�̌��݂̃e�L�X�g�}���L�����b�g�̈ʒu�ł��B*/
+            /** このテキストコンポーネントの現在のテキスト挿入キャレットの位置です。*/
             int position;
-            /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g�ł��B*/
+            /** このテキストコンポーネントのテキストです。*/
             char* text;
             
         public:
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~TextComponent();
 
-            /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g�}���L�����b�g�̈ʒu��Ԃ��܂��B*/
+            /** このテキストコンポーネントのテキスト挿入キャレットの位置を返します。*/
             int getCaretPosition();
 
-            /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g��Ԃ��܂��B*/
+            /** このテキストコンポーネントのテキストを返します。*/
             char* getText();
 
-            /** ���̃e�L�X�g�R���|�[�l���g���ҏW�\�ł��邩�ǂ����������܂��B*/
+            /** このテキストコンポーネントが編集可能であるかどうかを示します。*/
             bool isEditable();
 
-            /** ���̃e�L�X�g�R���|�[�l���g�Ƀe�L�X�g�}���L�����b�g�̈ʒu��ݒ肵�܂��B */
+            /** このテキストコンポーネントにテキスト挿入キャレットの位置を設定します。 */
             void setCaretPosition(int position);
 
-            /** ���̃e�L�X�g�R���|�[�l���g���ҏW�\�ł��邩�ǂ�����ݒ肵�܂��B*/
+            /** このテキストコンポーネントが編集可能であるかどうかを設定します。*/
             void setEditable(bool b);
 
-            /** ���̃e�L�X�g�R���|�[�l���g�̃e�L�X�g���A�w�肳�ꂽ�e�L�X�g�ɐݒ肵�܂��B*/
+            /** このテキストコンポーネントのテキストを、指定されたテキストに設定します。*/
             void setText(const char* text);
         };
     }

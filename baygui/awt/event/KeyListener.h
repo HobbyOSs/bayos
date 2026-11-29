@@ -4,12 +4,12 @@
 namespace baygui {
     namespace awt {
         namespace event {
-            /** ���̃��X�i�[�́A�L�[�{�[�h�C�x���g (�L�[�X�g���[�N) ���󂯎�邽�߂̃C���^�t�F�[�X�ł��B*/
+            /** このリスナーは、キーボードイベント (キーストローク) を受け取るためのインタフェースです。*/
             class KeyListener {
             public:
-                /** �L�[�������Ă���Ƃ��ɌĂяo����܂��B*/
+                /** キーを押しているときに呼び出されます。*/
                 virtual void keyPressed(KeyEvent* e) {};
-                /** �L�[�𗣂����Ƃ��ɌĂяo����܂��B*/
+                /** キーを離したときに呼び出されます。*/
                 virtual void keyReleased(KeyEvent* e) {};
             };
         }

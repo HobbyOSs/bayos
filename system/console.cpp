@@ -1,36 +1,36 @@
 #include "../bayos.h"
 #include <stdio.h>
 
-/* ”wŒiFi”’j*/
+/* èƒŒæ™¯è‰²ï¼ˆç™½ï¼‰*/
 #define cb 0xffff
-/* ‘OŒiFi•j*/
+/* å‰æ™¯è‰²ï¼ˆé»’ï¼‰*/
 #define cc 0x0000
 
-/* ‰Šú‰»‚·‚é */
+/* åˆæœŸåŒ–ã™ã‚‹ */
 void Console::init() {
-    /* •`‰æŠJnˆÊ’u‚ğ‰Šú‰» */
+    /* æç”»é–‹å§‹ä½ç½®ã‚’åˆæœŸåŒ– */
     cx = INSETS_LEFT;
     cy = INSETS_TOP;
     cw = FONT_W * 58 + INSETS_LEFT + INSETS_RIGHT;
     ch = FONT_H * 17 + INSETS_TOP  + INSETS_BOTTOM;
 
-    /* ƒRƒ}ƒ“ƒhƒoƒbƒtƒ@[‚ğ‰Šú‰» */
+    /* ã‚³ãƒãƒ³ãƒ‰ãƒãƒƒãƒ•ã‚¡ãƒ¼ã‚’åˆæœŸåŒ– */
     cmd_buf = new char[128];
 
-    /* printf—pƒoƒbƒtƒ@[‚ğ‰Šú‰» */
+    /* printfç”¨ãƒãƒƒãƒ•ã‚¡ãƒ¼ã‚’åˆæœŸåŒ– */
     //prt_buf = new char[128];
 
-    /* ‰º•~‚«‚ğ‰Šú‰» */
+    /* ä¸‹æ•·ãã‚’åˆæœŸåŒ– */
     sheet = SheetCtl::allocate();
     SheetCtl::setbuf(sheet, (word *) malloc (cw * ch * sizeof(short)), cw, ch, -1);
     sheet->vx0 = (SheetCtl::xsize - cw) / 2;
     sheet->vy0 = (SheetCtl::ysize - ch) / 2;
     vram       = sheet->buffer;
 
-    /* ˜g‚ğ•`‰æ‚·‚é */
+    /* æ ã‚’æç”»ã™ã‚‹ */
     SheetCtl::drawFrame(sheet, "console");
 
-    /* ƒRƒ“ƒ\[ƒ‹—Ìˆæ‚ğ”wŒiF‚Å“h‚è‚Â‚Ô‚· */
+    /* ã‚³ãƒ³ã‚½ãƒ¼ãƒ«é ˜åŸŸã‚’èƒŒæ™¯è‰²ã§å¡—ã‚Šã¤ã¶ã™ */
     SheetCtl::fillRect(
         sheet,
         INSETS_LEFT,
@@ -40,14 +40,14 @@ void Console::init() {
         WHITE
     );
 
-    /* ‰º•~‚«ƒŠƒXƒg‚É’Ç‰Á */
+    /* ä¸‹æ•·ããƒªã‚¹ãƒˆã«è¿½åŠ  */
     SheetCtl::updown(sheet, 1);
 
-    drawPrompt(); /* ƒvƒƒ“ƒvƒg‚ğ•`‰æ*/
-    drawCarret(); /* ƒLƒƒƒŒƒbƒg‚ğ•`‰æ */
+    drawPrompt(); /* ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æç”»*/
+    drawCarret(); /* ã‚­ãƒ£ãƒ¬ãƒƒãƒˆã‚’æç”» */
 }
 
-/* •`‰æŠJnˆÊ’u‚ğ•ÏX‚·‚é */
+/* æç”»é–‹å§‹ä½ç½®ã‚’å¤‰æ›´ã™ã‚‹ */
 void Console::locate(int x, int y) {
     cx = x;
     cy = y;
@@ -59,14 +59,14 @@ void Console::locate(int x, int y) {
         cy = ch - INSETS_BOTTOM - FONT_H;
         cx = INSETS_LEFT;
 
-        /* 1sƒXƒNƒ[ƒ‹ */
+        /* 1è¡Œã‚¹ã‚¯ãƒ­ãƒ¼ãƒ« */
         memcpy(
             &vram[cw * INSETS_TOP],
             &vram[cw * (INSETS_TOP + FONT_H)],
             cw * (ch - 28 - FONT_H) * sizeof(short)
         );
 
-        /* ƒXƒNƒ[ƒ‹Œã‚ÌÅIs‚ğ”wŒiF‚Å“h‚è‚Â‚Ô‚· */
+        /* ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«å¾Œã®æœ€çµ‚è¡Œã‚’èƒŒæ™¯è‰²ã§å¡—ã‚Šã¤ã¶ã™ */
         SheetCtl::fillRect(
             sheet,
             INSETS_LEFT,
@@ -79,11 +79,11 @@ void Console::locate(int x, int y) {
     }
 }
 
-/* ƒRƒ}ƒ“ƒh‚ğ‰ğÍ‚·‚é */
+/* ã‚³ãƒãƒ³ãƒ‰ã‚’è§£æã™ã‚‹ */
 void Console::parseCommand() {
-    /* “ü—Í‚ğ‘£‚· */
+    /* å…¥åŠ›ã‚’ä¿ƒã™ */
     if (strlen(cmd_buf) == 0) {
-        drawPrompt(); /* ƒvƒƒ“ƒvƒg‚ğ•`‰æ*/
+        drawPrompt(); /* ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æç”»*/
         return;
     }
 
@@ -130,7 +130,7 @@ void Console::parseCommand() {
 
         byte cdb[12];
 
-        /* Šî–{ƒ{ƒŠƒ…[ƒ€‹Lqq‚Ì“Ç‚İ‚İ */
+        /* åŸºæœ¬ãƒœãƒªãƒ¥ãƒ¼ãƒ è¨˜è¿°å­ã®èª­ã¿è¾¼ã¿ */
         PrimaryVolumeDescriptor* pvd = new PrimaryVolumeDescriptor;
         memset(cdb, 0, 12);
         cdb[0] = 0x28;
@@ -143,7 +143,7 @@ void Console::parseCommand() {
             return;
         }
 
-        /* ƒ‹[ƒgƒfƒBƒŒƒNƒgƒŠ‚ğ“Ç‚İ‚Ş */
+        /* ãƒ«ãƒ¼ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’èª­ã¿è¾¼ã‚€ */
         DirectoryEntry* root = (DirectoryEntry *)( pvd->root_directory_record );
 
         dword size = ((dword)((root->size_l + ATAPI_SECTOR_SIZE - 1) / ATAPI_SECTOR_SIZE)) * ATAPI_SECTOR_SIZE;
@@ -156,7 +156,7 @@ void Console::parseCommand() {
         cdb[8] = ((root->size_l + ATAPI_SECTOR_SIZE - 1) / ATAPI_SECTOR_SIZE); /* sectors */
         printf("result = %d\n", reg_packet(dev, 12, &cdb[0], 0, size, buffer));
         
-        /* ƒfƒBƒŒƒNƒgƒŠ‚Ì“à—e‚ğ•\¦ */
+        /* ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã®å†…å®¹ã‚’è¡¨ç¤º */
         for (dword position = 0; position < size;) {
             DirectoryEntry* dir = (DirectoryEntry *) (buffer + position);
             if (dir->size_l == 0) {
@@ -166,7 +166,7 @@ void Console::parseCommand() {
                 entry->size = dir->size_l;
                 entry->addr = dir->extent_l;
                 entry->data = NULL;
-                /* ƒtƒ@ƒCƒ‹–¼‚ÌŒã‚É‚Â‚­";1"iƒo[ƒWƒ‡ƒ“”Ô†j‚ğíœ */
+                /* ãƒ•ã‚¡ã‚¤ãƒ«åã®å¾Œã«ã¤ã";1"ï¼ˆãƒãƒ¼ã‚¸ãƒ§ãƒ³ç•ªå·ï¼‰ã‚’å‰Šé™¤ */
                 memcpy(entry->name, dir->name, dir->name_len - 2);
                 printf("size = %d, addr = %d, name = %s\n", entry->size, entry->addr, entry->name);
             }
@@ -215,9 +215,9 @@ void Console::parseCommand() {
         const char* day [] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
         const char* ampm[] = { "AM", "PM" };
 
-        RTC::init(); /* ƒŠƒAƒ‹ƒ^ƒCƒ€ƒNƒƒbƒN‚Ì‰Šú‰» */
+        RTC::init(); /* ãƒªã‚¢ãƒ«ã‚¿ã‚¤ãƒ ã‚¯ãƒ­ãƒƒã‚¯ã®åˆæœŸåŒ– */
 
-        /* ƒcƒFƒ‰[‚ÌŒö® */
+        /* ãƒ„ã‚§ãƒ©ãƒ¼ã®å…¬å¼ */
         int day_of_week = (
                               RTC::year +
                               int(RTC::year/4) -
@@ -255,7 +255,7 @@ void Console::parseCommand() {
             WHITE
         );
         SheetCtl::refresh(sheet, 0, 0, cw, ch);
-        drawPrompt(); /* ƒvƒƒ“ƒvƒg‚ğ•`‰æ*/
+        drawPrompt(); /* ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æç”»*/
         return;
     }
 
@@ -280,9 +280,9 @@ void Console::parseCommand() {
         printf("    used : %8d byte\n", (g_km.getTotalSize() - g_km.getFreeSize()));
     }
 
-    /* ŠO•”ƒAƒvƒŠÀs */
+    /* å¤–éƒ¨ã‚¢ãƒ—ãƒªå®Ÿè¡Œ */
     else {
-        /* ƒAƒvƒŠÀsƒtƒ‰ƒO */
+        /* ã‚¢ãƒ—ãƒªå®Ÿè¡Œãƒ•ãƒ©ã‚° */
         bool do_exec = false;
 
         FileEntry* entry = File::load(cmd_buf);
@@ -311,12 +311,12 @@ void Console::parseCommand() {
         }
     }
 
-    drawPrompt(); /* ƒvƒƒ“ƒvƒg‚ğ•`‰æ*/
+    drawPrompt(); /* ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æç”»*/
 }
 
-/* 1•¶š•ª‚Ì”wŒi‚ğ•œŒ³‚·‚é */
+/* 1æ–‡å­—åˆ†ã®èƒŒæ™¯ã‚’å¾©å…ƒã™ã‚‹ */
 void Console::restoreChar() {
-    /* “h‚è‚Â‚Ô‚µ */
+    /* å¡—ã‚Šã¤ã¶ã— */
     SheetCtl::fillRect(
         sheet,
         cx,
@@ -326,7 +326,7 @@ void Console::restoreChar() {
         WHITE
     );
 
-    /* •”•ªÄ•`‰æ */
+    /* éƒ¨åˆ†å†æç”» */
     SheetCtl::refresh(
         sheet,
         cx,
@@ -336,7 +336,7 @@ void Console::restoreChar() {
     );
 }
 
-/* ƒvƒƒ“ƒvƒg‚ğ‘‚­ */
+/* ãƒ—ãƒ­ãƒ³ãƒ—ãƒˆã‚’æ›¸ã */
 void Console::drawPrompt() {
     if (File::type == FS_TYPE_FAT12) {
         put_string("a:\\> ");
@@ -345,9 +345,9 @@ void Console::drawPrompt() {
     }
 }
 
-/* ‰æ–Ê‚ÉƒLƒƒƒŒƒbƒg‚ğ‘‚­ */
+/* ç”»é¢ã«ã‚­ãƒ£ãƒ¬ãƒƒãƒˆã‚’æ›¸ã */
 void Console::drawCarret() {
-    /* “h‚è‚Â‚Ô‚µ */
+    /* å¡—ã‚Šã¤ã¶ã— */
     SheetCtl::fillRect(
         sheet,
         cx,
@@ -357,7 +357,7 @@ void Console::drawCarret() {
         BLACK
     );
 
-    /* •”•ªÄ•`‰æ */
+    /* éƒ¨åˆ†å†æç”» */
     SheetCtl::refresh(
         sheet,
         cx,
@@ -367,15 +367,15 @@ void Console::drawCarret() {
     );
 }
 
-/* ‰æ–Ê‚É•¶š‚ğ‘‚­ */
+/* ç”»é¢ã«æ–‡å­—ã‚’æ›¸ã */
 void Console::put_char(byte c) {
-    /* ‰üs */
+    /* æ”¹è¡Œ */
     if (c == '\n') {
         locate(INSETS_LEFT, cy + FONT_H);
         return;
     }
 
-    /* ƒ^ƒu */
+    /* ã‚¿ãƒ– */
     else if (c == '\t') {
         put_char(' ');
         put_char(' ');
@@ -384,12 +384,12 @@ void Console::put_char(byte c) {
         return;
     }
 
-    /* ”¼Šp‰p”š ‚Ü‚½‚Í ”¼ŠpƒJƒ^ƒJƒi */
+    /* åŠè§’è‹±æ•°å­— ã¾ãŸã¯ åŠè§’ã‚«ã‚¿ã‚«ãƒŠ */
     else if ((0x20 <= c && c < 0x7f) || (0xA1 <= c && c <= 0xdf)) {
         char title[2];
         title[0] = c;
         title[1] = '\0';
-        /* •¶š—ñ•`‰æ */
+        /* æ–‡å­—åˆ—æç”» */
         SheetCtl::drawString(
             sheet, 
             title, 
@@ -397,7 +397,7 @@ void Console::put_char(byte c) {
             cy, 
             BLACK
         );
-        /* •”•ªÄ•`‰æ */
+        /* éƒ¨åˆ†å†æç”» */
         SheetCtl::refresh(
             sheet,
             cx,
@@ -405,24 +405,24 @@ void Console::put_char(byte c) {
             cx + FONT_W + 1,
             cy + FONT_H + 1
         );
-        /* ƒJ[ƒ\ƒ‹ˆÚ“® */
+        /* ã‚«ãƒ¼ã‚½ãƒ«ç§»å‹• */
         locate(cx + FONT_W, cy);
     }
 
-    /* ‚»‚êˆÈŠO‚Ì•¶š */
+    /* ãã‚Œä»¥å¤–ã®æ–‡å­— */
     else {
         return;
     }
 }
 
-/* ƒRƒ}ƒ“ƒhƒoƒbƒtƒ@[‚É•¶š‚ğ‚½‚ß‚Ä‚©‚ç‰æ–Ê‚É•¶š‚ğ‘‚­ */
+/* ã‚³ãƒãƒ³ãƒ‰ãƒãƒƒãƒ•ã‚¡ãƒ¼ã«æ–‡å­—ã‚’ãŸã‚ã¦ã‹ã‚‰ç”»é¢ã«æ–‡å­—ã‚’æ›¸ã */
 void Console::put_key(byte c) {
-    /* ƒ^ƒu‚ÍƒXƒy[ƒX‚É•ÏŠ·‚µ‚æ‚¤ */
+    /* ã‚¿ãƒ–ã¯ã‚¹ãƒšãƒ¼ã‚¹ã«å¤‰æ›ã—ã‚ˆã† */
     if (c == '\t') {
         c = ' ';
     }
 
-    /* ‰üs */
+    /* æ”¹è¡Œ */
     if (c == '\n') {
         restoreChar();
         locate(INSETS_LEFT, cy + FONT_H);
@@ -432,13 +432,13 @@ void Console::put_key(byte c) {
         return;
     }
 
-    /* ƒoƒbƒNƒXƒy[ƒX*/
+    /* ãƒãƒƒã‚¯ã‚¹ãƒšãƒ¼ã‚¹*/
     if (c == '\b' && strlen(cmd_buf) > 0) {
         cmd_buf[strlen(cmd_buf) - 1] = '\0';
         cx -= FONT_W;
     }
 
-    /* ”¼Šp‰p”š */
+    /* åŠè§’è‹±æ•°å­— */
     else if (0x20 <= c && c < 0x7f) {
         cmd_buf[strlen(cmd_buf)] = c;
     }
@@ -448,7 +448,7 @@ void Console::put_key(byte c) {
     drawCarret();
 }
 
-/* ‰æ–Ê‚É•¶š—ñ‚ğ‘‚­ */
+/* ç”»é¢ã«æ–‡å­—åˆ—ã‚’æ›¸ã */
 void Console::put_string(const char* str) {
     while (*str != '\0') {
         put_char(*str & 0xff);
@@ -456,21 +456,21 @@ void Console::put_string(const char* str) {
     }
 }
 
-/* ‰æ–Ê‚É•¶š‚ğ‘‚­ */
+/* ç”»é¢ã«æ–‡å­—ã‚’æ›¸ã */
 void Console::putChar(byte c) {
     if (Scheduler::current->console != NULL) {
         Scheduler::current->console->put_char(c);
     }
 }
 
-/* ‰æ–Ê‚É•¶š—ñ‚ğ‘‚­ */
+/* ç”»é¢ã«æ–‡å­—åˆ—ã‚’æ›¸ã */
 void Console::putString(const char* str) {
     if (Scheduler::current->console != NULL) {
         Scheduler::current->console->put_string(str);
     }
 }
 
-/* ‰æ–Ê‚É‘®‰»‚³‚ê‚½•¶š—ñ‚ğ‘‚­ */
+/* ç”»é¢ã«æ›¸å¼åŒ–ã•ã‚ŒãŸæ–‡å­—åˆ—ã‚’æ›¸ã */
 void Console::printf(const char* format, ...) {
     char prt_buf[128];
     int buf_size = sizeof(prt_buf);

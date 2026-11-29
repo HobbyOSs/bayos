@@ -4,17 +4,17 @@
 namespace baygui {
     namespace awt {
         /**
-         * TextField �I�u�W�F�N�g�́A1 �s�̃e�L�X�g�̕ҏW���s����悤�ɂ���e�L�X�g�R���|�[�l���g�ł��B
+         * TextField オブジェクトは、1 行のテキストの編集を行えるようにするテキストコンポーネントです。
         */
         class TextField : public TextComponent {
         public:
-            /** �V�����e�L�X�g�t�B�[���h���\�z���܂��B*/
+            /** 新しいテキストフィールドを構築します。*/
             TextField();
 
-            /** �w�肳�ꂽ�e�L�X�g�ŏ��������ꂽ�V�����e�L�X�g�t�B�[���h���\�z���܂��B*/
+            /** 指定されたテキストで初期化された新しいテキストフィールドを構築します。*/
             TextField(const char* text);
 
-            /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+            /** このコンポーネントをペイントします。*/
             virtual void paint(Graphics* g);
         };
     }

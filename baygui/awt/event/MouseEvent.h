@@ -7,46 +7,46 @@ using namespace baygui::awt;
 namespace baygui {
     namespace awt {
         namespace event {
-            /** �R���|�[�l���g���Ń}�E�X�A�N�V�����������������Ƃ������C�x���g�ł��B*/
+            /** コンポーネント内でマウスアクションが発生したことを示すイベントです。*/
             class MouseEvent : public AWTEvent {
             public:
                 enum {
-                    /**�u�}�E�X�G���^�[�v�C�x���g�ł��B*/
+                    /**「マウスエンター」イベントです。*/
                     MOUSE_ENTERED  = 200,
-                    /**�u�}�E�X�C�O�W�b�g�v�C�x���g�ł��B*/
+                    /**「マウスイグジット」イベントです。*/
                     MOUSE_EXITED   = 201,
-                    /**�u�}�E�X�v���X�v�C�x���g�ł��B*/
+                    /**「マウスプレス」イベントです。*/
                     MOUSE_PRESSED  = 202,
-                    /**�u�}�E�X�����[�X�v�C�x���g�ł��B*/
+                    /**「マウスリリース」イベントです。*/
                     MOUSE_RELEASED = 203,
-                    /**�u�}�E�X�h���b�O�v�C�x���g�ł��B*/
+                    /**「マウスドラッグ」イベントです。*/
                     MOUSE_DRAGGED  = 204,
-                    /**�u�}�E�X���[�u�v�C�x���g�ł��B*/
+                    /**「マウスムーブ」イベントです。*/
                     MOUSE_MOVED    = 205
                 };
 
             private:
-                /** �C�x���g�����������ʒu�� X ���W�ł��B*/
+                /** イベントが発生した位置の X 座標です。*/
                 int x;
-                /** �C�x���g�����������ʒu�� Y ���W�ł��B*/
+                /** イベントが発生した位置の Y 座標です。*/
                 int y;
-                /** ���̃C�x���g�Ɋ֘A�����{�^���̎�ނł��B*/
+                /** このイベントに関連したボタンの種類です。*/
                 int modifiers;
 
             public:
-                /** �f�t�H���g�R���X�g���N�^�ł��B*/
+                /** デフォルトコンストラクタです。*/
                 MouseEvent();
 
-                /** �w�肳�ꂽ�\�[�X�I�u�W�F�N�g�ƌ^���g�p���āAMouseEvent �I�u�W�F�N�g���\�z���܂��B*/
+                /** 指定されたソースオブジェクトと型を使用して、MouseEvent オブジェクトを構築します。*/
                 MouseEvent(Object* source, int id, int modifiers, int x, int y);
 
-                /** ���̃C�x���g�Ɋ֘A�����{�^���̎�ނ�Ԃ��܂��B*/
+                /** このイベントに関連したボタンの種類を返します。*/
                 int getModifiers();
 
-                /** �C�x���g�����������ʒu�� X ���W�𔭐����̃R���|�[�l���g�ɑ΂��鑊�Έʒu�ŕԂ��܂��B*/
+                /** イベントが発生した位置の X 座標を発生元のコンポーネントに対する相対位置で返します。*/
                 int getX();
 
-                /** �C�x���g�����������ʒu�� Y ���W�𔭐����̃R���|�[�l���g�ɑ΂��鑊�Έʒu�ŕԂ��܂��B*/
+                /** イベントが発生した位置の Y 座標を発生元のコンポーネントに対する相対位置で返します。*/
                 int getY();
             };
         }

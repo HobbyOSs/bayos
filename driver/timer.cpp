@@ -2,14 +2,14 @@
 
 dword Timer::count = 0;
 
-/* ƒ^ƒCƒ}[‚Ì‰Šú‰» */
+/* ã‚¿ã‚¤ãƒãƒ¼ã®åˆæœŸåŒ– */
 void Timer::init() {
     io_out8(PIT_CTRL, 0x34);
     io_out8(PIT_CNT0, 0x9c); /* 10ms */
     io_out8(PIT_CNT0, 0x2e);
 }
 
-/* w’è‚µ‚½ŠÔ‚¾‚¯‘Ò‚Â */
+/* æŒ‡å®šã—ãŸæ™‚é–“ã ã‘å¾…ã¤ */
 void Timer::sleep(dword ms) {
     dword wakeup = Timer::count + (ms / 10);
     while (Timer::count < wakeup) {

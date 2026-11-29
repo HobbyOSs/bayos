@@ -6,46 +6,46 @@ namespace baygui {
         class CheckboxGroup;
 
         /**
-         * �`�F�b�N�{�b�N�X�́A�u�I���v (true) �܂��́u�I�t�v (false) ��
-         * �ǂ��炩�̏�Ԃɂ��邱�Ƃ��ł���O���t�B�J���R���|�[�l���g�ł��B
+         * チェックボックスは、「オン」 (true) または「オフ」 (false) の
+         * どちらかの状態にすることができるグラフィカルコンポーネントです。
         */
         class Checkbox : public Component {
         public:
-            /** �`�F�b�N�{�b�N�X�O���[�v�ł��B*/
+            /** チェックボックスグループです。*/
             CheckboxGroup* group;
 
         protected:
-            /** ���̃`�F�b�N�{�b�N�X���`�F�b�N���ꂽ���ǂ����������܂��B*/
+            /** このチェックボックスがチェックされたかどうかを示します。*/
             bool state;
-            /** ���̃`�F�b�N�{�b�N�X�̃��x���ł��B*/
+            /** このチェックボックスのラベルです。*/
             char* label;
             
         public:
-            /** ���x���Ȃ��̃`�F�b�N�{�b�N�X���\�z���܂��B*/
+            /** ラベルなしのチェックボックスを構築します。*/
             Checkbox();
 
-            /** �w�肳�ꂽ���x�����t�����`�F�b�N�{�b�N�X���\�z���܂��B*/
+            /** 指定されたラベルが付いたチェックボックスを構築します。*/
             Checkbox(const char* label);
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Checkbox();
 
-            /** �`�F�b�N�{�b�N�X�̃��x����Ԃ��܂��B*/
+            /** チェックボックスのラベルを返します。*/
             char* getLabel();
 
-            /** ���̃`�F�b�N�{�b�N�X���u�I���v�̏�Ԃł��邩�A�u�I�t�v�̏�Ԃł��邩�𔻒肵�܂��B*/
+            /** このチェックボックスが「オン」の状態であるか、「オフ」の状態であるかを判定します。*/
             bool getState();
 
-            /** ���̃R���|�[�l���g���y�C���g���܂��B*/
+            /** このコンポーネントをペイントします。*/
             virtual void paint(Graphics* g);
 
-            /** ���̃R���|�[�l���g�Ŕ�������}�E�X�C�x���g���������܂��B*/
+            /** このコンポーネントで発生するマウスイベントを処理します。*/
             virtual void processMouseEvent(MouseEvent* e);
 
-            /** �`�F�b�N�{�b�N�X�̃��x�����A�w�肳�ꂽ������ɐݒ肵�܂��B*/
+            /** チェックボックスのラベルを、指定された文字列に設定します。*/
             void setLabel(const char* label);
 
-            /** ���̃`�F�b�N�{�b�N�X�̏�Ԃ��A�w�肳�ꂽ��Ԃɐݒ肵�܂��B*/
+            /** このチェックボックスの状態を、指定された状態に設定します。*/
             void setState(bool state);
         };
     }

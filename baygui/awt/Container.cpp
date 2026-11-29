@@ -2,18 +2,18 @@
 
 namespace baygui {
     namespace awt {
-        /** �V�����R���e�i���\�z���܂��B*/
+        /** 新しいコンテナを構築します。*/
         Container::Container() {
             addClassName(baygui_awt_Container);
             this->components = new ArrayList();
         }
 
-        /** �f�X�g���N�^�ł��B*/
+        /** デストラクタです。*/
         Container::~Container() {
             delete this->components;
         }
 
-        /** �w�肳�ꂽ�R���|�[�l���g�����̃R���e�i�̍Ō�ɒǉ����܂��B*/
+        /** 指定されたコンポーネントをこのコンテナの最後に追加します。*/
         Component* Container::add(Component* c) {
             c->setParent(this);
             this->components->add(c);
@@ -21,8 +21,8 @@ namespace baygui {
         }
 
         /**
-         * ���̃R���|�[�l���g�܂��͂��̃T�u�R���|�[�l���g�� 1 ��
-         * �C�x���g���f�B�X�p�b�`���܂��B
+         * このコンポーネントまたはそのサブコンポーネントの 1 つに
+         * イベントをディスパッチします。
         */
         void Container::dispatchEvent(AWTEvent* e) {
             Component::dispatchEvent(e);
@@ -34,8 +34,8 @@ namespace baygui {
         }
 
         /**
-         * ���̃R���|�[�l���g�܂��͂��̒��ڂ̃T�u�R���|�[�l���g��
-         * �ʒu (x, y) ���܂�ł��邩�ǂ����𔻒肵�܂��B
+         * このコンポーネントまたはその直接のサブコンポーネントが
+         * 位置 (x, y) を含んでいるかどうかを判定します。
         */
         Component* Container::getComponentAt(int x, int y) {
             int I = this->components->size();
@@ -49,21 +49,21 @@ namespace baygui {
             return Component::getComponentAt(x, y);
         }
 
-        /** �R���e�i���̂��ׂẴR���|�[�l���g��Ԃ��܂��B*/
+        /** コンテナ内のすべてのコンポーネントを返します。*/
         ArrayList* Container::getComponents() {
             return this->components;
         }
 
-        /** �R���e�i����A�w�肳�ꂽ�R���|�[�l���g���폜���܂��B*/
+        /** コンテナから、指定されたコンポーネントを削除します。*/
         void Container::remove(Component* c) {
             this->components->remove(this->components->indexOf(c));
         }
 
         /**
-         * �R���e�i���ĕ`�悵�܂��B
-         * ���̃��\�b�h�́A���̃R���e�i�̎q�ł���y�ʃR���|�[�l���g�ɍX�V�v����]�����܂��B
-         * ���̃��\�b�h���Ď������ꂽ�ꍇ�AContainer::update(g) ���Ăяo���Čy�ʃR���|�[�l���g��
-         * �K�؂ɕ`�悳���悤�ɂ���K�v������܂��B
+         * コンテナを再描画します。
+         * このメソッドは、このコンテナの子である軽量コンポーネントに更新要求を転送します。
+         * このメソッドが再実装された場合、Container::update(g) を呼び出して軽量コンポーネントが
+         * 適切に描画されるようにする必要があります。
         */
         void Container::update(Graphics* g, int x, int y, int w, int h) {
             paint(g);

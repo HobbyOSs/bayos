@@ -285,7 +285,7 @@ void ES1370::SCT_RLD() {
     SerialControlRegister(SerialControlRegister()|ES1370_P1_SCT_RLD);
 }
 
-/* サウンドタスク */
+/* 繧ｵ繧ｦ繝ｳ繝峨ち繧ｹ繧ｯ */
 void task_sound(void) {
     if ( !ES1370::existDevice() ) {
         Console::printf("Couldn't find device `ES1370`\n");
@@ -294,7 +294,7 @@ void task_sound(void) {
         ES1370::readConf();
         ES1370::dumpRegisters();
 
-        /* サイン波 */
+        /* 繧ｵ繧､繝ｳ豕｢ */
         char* buf = new char[44100];
         for( int i = 0 ; i < 44100 ; i++ ) {
             if( i % 20 < 10 ) {
@@ -314,9 +314,9 @@ void task_sound(void) {
     }
 }
 
-/* サウンドハンドラ */
+/* 繧ｵ繧ｦ繝ｳ繝峨ワ繝ｳ繝峨Λ */
 void inthandler29(int *esp) {
-    io_out8(PIC1_OCW2, 0x61);   /* IRQ-09受付完了をPIC1に通知 */
-    io_out8(PIC0_OCW2, 0x62);   /* IRQ-02受付完了をPIC0に通知 */
+    io_out8(PIC1_OCW2, 0x61);   /* IRQ-09蜿嶺ｻ伜ｮ御ｺ�繧単IC1縺ｫ騾夂衍 */
+    io_out8(PIC0_OCW2, 0x62);   /* IRQ-02蜿嶺ｻ伜ｮ御ｺ�繧単IC0縺ｫ騾夂衍 */
     return;
 }

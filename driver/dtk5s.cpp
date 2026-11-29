@@ -44,7 +44,7 @@ int tek_decode(int siz, byte *p, byte *q) {
                 if (dsiz > bsiz)
                     return 1;
                 if (hed & 0x40)
-                    tek_getnum_s7s(&p); /* ƒIƒvƒVƒ‡ƒ“î•ñ‚Ö‚Ìƒ|ƒCƒ“ƒ^‚ğ“Ç‚İ”ò‚Î‚· */
+                    tek_getnum_s7s(&p); /* ã‚ªãƒ—ã‚·ãƒ§ãƒ³æƒ…å ±ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’èª­ã¿é£›ã°ã™ */
                 st = tek_lzrestore_tek5(p1 - p, p, dsiz, q);
             }
         }
@@ -53,8 +53,8 @@ int tek_decode(int siz, byte *p, byte *q) {
 }
 
 static unsigned int tek_getnum_s7s(byte **pp)
-/* ‚±‚ê‚Í•K‚¸big-endian */
-/* ‰º‘Ê‚ª‚È‚¢‚Ì‚Å’†g‚ğ‚¢‚¶‚è‚â‚·‚¢ */
+/* ã“ã‚Œã¯å¿…ãšbig-endian */
+/* ä¸‹é§„ãŒãªã„ã®ã§ä¸­èº«ã‚’ã„ã˜ã‚Šã‚„ã™ã„ */
 {
     unsigned int s = 0;
     byte *p = *pp;
@@ -87,7 +87,7 @@ static int tek_lzrestore_tek5(int srcsiz, byte *src, int outsiz, byte *outbuf) {
     prop0 %= 9 * 5;
     lp = prop0 / 9;
     lc = prop0 % 9;
-    wrksiz = (0x800 + (0x300 << (lc + lp))) * sizeof (tek_TPRB); /* Å’á11KB, lc+lp=3‚È‚çA32KB */
+    wrksiz = (0x800 + (0x300 << (lc + lp))) * sizeof (tek_TPRB); /* æœ€ä½11KB, lc+lp=3ãªã‚‰ã€32KB */
     work = (int *)malloc(wrksiz);
     if (work == NULL)
         return -1;
@@ -229,13 +229,13 @@ static int tek_decmain5(int *work, byte *src, int osiz, byte *q, int lc, int pb,
     pos = 1;
     do {
         s_pos = pos & m_pos;
-        if (tek_rdget1(rd, &prb->pb[s_pos].st[s].mch, 1, 0) == 0) { /* ”ñlz */
+        if (tek_rdget1(rd, &prb->pb[s_pos].st[s].mch, 1, 0) == 0) { /* élz */
             i = (q[-1] >> lcr | (pos & m_lp) << lc) << 8;
             s = state_table[s];
             if (pmch == 0)
                 *q = tek_rdget1(rd, &prb->lit[i], 8, 1) & 0xff;
             else {
-                j = 1; /* lit1‚ÍÅ‰‚©‚ç2‚ğŒ¸‚¶‚Ä‚ ‚é */
+                j = 1; /* lit1ã¯æœ€åˆã‹ã‚‰2ã‚’æ¸›ã˜ã¦ã‚ã‚‹ */
                 k = 8;
                 pmch = q[rep[0]];
                 do {

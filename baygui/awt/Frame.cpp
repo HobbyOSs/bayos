@@ -2,7 +2,7 @@
 
 namespace baygui {
     namespace awt {
-        /** ‰Šúó‘Ô‚Å‰ÂŽ‹‚Å‚Í‚È‚¢ Frame ‚ÌV‚µ‚¢ƒCƒ“ƒXƒ^ƒ“ƒX‚ð¶¬‚µ‚Ü‚·BFrame ‚Ìƒ^ƒCƒgƒ‹‚Í‹ó‚Å‚·B*/
+        /** åˆæœŸçŠ¶æ…‹ã§å¯è¦–ã§ã¯ãªã„ Frame ã®æ–°ã—ã„ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã—ã¾ã™ã€‚Frame ã®ã‚¿ã‚¤ãƒˆãƒ«ã¯ç©ºã§ã™ã€‚*/
         Frame::Frame() {
             addClassName(baygui_awt_Frame);
             this->handle = 0;
@@ -12,17 +12,17 @@ namespace baygui {
             Application::add(this);
         }
 
-        /** ƒfƒXƒgƒ‰ƒNƒ^‚Å‚·B*/
+        /** ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ã™ã€‚*/
         Frame::~Frame() {
             delete this->title;
         }
 
-        /** ƒtƒŒ[ƒ€‚Ìƒ^ƒCƒgƒ‹‚ð•Ô‚µ‚Ü‚·B*/
+        /** ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚¿ã‚¤ãƒˆãƒ«ã‚’è¿”ã—ã¾ã™ã€‚*/
         char* Frame::getTitle() {
             return this->title;
         }
 
-        /** ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ª“ü—ÍƒtƒH[ƒJƒX‚ðŽæ“¾‚·‚é‚±‚Æ‚ð—v‹‚µ‚Ü‚·B*/
+        /** ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒå…¥åŠ›ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’å–å¾—ã™ã‚‹ã“ã¨ã‚’è¦æ±‚ã—ã¾ã™ã€‚*/
         void Frame::requestFocus() {
             this->focused = true;
             if (this->active != NULL) {
@@ -31,12 +31,12 @@ namespace baygui {
             this->active = this;
         }
 
-        /** ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ÌŽÀs‚ðŠJŽn‚µ‚Ü‚·B*/
+        /** ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã®å®Ÿè¡Œã‚’é–‹å§‹ã—ã¾ã™ã€‚*/
         void Frame::run() {
             Application::run(this);
         }
 
-        /** ‚±‚ÌƒtƒŒ[ƒ€‚ÌƒTƒCƒY•ÏX‚µ‚Ü‚·B*/
+        /** ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚µã‚¤ã‚ºå¤‰æ›´ã—ã¾ã™ã€‚*/
         void Frame::setBounds(int x, int y, int width, int height) {
             this->rectangle->x = INSETS_LEFT;
             this->rectangle->y = INSETS_TOP;
@@ -57,7 +57,7 @@ namespace baygui {
             }
         }
 
-        /** ‚±‚ÌƒtƒŒ[ƒ€‚Ìƒ^ƒCƒgƒ‹‚ðAŽw’è‚³‚ê‚½•¶Žš—ñ‚ÉÝ’è‚µ‚Ü‚·B*/
+        /** ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚¿ã‚¤ãƒˆãƒ«ã‚’ã€æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ã«è¨­å®šã—ã¾ã™ã€‚*/
         void Frame::setTitle(const char* title) {
             if (this->title != NULL) delete this->title;
             int I = strlen(title) + 1;
@@ -65,7 +65,7 @@ namespace baygui {
             memcpy(this->title, title, I);
         }
 
-        /** ŽŸ‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ÉƒtƒH[ƒJƒX‚ðˆÚ“®‚µ‚Ü‚·B*/
+        /** æ¬¡ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’ç§»å‹•ã—ã¾ã™ã€‚*/
         void Frame::transferFocus() {
             this->focused = false;
         }

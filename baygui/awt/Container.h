@@ -4,47 +4,47 @@
 namespace baygui {
     namespace awt {
         /**
-         * ��ʓI�� �R���e�i�I�u�W�F�N�g�́A
-         * �ق��̃R���|�[�l���g���܂ނ��Ƃ��ł���R���|�[�l���g�ł��B
+         * 一般的な コンテナオブジェクトは、
+         * ほかのコンポーネントを含むことができるコンポーネントです。
         */
         class Container : public Component {
         protected:
-            /** ���̃R���e�i�̎q�ꗗ�ł��B*/
+            /** このコンテナの子一覧です。*/
             ArrayList* components;
 
         public:
-            /** �V�����R���e�i���\�z���܂��B*/
+            /** 新しいコンテナを構築します。*/
             Container();
 
-            /** �f�X�g���N�^�ł��B*/
+            /** デストラクタです。*/
             virtual ~Container();
 
-            /** �w�肳�ꂽ�R���|�[�l���g�����̃R���e�i�̍Ō�ɒǉ����܂��B*/
+            /** 指定されたコンポーネントをこのコンテナの最後に追加します。*/
             virtual Component* add(Component* c);
 
             /**
-             * ���̃R���|�[�l���g�܂��͂��̃T�u�R���|�[�l���g�� 1 ��
-             * �C�x���g���f�B�X�p�b�`���܂��B
+             * このコンポーネントまたはそのサブコンポーネントの 1 つに
+             * イベントをディスパッチします。
             */
             virtual void dispatchEvent(AWTEvent* e);
 
             /**
-             * ���̃R���|�[�l���g�܂��͂��̒��ڂ̃T�u�R���|�[�l���g��
-             * �ʒu (x, y) ���܂�ł��邩�ǂ����𔻒肵�܂��B
+             * このコンポーネントまたはその直接のサブコンポーネントが
+             * 位置 (x, y) を含んでいるかどうかを判定します。
             */
             virtual Component* getComponentAt(int x, int y);
 
-            /** �R���e�i���̂��ׂẴR���|�[�l���g��Ԃ��܂��B*/
+            /** コンテナ内のすべてのコンポーネントを返します。*/
             ArrayList* getComponents();
 
-            /** �R���e�i����A�w�肳�ꂽ�R���|�[�l���g���폜���܂��B*/
+            /** コンテナから、指定されたコンポーネントを削除します。*/
             virtual void remove(Component* c);
 
             /**
-             * �R���e�i���ĕ`�悵�܂��B
-             * ���̃��\�b�h�́A���̃R���e�i�̎q�ł���y�ʃR���|�[�l���g�ɍX�V�v����]�����܂��B
-             * ���̃��\�b�h���Ď������ꂽ�ꍇ�AContainer::update(g) ���Ăяo���Čy�ʃR���|�[�l���g��
-             * �K�؂ɕ`�悳���悤�ɂ���K�v������܂��B
+             * コンテナを再描画します。
+             * このメソッドは、このコンテナの子である軽量コンポーネントに更新要求を転送します。
+             * このメソッドが再実装された場合、Container::update(g) を呼び出して軽量コンポーネントが
+             * 適切に描画されるようにする必要があります。
             */
             virtual void update(Graphics* g, int x = 0, int y = 0, int w = 0, int h = 0);
         };

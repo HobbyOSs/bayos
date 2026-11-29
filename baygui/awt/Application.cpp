@@ -2,12 +2,12 @@
 
 namespace baygui {
     namespace awt {
-        /* Ã“I•Ï”‚Ìİ’è */
+        /* é™çš„å¤‰æ•°ã®è¨­å®š */
         ArrayList* Application::frames = NULL;
-        /** ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ªÀs’†‚©‚Ç‚¤‚©‚ğ•\‚µ‚Ü‚·B*/
+        /** ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ãŒå®Ÿè¡Œä¸­ã‹ã©ã†ã‹ã‚’è¡¨ã—ã¾ã™ã€‚*/
         bool Application::running = true;
 
-        /** w’è‚µ‚½ƒtƒŒ[ƒ€‚ğ’Ç‰Á‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¿½åŠ ã—ã¾ã™ã€‚*/
         void Application::add(Frame* frame) {
             if (frames == NULL) {
                 frames = new ArrayList();
@@ -15,23 +15,23 @@ namespace baygui {
             frames->add(frame);
         }
 
-        /** ƒvƒ‰ƒbƒgƒtƒH[ƒ€ƒlƒCƒeƒBƒu‚ÈƒCƒxƒ“ƒg‚ğˆ—‚µ‚Ü‚·B*/
+        /** ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ ãƒã‚¤ãƒ†ã‚£ãƒ–ãªã‚¤ãƒ™ãƒ³ãƒˆã‚’å‡¦ç†ã—ã¾ã™ã€‚*/
         void Application::doEvent(bool busy) {
 #ifdef BAYOS
             MSG_INFO info;
             if (bayos_msg_receive(&info)) {
-                /* ƒƒbƒZ[ƒW‚ğó‚¯‚éƒtƒŒ[ƒ€‚ğŒŸõ */
+                /* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å—ã‘ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æ¤œç´¢ */
                 Frame* frame = get(info.arg1);
 
-                /* ƒƒbƒZ[ƒW‚ÌU‚è•ª‚¯ */
+                /* ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®æŒ¯ã‚Šåˆ†ã‘ */
                 switch(info.type) {
                 case MSG_WINDOW_CLOSE:
                     /* TODO dispathEvent(WindowEvent) */
                     //printf("MSG_WINDOW_CLOSE %x\n", info.arg1);
-                    /* ƒEƒBƒ“ƒhƒE‚ğ•Â‚¶‚é */
+                    /* ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’é–‰ã˜ã‚‹ */
                     api_closewin(info.arg1);
                     remove(frame);
-                    /* ƒAƒvƒŠƒP[ƒVƒ‡ƒ“I—¹ */
+                    /* ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³çµ‚äº† */
                     if (frames->size() == 0) {
                         running = false;
                         api_end();
@@ -78,7 +78,7 @@ namespace baygui {
 #endif
         }
 
-        /** w’è‚µ‚½ƒnƒ“ƒhƒ‹‚ğ‚ÂƒtƒŒ[ƒ€‚ğ•Ô‚µ‚Ü‚·B‚È‚¢ê‡‚Í NULL ‚É‚È‚è‚Ü‚·B*/
+        /** æŒ‡å®šã—ãŸãƒãƒ³ãƒ‰ãƒ«ã‚’æŒã¤ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¿”ã—ã¾ã™ã€‚ãªã„å ´åˆã¯ NULL ã«ãªã‚Šã¾ã™ã€‚*/
         Frame* Application::get(unsigned int handle) {
             for (int i = 0; i < frames->size(); i++) {
                 Frame* frame = (Frame *) frames->get(i);
@@ -89,12 +89,12 @@ namespace baygui {
             return NULL;
         }
 
-        /** w’è‚µ‚½ƒtƒŒ[ƒ€‚ğíœ‚µ‚Ü‚·B*/
+        /** æŒ‡å®šã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ ã‚’å‰Šé™¤ã—ã¾ã™ã€‚*/
         void Application::remove(Frame* frame) {
             frames->remove(frames->indexOf(frame));
         }
 
-        /** ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ÌÀs‚ğŠJn‚µ‚Ü‚·B*/
+        /** ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã®å®Ÿè¡Œã‚’é–‹å§‹ã—ã¾ã™ã€‚*/
         void Application::run(Frame* main) {
             main->repaint();
             while (running) {
