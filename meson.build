@@ -33,17 +33,14 @@ asmhead_bin = custom_target('asmhead.bin',
     command: [rakusk, '@INPUT@', '@OUTPUT@'],
     build_by_default: true)
 
-# naskfunc comes out of rakusk as WCOFF (COFF), which GNU ld cannot link
-# with ELF objects directly, so convert it with objcopy first.
-naskfunc_coff = custom_target('naskfunc.obj',
-    input: 'naskfunc.nas',
-    output: 'naskfunc.obj',
-    command: [rakusk, '@INPUT@', '@OUTPUT@'])
-
+# naskfunc: ask rakusk for ELF directly. Converting its WCOFF output with
+# objcopy instead would carry the in-place addend over unchanged, and calls
+# to external symbols would land 4 bytes past their targets (COFF REL32 is
+# relative to the end of the field, ELF R_386_PC32 to the field itself).
 naskfunc_o = custom_target('naskfunc.o',
-    input: naskfunc_coff,
+    input: 'naskfunc.nas',
     output: 'naskfunc.o',
-    command: [objcopy, '-I', 'pe-i386', '-O', 'elf32-i386', '@INPUT@', '@OUTPUT@'])
+    command: [rakusk, '--format=elf', '@INPUT@', '@OUTPUT@'])
 
 kernel_srcs = files(
     'bayos.cpp',
