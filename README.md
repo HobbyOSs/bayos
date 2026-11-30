@@ -13,4 +13,4 @@ ninja -C build
 
 `ipl.bin`、`asmhead.bin`、`haribote.sys`（asmhead.bin とカーネル本体をつないだもの）、アプリ5本（hello、cat、bball、guitest、noiz2bg の .hrb）、`haribote.img` ができます。
 
-フォントファイル（SHGOTH12.UF5）は、東雲フォントからビルド時に作ってイメージに入れます。詳しくは `tools/FONT.md` を見てください。壁紙の BAYOS.BM5 はこのリポジトリに無いため、イメージには入りません。
+フォントファイル（SHGOTH12.UF5）は、ビルド時に東雲フォントのパッケージから作ってイメージに入れます。詳しくは `tools/FONT.md` を見てください。壁紙の BAYOS.BM5 はこのリポジトリに無いため、イメージには入りません。
