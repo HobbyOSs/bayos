@@ -221,14 +221,29 @@ foreach name, cfg : apps
         build_by_default: true)
 endforeach
 
+# Font file: tools/makefont.py converts the Shinonome Gothic 12
+# BDF files in tools/fonts/ into SHGOTH12.UF5 (see tools/FONT.md).
+font_uf5 = []
+python3 = find_program('python3', required: false)
+if python3.found()
+    font_uf5 = custom_target('SHGOTH12.UF5',
+        input: files('tools/fonts/shnmk12.bdf',
+                     'tools/fonts/shnm6x12a.bdf',
+                     'tools/fonts/shnm6x12r.bdf'),
+        depend_files: 'tools/makefont.py',
+        output: 'SHGOTH12.UF5',
+        command: [python3, meson.current_source_dir() / 'tools/makefont.py',
+                  meson.current_source_dir() / 'tools/fonts', '@OUTPUT@'],
+        build_by_default: true)
+endif
+
 # Floppy image, when mtools is available. The wallpaper file the OS
 # loads (BAYOS.BM5) is not in this repository, so it is not included.
 mformat = find_program('mformat', required: false)
 mcopy = find_program('mcopy', required: false)
 if mformat.found() and mcopy.found()
     custom_target('haribote.img',
-        input: [ipl_bin, haribote_sys, app_hrbs,
-                files('assets/SHGOTH12.UF5')],
+        input: [ipl_bin, haribote_sys, app_hrbs, font_uf5],
         output: 'haribote.img',
         command: ['sh', meson.current_source_dir() / 'mkimg.sh',
                   '@OUTPUT@', '@INPUT@'],

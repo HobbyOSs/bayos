@@ -10,16 +10,18 @@ The UF5 format is defined by the loader in system/sheet.cpp:
 SheetCtl::drawString looks glyphs up by UCS2 code, so one file holds
 both the half-width (6x12) and full-width (12x12) glyphs.
 
-Sources (Debian package xfonts-shinonome, PCF or BDF):
+Sources: the BDF files in tools/fonts/, taken from the Debian
+package xfonts-shinonome (see tools/FONT.md for how to refresh them):
   shnmk12    Shinonome Gothic 12, JIS X 0208 (full-width, 12x12)
   shnm6x12a  Shinonome Gothic 12, ISO 8859-1 (half-width, 6x12)
   shnm6x12r  Shinonome Gothic 12, JIS X 0201 (only the half-width
              katakana are used; the rest duplicates shnm6x12a)
 
 Usage: makefont.py [font dir] [output path]
-  font dir defaults to /usr/share/fonts/X11/misc. Files may be
-  .bdf, .pcf or .pcf.gz; PCF is converted with pcf2bdf (Debian
-  package pcf2bdf). Output defaults to assets/SHGOTH12.UF5.
+  font dir defaults to the fonts/ directory next to this script.
+  Files may be .bdf, .pcf or .pcf.gz; PCF is converted with
+  pcf2bdf (Debian package pcf2bdf). Output defaults to
+  assets/SHGOTH12.UF5. Meson runs this script during the build.
   See tools/FONT.md for the full procedure.
 """
 import gzip
@@ -30,7 +32,8 @@ import subprocess
 import sys
 
 CELL_H = 12
-DEFAULT_FONT_DIR = "/usr/share/fonts/X11/misc"
+DEFAULT_FONT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 
 def read_bdf(font_dir, name):
