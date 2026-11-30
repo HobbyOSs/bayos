@@ -221,14 +221,14 @@ foreach name, cfg : apps
         build_by_default: true)
 endforeach
 
-# Floppy image, when mtools is available. The font files the OS loads
-# (BAYOS.BM5, SHGOTH12.UF5) are not in this repository, so they are not
-# included.
+# Floppy image, when mtools is available. The wallpaper file the OS
+# loads (BAYOS.BM5) is not in this repository, so it is not included.
 mformat = find_program('mformat', required: false)
 mcopy = find_program('mcopy', required: false)
 if mformat.found() and mcopy.found()
     custom_target('haribote.img',
-        input: [ipl_bin, haribote_sys, app_hrbs],
+        input: [ipl_bin, haribote_sys, app_hrbs,
+                files('assets/SHGOTH12.UF5')],
         output: 'haribote.img',
         command: ['sh', meson.current_source_dir() / 'mkimg.sh',
                   '@OUTPUT@', '@INPUT@'],
