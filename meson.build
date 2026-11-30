@@ -221,14 +221,34 @@ foreach name, cfg : apps
         build_by_default: true)
 endforeach
 
-# Floppy image, when mtools is available. The font files the OS loads
-# (BAYOS.BM5, SHGOTH12.UF5) are not in this repository, so they are not
-# included.
+# Font file: tools/makefont.py converts the Shinonome Gothic 12
+# files installed by the xfonts-shinonome package into
+# SHGOTH12.UF5 (see tools/FONT.md). The font data is not stored
+# in this repository.
+font_uf5 = []
+python3 = find_program('python3', required: false)
+pcf2bdf = find_program('pcf2bdf', required: false)
+shinonome_dir = '/usr/share/fonts/X11/misc'
+have_shinonome = run_command('test', '-f',
+    shinonome_dir / 'shnmk12.pcf.gz', check: false).returncode() == 0
+if python3.found() and pcf2bdf.found() and have_shinonome
+    font_uf5 = custom_target('SHGOTH12.UF5',
+        depend_files: 'tools/makefont.py',
+        output: 'SHGOTH12.UF5',
+        command: [python3, meson.current_source_dir() / 'tools/makefont.py',
+                  shinonome_dir, '@OUTPUT@'],
+        build_by_default: true)
+else
+    warning('Shinonome font not found; the image will not include SHGOTH12.UF5 (see tools/FONT.md)')
+endif
+
+# Floppy image, when mtools is available. The wallpaper file the OS
+# loads (BAYOS.BM5) is not in this repository, so it is not included.
 mformat = find_program('mformat', required: false)
 mcopy = find_program('mcopy', required: false)
 if mformat.found() and mcopy.found()
     custom_target('haribote.img',
-        input: [ipl_bin, haribote_sys, app_hrbs],
+        input: [ipl_bin, haribote_sys, app_hrbs, font_uf5],
         output: 'haribote.img',
         command: ['sh', meson.current_source_dir() / 'mkimg.sh',
                   '@OUTPUT@', '@INPUT@'],
